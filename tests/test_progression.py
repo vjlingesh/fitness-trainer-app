@@ -180,3 +180,23 @@ def test_no_session_slot_names_a_rung_directly(catalog):
         for exercise_id in (exercise_ids(slot, catalog.exercises) + slot.warmup + slot.cooldown)
     }
     assert not (rungs & named), sorted(rungs & named)
+
+
+def test_the_catalog_defines_progression_patterns(catalog):
+    assert catalog.progression_patterns, "progression_patterns.yaml must load"
+    assert "single_leg_squat" in catalog.progression_patterns
+
+
+def test_an_isometric_pattern_has_no_rep_target(catalog):
+    """SetLog stores reps and weight, never a hold duration, so a held isometric has no
+    number to check, and claiming one would invent a threshold nothing could measure."""
+    isometric = catalog.progression_patterns["isometric_rehab"]
+    assert isometric.advance_min_reps is None
+    assert isometric.regress_missed_sessions is None
+
+
+def test_the_library_ships_ladders_for_hinge_knee_shoulder_and_push(catalog):
+    """The bundled library carries one progression ladder per common progression: hinge,
+    single-leg knee work, shoulder external rotation and the push-up."""
+    anchors = {ex.id for ex in catalog.exercises.values() if ex.ladder}
+    assert {"rdl", "split_squat", "step_down", "external_rotation", "pushup"} <= anchors

@@ -21,12 +21,12 @@ final class SwapSheetTests: XCTestCase {
     /// user "swap" a class for itself.
     func testAPlannedSlotsOwnClassIsNotOffered() {
         let yinHips = Slot(
-            kind: "class", title: "WeWell Active Yin - Hips", timeOfDay: "evening", time: "18:00",
+            kind: "class", title: "Active Yin - Hips", timeOfDay: "evening", time: "18:00",
             detail: "", optional: false, muscles: ["hip_flexors"], exerciseIds: [],
             warmupIds: [], cooldownIds: [], creditsExposure: false, ref: "yin_hips"
         )
         let sameClass = StudioClass(
-            id: "yin_hips", name: "WeWell Active Yin - Hips", room: "Studio",
+            id: "yin_hips", name: "Active Yin - Hips", room: "Studio",
             kind: "class", muscles: ["hip_flexors"], note: ""
         )
 
@@ -40,17 +40,17 @@ final class SwapSheetTests: XCTestCase {
     /// offer Flow Yoga, because Flow Yoga's own planned row shares its title with the class.
     func testAnotherPlannedSlotsClassIsNotOffered() {
         let absArms = Slot(
-            kind: "class", title: "WeWell We Build - Abs & Arms", timeOfDay: "AM", time: "07:00",
+            kind: "class", title: "Build - Abs & Arms", timeOfDay: "AM", time: "07:00",
             detail: "", optional: false, muscles: ["core"], exerciseIds: [],
             warmupIds: [], cooldownIds: [], creditsExposure: true, ref: "build_abs_arms"
         )
         let flowYoga = Slot(
-            kind: "class", title: "WeWell Flow Yoga", timeOfDay: "evening", time: "18:00",
+            kind: "class", title: "Flow Yoga", timeOfDay: "evening", time: "18:00",
             detail: "", optional: false, muscles: ["hip_flexors"], exerciseIds: [],
             warmupIds: [], cooldownIds: [], creditsExposure: true, ref: "flow_yoga"
         )
         let flowYogaClass = StudioClass(
-            id: "flow_yoga", name: "WeWell Flow Yoga", room: "Studio",
+            id: "flow_yoga", name: "Flow Yoga", room: "Studio",
             kind: "class", muscles: ["hip_flexors"], note: ""
         )
 
@@ -60,20 +60,20 @@ final class SwapSheetTests: XCTestCase {
         XCTAssertTrue(offered.isEmpty, "a class already planned elsewhere today must not be offered")
     }
 
-    /// After Aug 6 the phase's `rooms` is Zen Room only. `offered` mirrors `SwapSheet`'s own
+    /// After Aug 6 the phase's `rooms` is Studio A only. `offered` mirrors `SwapSheet`'s own
     /// filter, which must exclude a Training Studio class on top of the existing
     /// planned-title filters -- otherwise the picker offers a booking that can't be made.
     func testInaccessibleRoomsAreNotOffered() {
         let zenClass = StudioClass(
-            id: "yin_hips", name: "Zen Room - We Move | Active Yin for Hips", room: "Zen Room",
+            id: "yin_hips", name: "Studio A - Move | Active Yin for Hips", room: "Studio A",
             kind: "mobility", muscles: ["hip_flexors"], note: ""
         )
         let trainingStudioClass = StudioClass(
-            id: "build_abs_arms", name: "Training Studio - We Build | Abs & Arms",
+            id: "build_abs_arms", name: "Training Studio - Build | Abs & Arms",
             room: "Training Studio", kind: "class", muscles: ["core"], note: ""
         )
 
-        let rooms = ["Zen Room"]
+        let rooms = ["Studio A"]
         let replacingTitle: String? = nil
         let plannedTitles: Set<String> = []
         let offered = [zenClass, trainingStudioClass].filter {
@@ -89,12 +89,12 @@ final class SwapSheetTests: XCTestCase {
     func testRecordingASelfSwapWritesNothing() throws {
         let context = ModelContext(try container())
         let yinHips = Slot(
-            kind: "class", title: "WeWell Active Yin - Hips", timeOfDay: "evening", time: "18:00",
+            kind: "class", title: "Active Yin - Hips", timeOfDay: "evening", time: "18:00",
             detail: "", optional: false, muscles: ["hip_flexors"], exerciseIds: [],
             warmupIds: [], cooldownIds: [], creditsExposure: false, ref: "yin_hips"
         )
         let sameClass = StudioClass(
-            id: "yin_hips", name: "WeWell Active Yin - Hips", room: "Studio",
+            id: "yin_hips", name: "Active Yin - Hips", room: "Studio",
             kind: "class", muscles: ["hip_flexors"], note: ""
         )
 

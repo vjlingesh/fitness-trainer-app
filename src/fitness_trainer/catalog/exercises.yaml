@@ -1,18 +1,23 @@
-# Example catalog: replace with your own (ideally curated by your own AI assistant from your own records).
-# Movement library. Each plannable exercise has a gym and a home variant so a session is never
-# blocked. load_gym/load_home: weight | band | bodyweight. home_equipment ids come from
-# equipment.yaml. A ladder (easy -> hard ids) lives on its top "anchor" exercise only.
+# Exercise library. Edit or extend freely; personal rules go in private/.
 
-# ---- Hinge ----
+# ---- Hinge / posterior chain ----
 - id: rdl_light
   name: Romanian Deadlift (Reduced Range)
   muscles: [hamstrings, glutes, spinal_erectors]
   pattern: hinge
   group: hinge
-  gym: "Dumbbell RDL to mid-shin. 3 x 8-10. Flat back, hips back."
-  home: "Dumbbell RDL to mid-shin. 3 x 10-12."
-  home_equipment: [dumbbells]
-  notes: "Easier rung of the RDL ladder."
+  gym: "DB RDL to mid-shin rather than the floor. 3 x 8-10. Flat back throughout, hips back."
+  home: "Flat-band RDL through the same shortened range, band under both feet. 3 x 12-15."
+  home_equipment: [flat_band]
+  load_home: band
+  notes: >
+    The regressed rung of rdl, for a week the lower back feels irritable. Same hinge through
+    less range: the lumbar spine is loaded least at the top of the movement and most at the
+    bottom, so cutting the bottom is the part that matters.
+
+    This is a rung, not a resting place. Glute and core strength builds a resilient back
+    better than avoidance, so the intent is to earn the full range back, not to settle here.
+
 - id: rdl
   name: Romanian Deadlift
   muscles: [hamstrings, glutes, spinal_erectors]
@@ -20,361 +25,1729 @@
   group: hinge
   progression_pattern: hinge
   ladder: [rdl_light, rdl]
-  gym: "Barbell or dumbbell RDL. 3-4 x 6-8. Flat back, bar close to the legs."
-  home: "Flat-band RDL, band under both feet. 3 x 12-15."
+  gym: "Barbell/DB RDL. 3-4 x 6-8. Flat back, push hips back, bar close. Progress load weekly."
+  home: "Flat-band RDL (band under both feet, handles at the hips), or single-leg bodyweight RDL. 3 x 12-15."
   home_equipment: [flat_band]
   load_home: band
   advisories:
-    - when: muscle_hot
-      threshold: 0.6
-      say: "Hamstrings or lower back are still recovering. Keep the load moderate today."
     - when: ladder_held
-      say: "This ladder is held. Own the current rung before adding load."
+      say: >-
+        This ladder is held, so today is for owning the current rung rather than adding load.
+        The hold is there because something was off last time, not because the movement is.
+  notes: >
+    Cornerstone posterior-chain builder. Own the eccentric.
+
+    The top rung of a two-rung ladder. A bodyweight-and-a-half RDL with clean form is a
+    reasonable long-term target, so load goes up within this rung rather than past it into
+    another exercise.
+
 - id: hip_thrust
   name: Hip Thrust
   muscles: [glutes, hamstrings]
   pattern: hinge
   group: hinge
-  gym: "Barbell hip thrust. 3 x 8-12. Full lockout, ribs down."
-  home: "Band hip thrust, shoulders on a couch. 3 x 15-20."
-  home_equipment: [loop_band]
+  gym: "Barbell or machine hip thrust. 3-4 x 8-12. Full lockout, ribs down, chin tucked."
+  home: "Band hip thrust (band over hips, shoulders on couch) or single-leg hip thrust. 3 x 15-20."
+  home_equipment: [loop_band, bodyweight]
   load_home: band
-- id: glute_bridge
-  name: Glute Bridge
-  muscles: [glutes, hamstrings]
+  notes: "Top glute isolator."
+
+- id: single_leg_rdl
+  name: Single-Leg RDL
+  muscles: [hamstrings, glutes, balance]
   pattern: hinge
   group: hinge
-  load_gym: bodyweight
-  load_home: bodyweight
-  gym: "Floor glute bridge. 3 x 15. Pause 1 s at the top."
-  home: "Same. Add a march at the top when it gets easy."
-  home_equipment: [bodyweight]
+  gym: "DB single-leg RDL. 3 x 8/leg. Hips square."
+  home: "Bodyweight or band single-leg RDL. 3 x 10/leg."
+  home_equipment: [bodyweight, flat_band]
+  load_home: band
+  notes: "Fixes left/right asymmetry; trains balance."
 
-# ---- Squat / lunge ----
+# ---- Squat / quad-knee ----
+- id: split_squat_supported
+  name: ATG Split Squat (Supported)
+  muscles: [quads, glutes]
+  pattern: squat
+  group: squat
+  gym: "Bodyweight split squat, front foot flat on the floor, fingertips on a rack upright. 3 x 8-10/leg to whatever depth the knee tracks cleanly."
+  home: "Same, fingertips on a doorframe or the back of a chair."
+  home_equipment: [bodyweight]
+  notes: >
+    The regressed rung of split_squat: no elevation, no load, and a hand on something. The
+    two variables that make the anchor hard - front-foot elevation opening the range, and a
+    DB in each hand - both come off, so what is left is the same movement through the range
+    the knee currently owns.
+
+    Useful for a weaker side: a rung it can do cleanly is worth more than a heavier one it
+    compensates through.
+
+- id: split_squat
+  name: ATG Split Squat
+  muscles: [quads, glutes]
+  pattern: squat
+  group: squat
+  progression_pattern: single_leg_squat
+  ladder: [split_squat_supported, split_squat, split_squat_rfe]
+  gym: "DB ATG split squat, front foot elevated 2-6\". 3 x 8-10/leg."
+  home: "Bodyweight or band ATG split squat, rear foot on couch. 3 x 10-12/leg."
+  home_equipment: [bodyweight, loop_band]
+  load_home: band
+  notes: >
+    Knee-friendly deep-range quad work. Often described as VMO work, but selective VMO
+    activation isn't achievable; it works as general quadriceps strengthening, which is what
+    matters.
+
+- id: split_squat_rfe
+  name: ATG Split Squat (Rear Foot Elevated)
+  muscles: [quads, glutes]
+  pattern: squat
+  group: squat
+  gym: "DB rear-foot-elevated split squat, front foot still elevated 2-6\". 3 x 8-10/leg. Full depth, torso upright."
+  home: "Rear foot on the couch, front foot on a book stack, backpack loaded. 3 x 10-12/leg."
+  home_equipment: [bodyweight, loop_band]
+  load_home: band
+  notes: >
+    The advanced rung, once the anchor is clean and pain-free on both sides for three
+    sessions. Elevating the rear foot as well as the front removes the trail leg's
+    contribution rather than adding weight, so the front knee gets more range and more of the
+    load without the spine taking a heavier DB.
+
 - id: goblet_squat
   name: Goblet Squat
-  muscles: [quads, glutes]
+  muscles: [quads, glutes, core]
   pattern: squat
   group: squat
-  gym: "Dumbbell goblet squat. 3 x 8-12. Elbows inside knees, chest up."
-  home: "Same with a dumbbell. 3 x 12-15."
-  home_equipment: [dumbbells]
-- id: split_squat
-  name: Split Squat
-  muscles: [quads, glutes]
-  pattern: squat
-  group: squat
-  gym: "Dumbbell split squat. 3 x 8/leg. Back knee to just above the floor."
-  home: "Bodyweight or dumbbell split squat. 3 x 12/leg."
-  home_equipment: [dumbbells]
-- id: reverse_lunge
-  name: Reverse Lunge
-  muscles: [quads, glutes, balance]
-  pattern: squat
-  group: squat
-  gym: "Dumbbell reverse lunge. 3 x 8/leg."
-  home: "Bodyweight reverse lunge. 3 x 12/leg."
+  gym: "DB/KB goblet squat. 3 x 10-12. Full depth, upright torso."
+  home: "Backpack goblet squat or tempo bodyweight squat (3s down). 3 x 15."
   home_equipment: [bodyweight]
-  load_home: bodyweight
+
 - id: step_up
-  name: Step-Up
+  name: Step Up
   muscles: [quads, glutes]
   pattern: squat
   group: squat
-  gym: "Dumbbell step-up to a knee-height box. 3 x 8/leg."
-  home: "Step-up onto a sturdy stair or bench. 3 x 12/leg."
-  home_equipment: [bodyweight]
-  load_home: bodyweight
-- id: leg_press
-  name: Leg Press
-  muscles: [quads, glutes]
-  pattern: squat
-  group: squat
-  plannable: false
-  gym: "Machine leg press. 3 x 10-12."
-  home: ""
-  notes: "Gym-only, for logging a session you chose. Never scheduled automatically."
-
-# ---- Push ----
-- id: incline_push_up
-  name: Incline Push-Up
-  muscles: [chest, front_delts, triceps]
-  pattern: push
-  group: push
-  load_gym: bodyweight
-  load_home: bodyweight
-  gym: "Hands on a bench or bar. 3 x 10-15. Body in one straight line."
-  home: "Hands on a counter or sturdy table. 3 x 10-15."
-  home_equipment: [bodyweight]
-- id: push_up
-  name: Push-Up
-  muscles: [chest, front_delts, triceps, core]
-  pattern: push
-  group: push
-  load_gym: bodyweight
-  load_home: bodyweight
-  progression_pattern: push_up
-  ladder: [incline_push_up, push_up]
-  gym: "Floor push-up. 3 x 8-15. Elbows about 45 degrees from the body."
-  home: "Same."
-  home_equipment: [bodyweight]
-- id: db_bench_press
-  name: Dumbbell Bench Press
-  muscles: [chest, front_delts, triceps]
-  pattern: push
-  group: push
-  gym: "Flat dumbbell press. 3 x 8-10. Shoulder blades pinned back."
-  home: "Floor press with dumbbells. 3 x 10-12."
-  home_equipment: [dumbbells]
-- id: overhead_press
-  name: Overhead Press
-  muscles: [front_delts, lateral_delts, triceps]
-  pattern: push
-  group: push
-  gym: "Standing dumbbell or barbell press. 3 x 6-10. Ribs down, glutes tight."
-  home: "Standing dumbbell press. 3 x 10-12."
-  home_equipment: [dumbbells]
-
-# ---- Pull ----
-- id: pullup
-  name: Pull-Up
-  muscles: [lats, biceps, mid_back]
-  pattern: pull
-  group: pull
-  load_gym: bodyweight
-  load_home: bodyweight
-  gym: "Pull-up or assisted pull-up. 3 x 5-8. Full hang to chin over bar."
-  home: "Pull-up bar; use slow negatives if full reps are not there yet."
-  home_equipment: [pullup_bar]
-- id: db_row
-  name: One-Arm Dumbbell Row
-  muscles: [lats, mid_back, rear_delts, biceps]
-  pattern: pull
-  group: pull
-  gym: "Hand and knee on a bench. 3 x 8-12/side. Pull to the hip."
-  home: "Same with a dumbbell and a chair. 3 x 12/side."
-  home_equipment: [dumbbells]
-- id: lat_pulldown
-  name: Lat Pulldown
-  muscles: [lats, biceps]
-  pattern: pull
-  group: pull
-  gym: "Cable pulldown. 3 x 10-12. Pull the bar to the upper chest."
-  home: "Band pulldown, band anchored high. 3 x 15."
-  home_equipment: [flat_band]
-  load_home: band
-- id: face_pull
-  name: Face Pull
-  muscles: [rear_delts, mid_back, rotator_cuff]
-  pattern: pull
-  group: pull
-  gym: "Cable face pull with rope. 3 x 12-15. Elbows high."
-  home: "Band face pull, band anchored at face height. 3 x 15-20."
-  home_equipment: [flat_band]
-  load_home: band
-
-# ---- Carry ----
-- id: farmer_carry
-  name: Farmer Carry
-  muscles: [grip, traps, core]
-  pattern: carry
-  group: carry
-  gym: "Heavy dumbbells. 3 x 30-40 m. Tall posture, slow steps."
-  home: "Same with dumbbells, walk the hallway."
-  home_equipment: [dumbbells]
-
-# ---- Core ----
-- id: plank
-  name: Plank
-  muscles: [core, deep_core]
-  pattern: core
-  group: core
-  load_gym: bodyweight
-  load_home: bodyweight
-  progression_pattern: isometric_hold
-  gym: "Forearm plank. 3 x 30-45 s. Squeeze glutes, ribs down."
-  home: "Same."
-  home_equipment: [bodyweight]
-- id: side_plank
-  name: Side Plank
-  muscles: [obliques, glute_medius]
-  pattern: core
-  group: core
-  load_gym: bodyweight
-  load_home: bodyweight
-  gym: "Forearm side plank. 3 x 20-30 s/side."
-  home: "Same."
-  home_equipment: [bodyweight]
-- id: dead_bug
-  name: Dead Bug
-  muscles: [deep_core, rectus_abdominis]
-  pattern: core
-  group: core
-  load_gym: bodyweight
-  load_home: bodyweight
-  gym: "On your back, opposite arm and leg lower slowly. 3 x 8/side."
-  home: "Same."
-  home_equipment: [bodyweight]
-- id: bird_dog
-  name: Bird Dog
-  muscles: [spinal_erectors, glutes, deep_core]
-  pattern: core
-  group: core
-  load_gym: bodyweight
-  load_home: bodyweight
-  gym: "On hands and knees, reach opposite arm and leg. 3 x 8/side, 2 s hold."
-  home: "Same."
-  home_equipment: [bodyweight]
-- id: pallof_press
-  name: Pallof Press
-  muscles: [obliques, core]
-  pattern: core
-  group: core
-  gym: "Cable anti-rotation press. 3 x 10/side."
-  home: "Band anchored at chest height. 3 x 12/side."
-  home_equipment: [flat_band]
-  load_home: band
-
-# ---- Shoulder health ----
-- id: band_external_rotation
-  name: Band External Rotation
-  muscles: [infraspinatus, teres_minor]
-  pattern: prehab
-  group: shoulder_health
-  load_gym: band
-  load_home: band
-  gym: "Elbow at your side, rotate the forearm out against a band. 2 x 15/side."
-  home: "Same."
-  home_equipment: [flat_band]
-- id: band_pull_apart
-  name: Band Pull-Apart
-  muscles: [rear_delts, mid_back, lower_traps]
-  pattern: prehab
-  group: shoulder_health
-  load_gym: band
-  load_home: band
-  gym: "Arms straight, pull the band apart to chest. 2 x 15-20."
-  home: "Same."
-  home_equipment: [loop_band]
-- id: wall_slide
-  name: Wall Slide
-  muscles: [serratus, lower_traps]
-  pattern: prehab
-  group: shoulder_health
-  load_gym: bodyweight
-  load_home: bodyweight
-  gym: "Forearms on the wall, slide up while keeping ribs down. 2 x 10."
-  home: "Same."
+  gym: "DB step-up onto bench. 3 x 8/leg. Drive through heel, control down."
+  home: "Stair/chair step-up, backpack for load. 3 x 10/leg."
   home_equipment: [bodyweight]
 
-# ---- Arms / accessory ----
-- id: db_curl
-  name: Dumbbell Curl
-  muscles: [biceps, grip]
-  pattern: isolation
-  group: arms
-  gym: "Standing curl. 3 x 10-12. No swinging."
-  home: "Same with dumbbells."
-  home_equipment: [dumbbells]
-- id: triceps_extension
-  name: Overhead Triceps Extension
-  muscles: [triceps]
-  pattern: isolation
-  group: arms
-  gym: "One dumbbell overhead, both hands. 3 x 10-12."
-  home: "Same."
-  home_equipment: [dumbbells]
-- id: lateral_raise
-  name: Lateral Raise
-  muscles: [lateral_delts]
-  pattern: isolation
-  group: arms
-  gym: "Light dumbbells to shoulder height. 3 x 12-15."
-  home: "Same."
-  home_equipment: [dumbbells]
-
-# ---- Leg accessory ----
+# ---- Calf / tibialis / foot ----
 - id: calf_raise
-  name: Calf Raise
+  name: KOT Calf Raise
   muscles: [calves]
   pattern: calf
-  group: legs_accessory
-  gym: "Standing calf raise on a step, dumbbell in hand. 3 x 12-15. Full stretch at the bottom."
-  home: "Single-leg calf raise on a stair. 3 x 12/leg."
+  group: calf_foot
+  gym: "Knees-over-toes calf raise on step. 3 x 15."
+  home: "Stair calf raise, slow. 3 x 15-20."
   home_equipment: [bodyweight]
-  load_home: bodyweight
+
+- id: short_foot
+  name: Short Foot (arch doming)
+  muscles: [feet]
+  pattern: prehab
+  group: calf_foot
+  gym: "Seated, foot flat. Draw the ball of the foot toward the heel to raise the arch, without curling the toes or lifting the heel. 3 x 10 holds of 5 s/side."
+  home: "Same, barefoot, seated then progressed to standing and then to single-leg stance. 3 x 10 holds of 5 s/side."
+  home_equipment: [bodyweight]
+  notes: >
+    Trains the intrinsic foot muscles, the one part of the chain the calf and tibialis work
+    does not reach: those move the foot rather than working inside it. Two minutes in an
+    unloaded warm-up block, and the first thing to cut if the block runs long.
+
+    The toes are the tell. Curling them is the long flexors taking over: the arch should rise
+    with the toes flat and long.
+
+- id: toe_yoga
+  name: Toe Yoga (big toe / lesser toes)
+  muscles: [feet]
+  pattern: prehab
+  group: calf_foot
+  gym: "Foot flat. Press the big toe down while lifting the other four, then reverse. 2 x 10 each way/side."
+  home: "Same, barefoot on the floor. 2 x 10 each way/side."
+  home_equipment: [bodyweight]
+  notes: >
+    Control rather than strength. The big toe is what the arch pushes off, and a big toe that
+    cannot press independently is a foot that rolls in to find the ground. Expect it to be
+    difficult at first and to look like nothing is happening - it is a coordination problem
+    before it is a strength one.
+
 - id: tib_raise
   name: Tibialis Raise
   muscles: [tibialis]
   pattern: calf
-  group: legs_accessory
+  group: calf_foot
+  gym: "Tib raise against wall or tib-bar. 3 x 15-20."
+  home: "Wall tibialis raise (heels out, toes up). 3 x 20."
+  home_equipment: [bodyweight]
+  notes: >
+    Plausible for ankle control and costs a minute, though the evidence for it is thin.
+    First thing to cut if a session runs long.
+
+- id: bone_hops
+  name: Multidirectional Hops
+  muscles: [calves, quads, glutes]
+  pattern: impact
+  group: calf_foot
+  gym: "~50 hops - forward/back, side to side, quarter-turns. Land softly, knees tracking. 2-3 min."
+  home: "Same, on a firm floor rather than a mat: the impact is the point, not the cushioning."
+  home_equipment: [bodyweight]
   load_gym: bodyweight
   load_home: bodyweight
-  gym: "Back against a wall, lift your toes. 2 x 15-20."
-  home: "Same."
-  home_equipment: [bodyweight]
-- id: hip_abduction
-  name: Banded Hip Abduction
-  muscles: [glute_medius]
-  pattern: isolation
-  group: legs_accessory
-  load_gym: band
-  load_home: band
-  gym: "Loop band above the knees, side-lying or seated. 2 x 15/side."
-  home: "Same."
-  home_equipment: [loop_band]
+  notes: >
+    Impact loading. Bone responds to strain rate, which a squat doesn't generate however
+    heavy it is; pairing heavy compound lifting with jumping or landings is the combination
+    that works. Two or three minutes. Build up gradually and stop if a joint complains.
 
-# ---- Mobility (no muscles: drills warm tissue, they do not train it) ----
+# ---- Pull ----
+- id: chest_supported_row
+  name: Chest-Supported Row
+  muscles: [lats, mid_back, rear_delts]
+  pattern: pull
+  group: pull
+  gym: "Chest-supported DB/machine row. 3-4 x 8-10. Squeeze shoulder blades."
+  home: "Band row (anchor at door) or inverted row under a sturdy table. 3 x 12-15."
+  home_equipment: [flat_band, bodyweight]
+  load_home: band
+  notes: "Chest support spares the lower back; posture builder."
+
+- id: pullup
+  name: Pull-Up / Assisted Pull-Up
+  muscles: [lats, biceps, mid_back]
+  pattern: pull
+  group: pull
+  gym: "Neutral or narrow grip, assisted machine or lat pulldown. 3 x 6-8, stopping 1-2 reps short."
+  home: "Pull-up bar, neutral grip, band-assisted. 3 x 6-8. Stay scapula-active at the bottom rather than hanging relaxed."
+  home_equipment: [pullup_bar, loop_band]
+  load_home: band
+  notes: >
+    A shoulder-friendly setup: neutral grip loads the biceps tendon less than a supinated
+    chin-up, an active bottom position (see `scapular_pullup`) avoids passive traction through
+    the joint, and keeping reps in reserve stops form from being what fails first. Elbows
+    stop just short of lockout.
+
+# ---- Push ----
+- id: db_bench_neutral
+  name: Neutral-Grip DB Bench Press
+  muscles: [chest, triceps, front_delts]
+  pattern: push
+  group: push
+  gym: "Neutral-grip DB press, flat or slight incline. 3 x 8-10. Stop the descent at the torso line - the elbow never travels behind it."
+  home: "Band chest press or push-ups (incline->flat). 3 x 10-15. Same depth limit."
+  home_equipment: [flat_band, bodyweight]
+  load_home: band
+  notes: >
+    Neutral grip is the shoulder-friendly pressing variant. The depth limit matters too: an
+    elbow travelling behind the torso pushes the front of the shoulder into its least
+    comfortable position. Keep the blades set on the bench rather than letting them dump.
+
+- id: pushup
+  name: Push-Up
+  muscles: [chest, triceps, deep_core]
+  pattern: push
+  group: push
+  gym: "Push-ups or parallette push-ups. 3 x 10-15."
+  home: "Push-ups, feet elevated to progress. 3 x 12-15."
+  home_equipment: [bodyweight]
+  progression_pattern: push_up
+  ladder: [incline_pushup, pushup]
+
+# ---- Shoulder prehab ----
+- id: external_rotation_light
+  name: External Rotation (Short Range)
+  muscles: [infraspinatus, teres_minor]
+  pattern: prehab
+  group: shoulder_prehab
+  gym: "Cable/DB external rotation from neutral to about halfway out, elbow pinned at the side. 2 x 15/side, lighter than it feels it should be."
+  home: "Band external rotation through the same shortened arc, a towel roll under the elbow."
+  home_equipment: [flat_band]
+  load_home: band
+  notes: >
+    The regressed rung of external_rotation. A band loads hardest at the end of the range,
+    which is the part an irritated shoulder tolerates least, so this rung cuts the end range
+    rather than the effort.
+
+    Not the same thing as er_isometric, which is deliberately not a rung on this ladder: it is
+    a standalone daily drill, and substituting it in and out of this slot would take that
+    daily dose away.
+
+- id: external_rotation
+  name: External Rotation
+  muscles: [infraspinatus, teres_minor]
+  pattern: prehab
+  group: shoulder_prehab
+  progression_pattern: band_rotation
+  ladder: [external_rotation_light, external_rotation]
+  gym: "Cable/DB external rotation, elbow at side. 2 x 12-15 light."
+  home: "Band external rotation, elbow pinned to ribs. 2 x 15/side."
+  home_equipment: [flat_band]
+  load_home: band
+  notes: >
+    Trains the rotator cuff in external rotation. A good fit for every upper warm-up.
+
+    The top rung of a two-rung ladder, with nothing above it on purpose. Past band ER at the
+    side, the next step is scaption and then loaded overhead work - separate exercises, not a
+    heavier version of this one.
+
+- id: face_pull
+  name: Face Pull
+  muscles: [rear_delts, rotator_cuff, mid_back]
+  pattern: pull
+  group: shoulder_prehab
+  gym: "Cable face pull, high anchor. 3 x 12-15."
+  home: "Band face pull (anchor at head height). 3 x 15."
+  home_equipment: [flat_band]
+  load_home: band
+
+- id: trap3_raise
+  name: Trap-3 Raise
+  muscles: [lower_traps, supraspinatus]
+  pattern: prehab
+  group: shoulder_prehab
+  gym: "Prone/incline DB trap-3 raise (arm to ~130 deg). 2 x 10-12 light."
+  home: "Flat-band trap-3 raise, thumb leading, arm at ~135 degrees. 2 x 12."
+  home_equipment: [flat_band]
+  load_home: band
+
+# ---- Cuff and scapula ----
+# Cuff work earns its keep when it is loaded and progressive, and frequent. Most of these are
+# band or bodyweight so the home variant is never the blocked one.
+
+- id: er_isometric
+  name: External Rotation Isometric
+  muscles: [infraspinatus, teres_minor]
+  pattern: prehab
+  group: cuff
+  gym: "Elbow at the side, press the back of the wrist into a wall or doorframe. 3 x 20-30 s at ~50% effort, at 0 and at 45 deg abduction."
+  home: "Same against a doorframe, or pull a band to tension and hold it there. 3 x 20-30 s per angle."
+  home_equipment: [bodyweight, flat_band]
+  load_home: band
+  load_gym: bodyweight
+  notes: >
+    The option for a bad week, so a sore shoulder never has to mean skipping. Isometrics load
+    the tendon without moving the joint through a painful arc. Safe to run daily.
+
+- id: internal_rotation
+  name: Internal Rotation
+  muscles: [subscapularis]
+  pattern: prehab
+  group: cuff
+  gym: "Cable/DB internal rotation, elbow pinned at the side over a rolled towel. 3 x 10-12, progressing the load."
+  home: "Band internal rotation, anchor at elbow height on the far side. 3 x 12-15/side."
+  home_equipment: [flat_band]
+  load_home: band
+  notes: >
+    Subscapularis, the internal rotator that most cuff programmes skip in favour of external
+    rotation work. It is also the muscle that stops the humeral head drifting forward under a
+    press.
+
+- id: belly_press
+  name: Belly Press
+  muscles: [subscapularis]
+  pattern: prehab
+  group: cuff
+  gym: "Palm flat on the belly, elbow held forward of the torso; press into the hand and keep the elbow there. 3 x 8-10 slow."
+  home: "Same with a band pulling the hand away from the belly. 3 x 10/side."
+  home_equipment: [flat_band]
+  load_home: band
+  load_gym: bodyweight
+  notes: >
+    Upper subscapularis specifically, and the only cuff exercise here that keeps the arm out
+    of abduction entirely, so it stays comfortable on days the others don't. The elbow
+    drifting backwards means subscap quit and pec took over: that is the rep to stop on, not
+    a rep to grind out.
+
+- id: serratus_punch
+  name: Serratus Punch
+  muscles: [serratus]
+  pattern: prehab
+  group: scapula
+  gym: "Supine, arm vertical with a light DB; punch the shoulder blade off the floor without bending the elbow. 3 x 12-15."
+  home: "Band serratus punch, anchor behind you, arm at ~120 deg. 3 x 15."
+  home_equipment: [flat_band, bodyweight]
+  load_home: band
+  notes: >
+    Protraction, kept below shoulder height. Serratus is the primary upward rotator of the
+    scapula; when it can't hold the blade, upper trap does the job instead and the neck is
+    what gets sore.
+
+- id: pushup_plus
+  name: Push-Up Plus
+  muscles: [serratus, chest]
+  pattern: push
+  group: scapula
+  gym: "Push-up, then at the top push the floor away until the blades wrap around the ribs. 3 x 8-12."
+  home: "Same with hands on a counter to take the load off. 3 x 10-15."
+  home_equipment: [bodyweight]
+  notes: >
+    The loaded serratus dose, and closed-chain, so the humeral head stays centred throughout.
+    Stop the descent when the elbows reach the line of the torso; deeper loads the front of
+    the shoulder rather than the chest.
+
+- id: prone_ytw
+  name: Prone Y-T-W
+  muscles: [lower_traps, rear_delts, supraspinatus, infraspinatus]
+  pattern: prehab
+  group: scapula
+  gym: "Prone on an incline bench with light DBs: 8 Y, 8 T, 8 W. Thumbs up, no shrug."
+  home: "Prone on the floor or over a foam roller, no weight. 8 of each, 2 rounds."
+  home_equipment: [bodyweight, foam_roller]
+  notes: >
+    Lower and middle trapezius with the upper trap deliberately quiet. The activation ratio
+    is the whole point of the exercise, not the load - any shrug and the set is training the
+    exact compensation it exists to undo. Light stays light on this one.
+
+- id: band_pull_apart
+  name: Band Pull-Apart
+  muscles: [rear_delts, mid_back]
+  pattern: prehab
+  group: scapula
+  gym: "Band pull-apart at chest height, arms straight. 3 x 15-20."
+  home: "Same. 3 x 20."
+  home_equipment: [flat_band]
+  load_home: band
+  notes: >
+    Cheap enough to run daily and to fill the rest between sets of something else. Keep it at
+    or below chest height; taking it overhead adds shoulder stress for no extra benefit.
+
+- id: scapular_pullup
+  name: Scapular Pull-Up
+  muscles: [lats, lower_traps]
+  pattern: prehab
+  group: scapula
+  gym: "Hang with straight arms, then pull the shoulders down and back without bending the elbows. 3 x 8 with a 2 s hold."
+  home: "Same on the pull-up bar, toes lightly on the floor to unload if needed. 3 x 8."
+  home_equipment: [pullup_bar]
+  notes: >
+    Trains the active hang. A relaxed dead hang puts passive traction through the shoulder;
+    learning to set the blades first makes every pull-up safer. These go before any pulling.
+
+- id: wall_slide
+  name: Wall Slide
+  muscles: []
+  pattern: mobility
+  group: scapula
+  gym: "Forearms on the wall, slide up while pushing into it; stop where the shoulder starts to shrug. 8-10 slow reps."
+  home: "Same on a wall or doorframe, optionally with a band round the wrists."
+  home_equipment: [bodyweight, flat_band]
+  load_home: band
+  notes: >
+    Upward rotation practice with the serratus doing the rotating. Unloaded on purpose so it
+    can sit in the morning block and in every warm-up. The height at which the shrug starts
+    is the honest current ceiling for overhead work, and it should climb over the weeks.
+
+- id: sleeper_stretch
+  name: Sleeper Stretch
+  muscles: []
+  pattern: mobility
+  group: cuff
+  gym: "Side-lying on the side being stretched, arm at 90 deg, gently rotate the forearm down. 3 x 30 s, mild stretch only."
+  home: "Same on a bed or a mat."
+  home_equipment: [bodyweight]
+  notes: >
+    Posterior capsule stretch. Gentler on the top of the shoulder than a hard cross-body
+    stretch for the same range. Mild means mild: forcing it irritates the joint.
+
+- id: doorway_pec_stretch
+  name: Doorway Pec Stretch
+  muscles: []
+  pattern: mobility
+  group: scapula
+  gym: "Forearm on a doorframe at ~90 deg, step through gently. 2 x 30 s/side."
+  home: "Same. Ribs down - the stretch belongs to the chest, not the lower back."
+  home_equipment: [bodyweight]
+  notes: >
+    Sits between sets of pressing, where the rest is otherwise dead time and the chest is
+    what just shortened. Elbow at shoulder height and not above it, and stop at a mild
+    stretch: forcing end-range external rotation with the arm raised strains the front of
+    the shoulder.
+
+- id: chin_tuck
+  name: Chin Tuck (Deep Neck Flexors)
+  muscles: [neck]
+  pattern: prehab
+  group: scapula
+  gym: "Supine, gently nod the chin without lifting the head off the floor. 3 x 10 s holds."
+  home: "Same, or standing with the back of the head against a wall. 3 x 10 s."
+  home_equipment: [bodyweight]
+  load_gym: bodyweight
+  load_home: bodyweight
+  notes: >
+    Deep neck flexor endurance is what stops levator and upper trap holding the head up all
+    day, which is the same compensation that fatigues the scapula. Endurance, never load:
+    holds, not reps against resistance.
+
+# ---- Carry / grip ----
+- id: farmer_carry
+  name: Farmer Carry
+  muscles: [grip, core, traps]
+  pattern: carry
+  group: carry
+  gym: "Moderate-heavy DB/KB carry. 3 x 30-40 m. Blades down and set; the moment it turns into a shrug the load is too heavy."
+  home: "Backpack or water-jug carry. 3 x 40 s. Same rule."
+  home_equipment: [bodyweight]
+  notes: >
+    Grip, core and posture in one. A carry heavy enough to force a reflexive shrug trains
+    upper-trap dominance; slightly lighter with the scapula held is the version that helps
+    posture.
+
+# ---- Core ----
+# Trunk tags: name the structure (deep_core, obliques, rectus_abdominis) when it is the
+# movement's purpose; keep `core` for incidental bracing; never `core` and a child together.
+- id: pallof_press
+  name: Pallof Press
+  muscles: [obliques, deep_core]
+  pattern: core
+  group: core
+  gym: "Cable Pallof press. 3 x 12/side."
+  home: "Band Pallof press (anchor at chest height). 3 x 12/side."
+  home_equipment: [flat_band]
+  load_home: band
+
+- id: captains_chair
+  name: Captain's Chair Knee Raise
+  muscles: [hip_flexors, rectus_abdominis]
+  pattern: core
+  group: core
+  gym: "Captain's chair knee raise (back supported, forearms on the pads). 3 x 12-16."
+  home: "Floor reverse crunch or a supported knee raise. 3 x 12-15."
+  home_equipment: [bodyweight]
+  notes: >
+    The chair supports the back and the arms, so nothing hangs and the shoulders stay out of
+    it. A hanging knee raise is a separate, harder variant, not a substitute.
+
+- id: dead_bug
+  name: Dead Bug
+  muscles: [deep_core]
+  pattern: core
+  group: core
+  gym: "Dead bug. 3 x 10/side."
+  home: "Dead bug. 3 x 10/side."
+  home_equipment: [bodyweight]
+
+- id: bird_dog
+  name: Bird Dog
+  muscles: [spinal_erectors, glutes]
+  pattern: core
+  group: core
+  gym: "Bird dog. 3 x 8/side, 3-5s hold."
+  home: "Bird dog. 3 x 8/side."
+  home_equipment: [bodyweight]
+  load_gym: bodyweight
+  load_home: bodyweight
+  notes: "McGill big-3 staple."
+
+- id: side_plank
+  name: Side Plank
+  muscles: [obliques, spinal_erectors]
+  pattern: core
+  group: core
+  gym: "Side plank. 3 x 20-30s/side."
+  home: "Side plank. 3 x 20-30s/side."
+  home_equipment: [bodyweight]
+  load_gym: bodyweight
+  load_home: bodyweight
+
+- id: mcgill_curlup
+  name: McGill Curl-Up
+  muscles: [rectus_abdominis]
+  pattern: core
+  group: core
+  gym: "McGill curl-up (one knee bent, hands under low back). 3 x 6."
+  home: "McGill curl-up. 3 x 6."
+  home_equipment: [bodyweight]
+  load_gym: bodyweight
+  load_home: bodyweight
+
+- id: glute_bridge_march
+  name: Glute Bridge March
+  muscles: [glutes, deep_core]
+  pattern: core
+  group: core
+  gym: "Glute bridge march. 2 x 8/side."
+  home: "Glute bridge march. 2 x 8/side."
+  home_equipment: [bodyweight]
+  load_gym: bodyweight
+  load_home: bodyweight
+
+- id: hip_abduction
+  name: Side-Lying Hip Abduction
+  muscles: [glute_medius]
+  pattern: prehab
+  group: core
+  gym: "Side-lying abduction, or banded. 3 x 12-15/side."
+  home: "Side-lying abduction with a band above the knees. 3 x 12-15/side."
+  home_equipment: [loop_band]
+  load_home: band
+  load_gym: band
+  notes: >
+    Hip strengthening adds to quad work for knee health. Cheap, and it belongs in a lower-body
+    warm-up.
+
+# ---- Morning mobility + session warm-up / cool-down ----
+# These carry no `muscles:` on purpose: a warm-up is preparation, not an exposure, and
+# tagging it would pay down a weekly muscle deficit without a working set being done.
+# Nothing in the morning block loads spinal flexion; discs are most loaded soon after waking.
+
+- id: pulse_raiser
+  name: Pulse Raiser
+  muscles: []
+  pattern: warmup
+  group: warmup_cooldown
+  gym: "5 min bike, row or incline walk. Easy - break a light sweat, hold a conversation."
+  home: "5 min easy on the rower, brisk walk, stair laps or skipping. Same target: warm, not tired."
+  home_equipment: [bodyweight, rower]
+  notes: >
+    The R of RAMP. Raises muscle temperature and blood flow, which is the part of a warm-up
+    with an actual performance effect; the stretching is not.
+
+- id: ramp_sets
+  name: Ramp Sets (first lift only)
+  muscles: []
+  pattern: warmup
+  group: warmup_cooldown
+  gym: "2 sets on the day's first big lift: ~50% x 5, ~70% x 3. Rest 60 s, then working sets."
+  home: "2 easy sets of the first movement - lighter band, or slower bodyweight reps."
+  home_equipment: [flat_band, bodyweight]
+  load_home: band
+  notes: >
+    The P of RAMP. Specific practice at the pattern, not general fatigue. Only the first
+    compound needs it; accessories inherit the warm-up.
+
 - id: cat_camel
   name: Cat-Camel
   muscles: []
   pattern: mobility
   group: mobility
-  load_gym: bodyweight
-  load_home: bodyweight
-  gym: "On hands and knees, slowly round and arch the back. 8-10 reps."
-  home: "Same."
+  gym: "5-8 slow cycles, quadruped. Motion, not a stretch - never push into end range."
+  home: "5-8 slow cycles. Reduces spine viscosity before anything else is asked of it."
   home_equipment: [bodyweight]
-- id: hip_flexor_stretch
-  name: Half-Kneeling Hip Flexor Stretch
+  notes: >
+    McGill's own preface to the big-3, and deliberately not a stretch: the cycles are
+    unloaded and mid-range, which is what makes it safe in the morning window when a
+    loaded or end-range flexion (toe touches, seated forward fold, weighted crunches)
+    is not.
+
+- id: hip_flexor_mob
+  name: Half-Kneeling Hip Flexor Mobilisation
   muscles: []
   pattern: mobility
   group: mobility
-  load_gym: bodyweight
-  load_home: bodyweight
-  gym: "Half-kneeling, squeeze the back glute and shift forward. 30 s/side."
-  home: "Same."
+  gym: "Half-kneeling, squeeze the glute, ribs down, 5 slow reps/side into the stretch."
+  home: "Same on a cushion. Dynamic reps, not a 60 s hold."
   home_equipment: [bodyweight]
+  notes: "The desk-job counter. Short hip flexors tip the pelvis and load the lower back."
+
 - id: thoracic_rotation
-  name: Open Book Rotation
+  name: Open-Book Thoracic Rotation
   muscles: []
   pattern: mobility
   group: mobility
-  load_gym: bodyweight
-  load_home: bodyweight
-  gym: "Side-lying, rotate the top arm open. 8/side."
-  home: "Same."
+  gym: "Side-lying open book, 8 slow reps/side, exhale into the rotation."
+  home: "Same. Rotation comes from the ribs, not the lower back."
   home_equipment: [bodyweight]
-- id: chin_tuck
-  name: Chin Tuck
-  muscles: [neck]
+  notes: "A stiff thoracic spine makes the shoulder and the lumbar spine take the range instead."
+
+- id: shoulder_cars
+  name: Shoulder CARs
+  muscles: []
   pattern: mobility
   group: mobility
-  load_gym: bodyweight
-  load_home: bodyweight
-  gym: "Seated tall, draw the chin straight back. 10 x 5 s."
-  home: "Same."
+  gym: "3-5 slow controlled circles/side, biggest pain-free circle. Stop short of any pinch."
+  home: "Same, standing. Deliberately slow - this is control, not a swing."
   home_equipment: [bodyweight]
+  notes: "Active shoulder range before any pressing or pulling."
+
+- id: leg_swings
+  name: Leg Swings
+  muscles: []
+  pattern: mobility
+  group: mobility
+  gym: "10 front-back and 10 side-side per leg, holding support. Build range gradually."
+  home: "Same, hand on a wall."
+  home_equipment: [bodyweight]
+  notes: "Dynamic hip range. Swings before lifting; long static holds after, not before."
+
 - id: ankle_rocks
-  name: Ankle Rocks
+  name: Ankle Dorsiflexion Rocks
   muscles: []
   pattern: mobility
   group: mobility
-  load_gym: bodyweight
-  load_home: bodyweight
-  gym: "Knee-to-wall ankle rocks. 10/side."
-  home: "Same."
+  gym: "Half-kneeling, drive the knee over the toes. 10 slow reps/side."
+  home: "Same, foot flat, heel down throughout."
   home_equipment: [bodyweight]
+  notes: "Restricted dorsiflexion pushes squat depth into the knee and the lower back."
+
+- id: cooldown_stretch
+  name: Cool-Down Static Stretch
+  muscles: []
+  pattern: cooldown
+  group: warmup_cooldown
+  gym: "5 min: 30-45 s holds on what was trained, plus hip flexors and chest. Nasal breathing."
+  home: "Same on a mat, plus a couple of minutes on the foam roller for whatever worked hardest."
+  home_equipment: [bodyweight, foam_roller]
+  notes: >
+    The one place long static holds belong. Held for this long before lifting they measurably
+    cut force output for a while afterwards, which is why they sit at the end of a session or
+    on their own days.
+
+# ---- Cardio / conditioning ----
+- id: daily_walk
+  name: Daily Walk (NEAT)
+  muscles: [cardiovascular]
+  pattern: cardio
+  group: cardio
+  gym: "Not a session - accumulate 8-10k steps/day. Walk calls, 10-min post-meal walks."
+  home: "Same - outdoor walk or treadmill. A big fat-loss lever if you sit most of the day."
+  home_equipment: [bodyweight]
+  notes: "Daily habit, every day. A short walk after meals is an easy way to fit it in."
+
+- id: zone2_cardio
+  name: Zone-2 Cardio
+  muscles: [cardiovascular]
+  pattern: cardio
+  group: cardio
+  gym: "Bike / row / incline treadmill 30-40 min, HR 120-140 (can hold a conversation)."
+  home: "Rower 30-40 min easy, or a brisk outdoor walk with hills. HR 120-140."
+  home_equipment: [bodyweight, rower]
+  notes: "Low-impact by design, easy on the knees. Aids fat loss and recovery."
+
+- id: jog
+  name: Easy Jog (phase in later)
+  muscles: [cardiovascular]
+  pattern: cardio
+  group: cardio
+  gym: "Treadmill easy jog, short intervals."
+  home: "Outdoor easy jog on soft surface (grass/track), start 10-15 min."
+  home_equipment: [bodyweight]
+  notes: "Introduce once leg strength and knee control are solid, a few months in. Build slowly."
+
+# ---- Isolation / accessory ----
+- id: wrist_curl
+  name: Wrist Curl
+  muscles: [grip]
+  pattern: isolation
+  group: arm_isolation
+  gym: "DB wrist curl, forearm on bench. 3 x 15-20."
+  home: "Band wrist curl, forearm on a table edge. 3 x 15-20."
+  home_equipment: [flat_band]
+  load_home: band
+
+- id: wrist_extension
+  name: Wrist Extension
+  muscles: [grip]
+  pattern: isolation
+  group: arm_isolation
+  gym: "DB reverse wrist curl, forearm on bench. 3 x 15-20."
+  home: "Band reverse wrist curl. 3 x 15-20."
+  home_equipment: [flat_band]
+  load_home: band
+  notes: "Balances wrist_curl - flexors get worked far more often than extensors."
+
+- id: bicep_curl
+  name: Bicep Curl
+  muscles: [biceps]
+  pattern: isolation
+  group: arm_isolation
+  gym: "DB bicep curl, standing. 3 x 8-12."
+  home: "Band bicep curl, standing on the band. 3 x 12-15."
+  home_equipment: [flat_band]
+  load_home: band
+
+- id: hammer_curl
+  name: Hammer Curl
+  muscles: [biceps, grip]
+  pattern: isolation
+  group: arm_isolation
+  gym: "DB hammer curl, neutral grip. 3 x 8-12."
+  home: "Band hammer curl, neutral grip. 3 x 12-15."
+  home_equipment: [flat_band]
+  load_home: band
+
+- id: tricep_pushdown
+  name: Tricep Pushdown
+  muscles: [triceps]
+  pattern: isolation
+  group: arm_isolation
+  gym: "Cable pushdown, elbows pinned. 3 x 10-15."
+  home: "Band pressdown, anchor overhead. 3 x 12-15."
+  home_equipment: [flat_band]
+  load_home: band
+
+- id: lateral_raise
+  name: DB Lateral Raise
+  muscles: [lateral_delts]
+  pattern: isolation
+  group: shoulder_back_isolation
+  gym: "DB lateral raise in the scapular plane (~30 deg forward), thumbs up, stopping at shoulder height. 3 x 12-15 light."
+  home: "Band lateral raise, stand on the band. Same plane, same ceiling. 3 x 12-15."
+  home_equipment: [loop_band]
+  load_home: band
+  notes: >
+    Raising in the scapular plane with the thumbs up and stopping at shoulder height trains
+    the same muscle while keeping the shoulder out of its most pinched position.
+
+- id: shrug
+  name: Shrug
+  muscles: [traps]
+  pattern: isolation
+  group: shoulder_back_isolation
+  gym: "DB or barbell shrug, straight up and down, brief hold at the top. 3 x 10-15."
+  home: "Band shrug, standing on the band. 3 x 15."
+  home_equipment: [flat_band]
+  load_home: band
+  notes: >
+    Upper trapezius. If neck or shoulder fatigue is an issue, balance it with trap3_raise and
+    prone_ytw, which load the lower and middle trapezius.
+
+- id: lat_pulldown
+  name: Lat Pulldown
+  muscles: [lats, biceps]
+  pattern: pull
+  group: shoulder_back_isolation
+  gym: "Cable lat pulldown, wide grip. 3 x 8-12."
+  home: "Band lat pulldown, anchor overhead. 3 x 12-15."
+  home_equipment: [flat_band]
+  load_home: band
+
+- id: leg_press
+  name: Leg Press
+  muscles: [quads, glutes]
+  pattern: squat
+  group: leg_isolation
+  gym: "Leg press machine. 3 x 10-12."
+  home: "Goblet squat or tempo bodyweight squat (3s down). 3 x 15."
+  home_equipment: [bodyweight]
+
+- id: leg_curl
+  name: Leg Curl
+  muscles: [hamstrings]
+  pattern: isolation
+  group: leg_isolation
+  gym: "Seated or lying leg curl machine. 3 x 10-15."
+  home: "Single-leg bodyweight or band RDL. 3 x 10/leg."
+  home_equipment: [bodyweight, flat_band]
+  load_home: band
+
+- id: leg_extension
+  name: Leg Extension
+  muscles: [quads]
+  pattern: isolation
+  group: leg_isolation
+  gym: "Leg extension machine. 3 x 10-15."
+  home: "Tempo bodyweight squat (3s down), or backpack goblet squat. 3 x 15."
+  home_equipment: [bodyweight]
+
+- id: walking_lunge
+  name: Walking Lunge
+  muscles: [quads, glutes]
+  pattern: squat
+  group: leg_isolation
+  gym: "DB walking lunge. 3 x 10/leg."
+  home: "Bodyweight walking lunge, backpack for load. 3 x 12/leg."
+  home_equipment: [bodyweight]
+
+- id: plank
+  name: Plank
+  muscles: [rectus_abdominis, deep_core]
+  pattern: core
+  group: core
+  gym: "Front plank, straight line hips to shoulders. 3 x 30-45s."
+  home: "Front plank. 3 x 30-45s."
+  home_equipment: [bodyweight]
+
+- id: russian_twist
+  name: Russian Twist
+  muscles: [obliques]
+  pattern: core
+  group: core
+  gym: "Seated russian twist, feet lifted. 3 x 15/side."
+  home: "Same, bodyweight or a backpack for load. 3 x 15/side."
+  home_equipment: [bodyweight]
+
+- id: cable_crunch
+  name: Cable Crunch
+  muscles: [rectus_abdominis]
+  pattern: core
+  group: core
+  gym: "Kneeling cable crunch, high anchor. 3 x 12-15."
+  home: "Band crunch, anchor overhead, kneeling. 3 x 12-15."
+  home_equipment: [flat_band]
+  load_home: band
+
+- id: seated_calf_raise
+  name: Seated Calf Raise
+  muscles: [calves]
+  pattern: calf
+  group: leg_isolation
+  gym: "Seated calf raise machine. 3 x 15-20."
+  home: "Seated calf raise, backpack on knees. 3 x 15-20."
+  home_equipment: [bodyweight]
+
+# ---- General gym work (plannable: false) ----
+# Listed so a day you chose this work can be logged; nothing schedules it for you. It can
+# still be pinned. Machine work has no home variant, on purpose.
+
+- id: hack_squat
+  name: Hack Squat
+  muscles: [quads, glutes]
+  pattern: squat
+  group: general_lower
+  plannable: false
+  gym: "Hack squat machine, feet mid-platform, back flat to the pad. 3 x 8-12."
+  home: ""
+  notes: >
+    Machine quad work with the torso supported, so the lower back carries much less than a
+    barbell squat does. A good pick on a day the back feels tired.
+
+- id: leg_press_wide
+  name: Leg Press (wide stance)
+  muscles: [quads, glutes]
+  pattern: squat
+  group: general_lower
+  plannable: false
+  gym: "Leg press, feet wide and high on the platform. 3 x 10-12."
+  home: ""
+  notes: >
+    The wide, high foot position shifts work toward the glutes and adductors; the leg_press
+    entry is the standard-stance quad version.
+
+- id: smith_squat
+  name: Smith Machine Squat
+  muscles: [quads, glutes]
+  pattern: squat
+  group: general_lower
+  plannable: false
+  gym: "Smith machine squat, feet slightly forward, to parallel. 3 x 8-10."
+  home: ""
+
+- id: bulgarian_split_squat
+  name: Bulgarian Split Squat
+  muscles: [quads, glutes]
+  pattern: squat
+  group: general_lower
+  plannable: false
+  gym: "Rear foot elevated on a bench, DBs at the sides. 3 x 8-10/leg."
+  home: "Rear foot on the couch, bodyweight or a loaded backpack. 3 x 10-12/leg."
+  home_equipment: [bodyweight]
+  load_home: bodyweight
+  notes: >
+    The loaded cousin of split_squat_rfe, which is the programmed version and stays the one a
+    session asks for.
+
+- id: hip_thrust_machine
+  name: Hip Thrust Machine
+  muscles: [glutes, hamstrings]
+  pattern: hinge
+  group: general_lower
+  plannable: false
+  gym: "Hip thrust machine, chin tucked, ribs down. 3 x 8-12."
+  home: ""
+
+- id: back_extension
+  name: 45-Degree Back Extension
+  muscles: [spinal_erectors, glutes, hamstrings]
+  pattern: hinge
+  group: general_lower
+  plannable: false
+  gym: "45-degree bench, hinge from the hips, spine neutral. 3 x 10-12."
+  home: ""
+  caution: >
+    Hinge at the hip with a neutral spine. Rounding to get depth turns this into loaded lumbar
+    flexion.
+  advisories:
+    - when: muscle_hot
+      threshold: 0.6
+      say: >-
+        The erectors are still carrying most of a recovery window. They hold the neutral spine
+        this movement depends on, and a tired one is how the hinge turns into lumbar flexion.
+
+- id: good_morning
+  name: Good Morning
+  muscles: [hamstrings, glutes, spinal_erectors]
+  pattern: hinge
+  group: general_lower
+  plannable: false
+  gym: "Barbell high on the traps, soft knees, hinge to mid-shin range. 3 x 8-10 light."
+  home: "Flat-band good morning, band under both feet and across the upper back. 3 x 12-15."
+  home_equipment: [flat_band]
+  load_home: band
+  caution: >
+    A long lever on a loaded spine. Keep it light and stop well short of the range where the
+    back rounds. The RDL trains the same hinge with a shorter lever.
+  advisories:
+    - when: pain_recent
+      severity: mild
+      within_days: 10
+      say: >-
+        The back has complained within the last ten days and this is the longest lever in the
+        catalog over a loaded spine. The RDL is the same hinge with a shorter one.
+
+- id: standing_calf_machine
+  name: Standing Calf Raise (machine)
+  muscles: [calves]
+  pattern: calf
+  group: general_lower
+  plannable: false
+  gym: "Standing calf machine, full stretch at the bottom, pause at the top. 3 x 12-15."
+  home: ""
+
+- id: dips
+  name: Dips
+  muscles: [chest, triceps, front_delts]
+  pattern: push
+  group: general_upper
+  plannable: false
+  gym: "Parallel bars or dip station, slight forward lean. 3 x 6-10."
+  home: ""
+  caution: >
+    Stop where the upper arm reaches parallel rather than sinking, and skip them on a day the
+    shoulder is already sore. The bottom of a dip is the deepest loaded end-range position the
+    shoulder sees.
+  advisories:
+    - when: muscle_hot
+      threshold: 0.6
+      say: >-
+        The shoulder is still most of the way through its recovery window, and the bottom of a
+        dip is the deepest loaded position it sees all week. The neutral-grip press trains the
+        same push with the elbow kept in front of the torso.
+    - when: pain_recent
+      severity: mild
+      within_days: 7
+      say: >-
+        This one hurt within the last week. Give it the week and come back to it.
+
+- id: assisted_pullup
+  name: Assisted Pull-Up
+  muscles: [lats, mid_back, biceps]
+  pattern: pull
+  group: general_upper
+  plannable: false
+  gym: "Assisted pull-up machine, or a long band under one knee. 3 x 6-10."
+  home: "Band-assisted pull-up on the bar, band under one knee. 3 x 6-10."
+  home_equipment: [pullup_bar, flat_band]
+  load_home: band
+  notes: >
+    The regression of pullup, for days a full one isn't there. The pullup entry stays the one
+    a session asks for.
+
+    `load_home: band` is the one place in this catalog where the band assists rather than
+    resists, so the tension logged against a set is how much help was used: a lighter band is
+    a harder set, the opposite of everywhere else.
+
+- id: chest_press_machine
+  name: Chest Press Machine
+  muscles: [chest, triceps, front_delts]
+  pattern: push
+  group: general_upper
+  plannable: false
+  gym: "Seated chest press machine, neutral or slightly narrow grip. 3 x 8-12."
+  home: ""
+  caution: >
+    Stop the handles level with the chest rather than letting them travel behind it; end-range
+    horizontal extension stresses the front of the shoulder.
+
+- id: pec_deck
+  name: Pec Deck / Cable Flye
+  muscles: [chest, front_delts]
+  pattern: isolation
+  group: general_upper
+  plannable: false
+  gym: "Pec deck or standing cable flye, elbows soft. 3 x 12-15."
+  home: "Flat-band standing flye, anchor behind you at chest height. 3 x 15."
+  home_equipment: [flat_band]
+  load_home: band
+  caution: >
+    Keep the hands in view. A deep flye stretch puts the shoulder at end range under load.
+
+- id: seated_row_machine
+  name: Seated Row (machine)
+  muscles: [mid_back, lats, biceps]
+  pattern: pull
+  group: general_upper
+  plannable: false
+  gym: "Seated row machine, chest against the pad, elbows past the ribs. 3 x 10-12."
+  home: ""
+
+- id: straight_arm_pulldown
+  name: Straight-Arm Pulldown
+  muscles: [lats]
+  pattern: isolation
+  group: general_upper
+  plannable: false
+  gym: "High cable, straight arms, sweep to the thighs. 3 x 12-15."
+  home: "Flat-band straight-arm pulldown from a high anchor. 3 x 15."
+  home_equipment: [flat_band]
+  load_home: band
+
+- id: preacher_curl
+  name: Preacher Curl
+  muscles: [biceps]
+  pattern: isolation
+  group: general_upper
+  plannable: false
+  gym: "Preacher bench, EZ bar or DB, full range. 3 x 10-12."
+  home: ""
+  caution: >
+    The fully extended bottom of a preacher curl loads the biceps tendon most. Start light,
+    and stop if it pinches at the front of the shoulder rather than working the arm.
+
+- id: skull_crusher
+  name: Skull Crusher
+  muscles: [triceps]
+  pattern: isolation
+  group: general_upper
+  plannable: false
+  gym: "EZ bar or DBs, lying, elbows steady. 3 x 10-12."
+  home: ""
+
+- id: cable_lateral_raise
+  name: Cable Lateral Raise
+  muscles: [lateral_delts]
+  pattern: isolation
+  group: general_upper
+  plannable: false
+  gym: "Low cable, one arm, raise to shoulder height. 3 x 12-15."
+  home: "Loop-band lateral raise, band under the foot. 3 x 15."
+  home_equipment: [loop_band]
+  load_home: band
+  caution: >
+    Stop at shoulder height if raising higher is uncomfortable.
+
+- id: reverse_pec_deck
+  name: Reverse Pec Deck
+  muscles: [rear_delts, mid_back]
+  pattern: isolation
+  group: general_upper
+  plannable: false
+  gym: "Reverse pec deck, thumbs up, squeeze at the back. 3 x 12-15."
+  home: "Flat-band reverse flye at chest height. 3 x 15."
+  home_equipment: [flat_band]
+  load_home: band
+
+- id: wrist_roller
+  name: Wrist Roller
+  muscles: [grip]
+  pattern: isolation
+  group: general_upper
+  plannable: false
+  gym: "Wrist roller at shoulder height, roll up and down under control. 2-3 sets."
+  home: ""
+
+- id: farmer_walk_heavy
+  name: Heavy Farmer's Walk
+  muscles: [grip, traps, obliques]
+  pattern: carry
+  group: general_upper
+  plannable: false
+  gym: "Heavy DBs or a trap bar, tall posture, 30-40 m. 3 trips."
+  home: ""
+  notes: >
+    The heavy version of farmer_carry, which stays lighter because it is there for grip and
+    trunk control rather than for load.
+
+- id: stepper
+  name: Stair Stepper
+  muscles: [quads, glutes, cardiovascular]
+  pattern: cardio
+  group: general_conditioning
+  plannable: false
+  gym: "Stair stepper, 15-25 min steady. Don't lean on the handles."
+  home: ""
+
+- id: ski_erg
+  name: Ski Erg
+  muscles: [lats, triceps, rectus_abdominis, cardiovascular]
+  pattern: cardio
+  group: general_conditioning
+  plannable: false
+  gym: "Ski erg, 10-20 min steady or intervals."
+  home: ""
+  caution: >
+    The catch starts with the hands overhead, a loaded overhead position. If overhead work is
+    uncomfortable, start with a shorter, chest-height pull before using the full range.
+
+- id: sled_push
+  name: Sled Push
+  muscles: [quads, glutes, calves, cardiovascular]
+  pattern: cardio
+  group: general_conditioning
+  plannable: false
+  gym: "Sled push, 20-30 m, walk back. 5-8 trips."
+  home: ""
+  notes: >
+    All concentric, no eccentric loading, so it costs little recovery for the work done.
+    Useful on a day the legs are sore but the conditioning is still wanted.
+
+- id: battle_ropes
+  name: Battle Ropes
+  muscles: [front_delts, core, grip, cardiovascular]
+  pattern: cardio
+  group: general_conditioning
+  plannable: false
+  gym: "Battle ropes, 30 s on / 30 s off x 8-10."
+  home: ""
+  caution: >
+    Waves are repeated shoulder movement under fatigue. Keep the amplitude small and the sets
+    short, and stop when the shoulder starts aching rather than the lungs.
+
+- id: elliptical
+  name: Elliptical
+  muscles: [quads, glutes, cardiovascular]
+  pattern: cardio
+  group: general_conditioning
+  plannable: false
+  gym: "Elliptical, 20-30 min conversational."
+  home: ""
+  notes: >
+    Low-impact zone-2 work. It does not load bone; impact and lifting (bone_hops and the
+    strength work) do that.
+
+# ---- Foot and cuff additions ----
+
+- id: tib_post_raise
+  name: Resisted Foot Inversion (tibialis posterior)
+  muscles: [tibialis, feet]
+  pattern: prehab
+  group: calf_foot
+  gym: "Seated, band around the forefoot anchored to the outside. Turn the sole inward against
+    the band, slow return. 3 x 15/side."
+  home: "Loop band around the forefoot, other end under the opposite foot. Same inward turn.
+    3 x 15/side."
+  home_equipment: [loop_band]
+  load_home: band
+  notes: >
+    Tibialis posterior, the main dynamic support of the arch, which tib_raise (tibialis
+    anterior) does not reach. Together with short_foot and toe_yoga (intrinsics), calf_raise
+    (gastrosoleus) and tib_raise, it rounds out lower-leg and foot strength.
+
+    Slow and light. It is a small muscle with a long tendon and it responds to repetition
+    rather than load.
+
+- id: side_lying_wiper
+  name: Side-Lying Wiper
+  muscles: [subscapularis]
+  pattern: prehab
+  group: cuff
+  gym: "Side-lying on the working side, elbow tucked at 90 degrees, forearm sweeping across the
+    belly like a windscreen wiper against a light DB. 3 x 12-15."
+  home: "Same position, flat band anchored at floor level for the inward sweep. 3 x 15."
+  home_equipment: [flat_band]
+  load_home: band
+  notes: >
+    Subscapularis strengthening. Of the belly press, bear hug and side-lying wiper, the wiper
+    gives the best subscapularis activation; the other two are better known as tests.
+
+    It complements belly_press rather than repeating it: the belly press biases the upper
+    fibres, the lift-off position biases the lower, and this one loads the sweep between them.
+
+- id: overhead_press_general
+  name: Overhead Press
+  muscles: [front_delts, triceps, supraspinatus]
+  pattern: push
+  group: general_upper
+  plannable: false
+  gym: "Barbell or DB overhead press. Build from a landmine or high-incline angle first."
+  home: ""
+  caution: >
+    Build up in order: cuff and scapular control first, then loaded angles below shoulder
+    height, then vertical. If it pinches at the top or aches the next morning, the answer is a
+    shallower angle, not a lighter bar.
+
+- id: upright_row
+  name: Upright Row
+  muscles: [lateral_delts, traps]
+  pattern: pull
+  group: general_upper
+  plannable: false
+  gym: "Barbell or cable upright row."
+  home: ""
+  caution: >
+    Keep the elbows below shoulder height and stop at whatever elevation is comfortable:
+    internal rotation combined with elevation narrows the space at the top of the shoulder.
+    face_pull trains the same muscles in the opposite rotation.
+
+- id: behind_neck_press
+  name: Behind-the-Neck Press or Pulldown
+  muscles: [front_delts, lats, traps]
+  pattern: push
+  group: general_upper
+  plannable: false
+  gym: "Barbell press or lat pulldown taken behind the head."
+  home: ""
+  caution: >
+    Forces maximal external rotation with the arm fully raised, which needs a lot of shoulder
+    mobility. The in-front version of either movement trains the same muscles and gives up
+    nothing.
+
+# ---- Additional movements ----
+- id: quad_isometric
+  name: Long-Lever Quad Isometric (Wall Sit / Spanish Squat)
+  muscles: [quads]
+  pattern: prehab
+  group: squat
+  gym: Spanish squat with a band behind the knees, or wall sit. 5 x 45 s, 60 s rest. Both legs, then a set on one leg.
+  home: Band Spanish squat (loop band anchored behind the knees) or a plain wall sit. 5 x 45 s.
+  home_equipment: [loop_band, bodyweight]
+  load_home: band
+  notes: >
+    A good opener for a knee session and the one to keep on a low-energy day. Long isometric
+    holds load the quads hard with almost no joint movement, so they are easy to tolerate when
+    moving through range is not. Builds a strength base before harder single-leg work.
+- id: single_leg_extension
+  name: Single-Leg Knee Extension
+  muscles: [quads]
+  pattern: squat
+  group: leg_isolation
+  gym: Single-leg leg-extension machine. Start with the weaker leg and match its reps on the other side. 3 x 10-12.
+  home: Seated single-leg extension against a flat band anchored behind you, or ankle-weighted. 3 x 12-15, 3 s hold at the top.
+  home_equipment: [flat_band, bodyweight]
+  load_home: band
+  notes: >
+    Isolates the quadriceps with nowhere to hide. Working one leg at a time shows any
+    left-right difference; start with the weaker side and cap the stronger side at the same
+    reps so the gap closes instead of widening.
+- id: step_down_easy
+  name: Eccentric Step-Down (Low Step)
+  muscles: [quads, glutes]
+  pattern: squat
+  group: squat
+  gym: Step-down from a 2-4" box or the bottom stair, 3 s lowering, tap the heel, drive back up. 3 x 8/leg.
+  home: Step-down from the bottom stair or a thick book stack, same tempo.
+  home_equipment: [bodyweight]
+  notes: >
+    The regressed rung of step_down. If the knee collapses inward on the higher step, drop to
+    this one: same movement and tempo through less range, so the eccentric control it trains
+    is unchanged.
+- id: step_down
+  name: Eccentric Step-Down
+  muscles: [quads, glutes]
+  pattern: squat
+  group: squat
+  progression_pattern: single_leg_squat
+  ladder: [step_down_easy, step_down, step_down_weighted]
+  gym: Step-down from a 6-8" box, 3 s lowering, tap the heel, drive back up. 3 x 8-10/leg.
+  home: Stair step-down, same tempo. Hand on the wall only if the knee dives inward.
+  home_equipment: [bodyweight]
+  advisories:
+    - when: ladder_held
+      say: The ladder is held, so today is the current step height done well rather than the next one. The hold is about how the last one went, not about the movement.
+    - when: pain_recent
+      severity: mild
+      within_days: 7
+      say: The knee was sore within the last week. Drop to the lower step rather than skipping the movement; the slow lowering is the part worth keeping.
+  notes: >
+    Trains eccentric control of the knee. Watch the knee track over the second toe: if it
+    collapses inward, the step is too high, so lower it rather than fighting it. The middle
+    rung of its own ladder.
+- id: step_down_weighted
+  name: Eccentric Step-Down (Loaded)
+  muscles: [quads, glutes]
+  pattern: squat
+  group: squat
+  gym: Step-down from a 6-8" box holding a DB goblet-style, 3 s lowering. 3 x 8/leg.
+  home: Stair step-down holding a filled water jug or a loaded backpack, same tempo.
+  home_equipment: [bodyweight]
+  load_gym: weight
+  load_home: weight
+  notes: >
+    The advanced rung, once the unloaded version is clean and pain-free for three sessions
+    with no next-morning swelling. Add load before adding depth.
+- id: posterior_lunge
+  name: Posterior (Reverse) Lunge
+  muscles: [quads, glutes]
+  pattern: squat
+  group: squat
+  gym: Step backwards into a lunge, pause at the bottom, return. 3 x 12-15, alternating. About 80% of the weight stays on the front leg.
+  home: Same, bodyweight, hand on a wall if balance wobbles. 3 x 12-15.
+  home_equipment: [bodyweight]
+  notes: >
+    Stepping back rather than forward keeps the front shin more vertical and asks the knee to
+    decelerate less, which makes it a friendlier lunge than the forward version and a good
+    partner to split squats. The back knee stops short of the floor; no trunk rotation at the
+    bottom.
+- id: long_sitting_slr
+  name: Long-Sitting SLR - Lift Over
+  muscles: [quads, hip_flexors]
+  pattern: prehab
+  group: leg_isolation
+  gym: Sit tall, legs straight in front. Set a yoga block outside the shin. Push the knee down into the floor, keep the leg straight, lift it up and over the block and back. 3 x 10/side.
+  home: Same with a cushion or a book as the object. 3 x 10/side.
+  home_equipment: [bodyweight]
+  notes: >
+    A straight-leg raise with a lateral obstacle: quad work with the knee locked out, the one
+    position where the glutes cannot share the load. Trains terminal knee extension and
+    complements single_leg_extension rather than repeating it. The lift itself is hip flexion
+    against gravity. Keep the back tall and the knee straight; rounding turns it into a
+    hip-flexor-only drill.
+- id: hamstring_curl
+  name: Hamstring Curl (band / slider / Nordic)
+  muscles: [hamstrings]
+  pattern: hinge
+  group: hinge
+  gym: Seated or lying hamstring curl machine, weaker leg first. 3 x 10-12/leg.
+  home: Slider or towel leg curl on a smooth floor, or band leg curl lying prone. 3 x 12/leg. Progress toward slow Nordic lowers.
+  home_equipment: [flat_band, bodyweight]
+  load_home: band
+  notes: >
+    Isolated knee-flexion work, done one leg at a time so a left-right difference is
+    measurable. Slow Nordic lowers are the hardest progression; earn them gradually.
+- id: copenhagen_plank
+  name: Copenhagen Plank (adductors)
+  muscles: [adductors, obliques]
+  pattern: core
+  group: hinge
+  gym: Copenhagen side plank, top leg on a bench. Start bent-knee. 3 x 15-20 s/side.
+  home: Same with the top leg on the couch. Bent-knee version until 20 s is easy, then straight-leg.
+  home_equipment: [bodyweight]
+  notes: >
+    The cheapest way to load the adductors, which help control the knee side to side. Start
+    bent-knee: the straight-leg version is far harder than it looks, and groin strains come
+    from skipping the progression.
+- id: single_leg_balance
+  name: Single-Leg Balance / Reach
+  muscles: [balance]
+  pattern: prehab
+  group: balance_impact
+  gym: "Single-leg stand, 30 s. Progress: eyes closed, then on a folded mat, then with a three-way toe reach."
+  home: Same, barefoot, next to a wall. 3 x 30 s/leg.
+  home_equipment: [bodyweight, foam_roller]
+  notes: >
+    Proprioception and single-leg stability. Two minutes a session on leg days. It carries no
+    muscle tag because balance is not a weekly muscle exposure.
+- id: double_leg_landing
+  name: Double-Leg Landing Mechanics
+  muscles: [quads, glutes, calves]
+  pattern: impact
+  group: balance_impact
+  gym: Drop from a low box (8-12"), land soft on both feet, hips back, knees over toes. 3 x 5. Quality over height.
+  home: Step off the bottom stair and land soft, or squat-jump and absorb the landing. 3 x 5.
+  home_equipment: [bodyweight]
+  notes: >
+    The bridge between strength and impact work. Coach the landing, not the jump: knees
+    tracking over the toes, no inward collapse, no audible thud. Hold the position cleanly for
+    five reps before moving to single-leg hops.
+- id: single_leg_hop
+  name: Single-Leg Hop and Hold
+  muscles: [quads, glutes, calves, balance]
+  pattern: impact
+  group: balance_impact
+  gym: Hop forward on one leg and stick the landing for 3 s. 3 x 5/leg. Then lateral, then rotational.
+  home: Same on a firm floor. Progress forward → lateral → 90-degree rotational only when each is clean.
+  home_equipment: [bodyweight]
+  notes: >
+    Advanced single-leg impact work. Gate it on strength, not on the calendar: step-downs and
+    double-leg landings should be clean first. It doubles as a test, since single-hop and
+    triple-hop distances compared between legs are a common measure of left-right symmetry.
+- id: cuff_isometric
+  name: Rotator Cuff Isometrics
+  muscles: [rotator_cuff]
+  pattern: prehab
+  group: cuff
+  gym: Elbow at the side, bent to 90 degrees. Press into a wall or doorframe — external, then internal, then abduction. 5 x 30 s each, at about 50-70% effort.
+  home: Same against a doorframe or a folded towel at the ribs. Daily is fine.
+  home_equipment: [bodyweight]
+  notes: >
+    An easy entry point for rotator cuff work. Isometric holds load the cuff without moving
+    the joint through range, so they are well tolerated on days nothing else is. Mild
+    discomfort during the hold is acceptable if it settles within 24 hours.
+- id: side_lying_er
+  name: Side-Lying External Rotation
+  muscles: [infraspinatus, teres_minor]
+  pattern: prehab
+  group: cuff
+  gym: Side-lying, top elbow pinned to the ribs at 90 degrees, towel under the arm. Rotate a light DB up to vertical, 3 s down. 3 x 12-15.
+  home: Same on the floor or the bed. A water bottle or a 1-2 kg weight is enough to start.
+  home_equipment: [bodyweight]
+  notes: >
+    Trains the rotator cuff in external rotation. Band external rotation is hardest at the end
+    of the range, where the band is longest; gravity here loads the middle of the range, so
+    both versions belong in a programme. Stays below shoulder height throughout. Keep it
+    light: this is cuff endurance work, not a strength lift.
+- id: scaption
+  name: Scaption Raise to 90 Degrees
+  muscles: [front_delts, rotator_cuff, serratus]
+  pattern: prehab
+  group: scapula
+  gym: Light DBs, thumbs up, raised in the scapular plane — about 30 degrees forward of straight out to the side. Stop at shoulder height, 3 s lowering. 3 x 10.
+  home: Same with water bottles or light DBs, or a flat band under both feet. 3 x 10-12, 3 s down.
+  home_equipment: [bodyweight, flat_band]
+  load_home: band
+  advisories:
+    - when: pain_recent
+      severity: mild
+      within_days: 5
+      say: The shoulder was sore within the last few days. Keep the movement, but raise only to the height that stays comfortable rather than to ninety degrees.
+  notes: >
+    A shoulder-friendly way to train raising the arm. The scapular plane and thumbs-up
+    position keep the top of the upper arm clear of the bony roof of the shoulder, so this is
+    gentler than a straight lateral raise. Stop at shoulder height and lower slowly.
+- id: serratus_scoop
+  name: Serratus Scoop - External Rotation, Band
+  muscles: [serratus, infraspinatus, teres_minor, lower_traps]
+  pattern: prehab
+  group: scapula
+  gym: Band around both wrists, palms up. Squeeze the shoulder blades back and pull the band apart, then keep that tension while the arms travel forward and back down. 3 x 12-15.
+  home: Same with a loop band around the wrists. 3 x 12-15.
+  home_equipment: [loop_band]
+  load_home: band
+  notes: >
+    Holds external rotation while the arms reach forward, so the cuff works isometrically and
+    the serratus does the moving. The band tension must never go slack; letting the wrists
+    fall in is the compensation to watch. Stays below shoulder height.
+- id: supine_er_ir
+  name: Supine Shoulder External / Internal Rotation
+  muscles: [infraspinatus, teres_minor, subscapularis]
+  pattern: prehab
+  group: cuff
+  gym: On the back, upper arm on the floor, elbow at 90 degrees. Rotate a light DB out, then in, slowly. 3 x 12-15 each direction.
+  home: Same on the floor or the bed with a light DB or a filled bottle.
+  home_equipment: [bodyweight]
+  notes: >
+    Lying down is what sets it apart from the band versions: the floor supports the shoulder
+    blade, so the rotation cannot be faked with a shrug or a trunk lean, and gravity loads the
+    middle of the range rather than the end. Both directions in one entry.
+- id: prone_yt
+  name: Prone Y and T Raises
+  muscles: [lower_traps, rear_delts, rotator_cuff]
+  pattern: prehab
+  group: scapula
+  gym: Prone on an incline bench, thumbs up. Y then T, 2 x 10-12 each, no weight to start.
+  home: Prone on the floor or over a foam roller, same. 2 x 12 each.
+  home_equipment: [bodyweight, foam_roller]
+  notes: Lower trap and scapular work. Almost no load is needed for this to be hard done properly.
+- id: bear_hold
+  name: Bear Position Hold + Shoulder Tap
+  muscles: [serratus, rotator_cuff, deep_core]
+  pattern: prehab
+  group: scapula
+  gym: Hands and knees, knees an inch off the floor, back flat. Hold. Progress by tapping the opposite shoulder, slowly, without the hips rotating. 3 x 20-30 s.
+  home: Same on the floor. Knees down first if the hold breaks before 20 s.
+  home_equipment: [bodyweight]
+  notes: >
+    Closed-chain shoulder stability. Most cuff work is open-chain, where the arm moves and the
+    cuff steers it; bearing weight through the hand compresses the joint and makes the cuff
+    co-contract to keep the shoulder centred. The shoulder tap is the progression and is a
+    stability demand, not a strength one: if the hips swing, the tap is too advanced and the
+    hold is still the exercise.
+- id: bent_over_row
+  name: Bent-Over Row - Dumbbell
+  muscles: [lats, mid_back, rear_delts, spinal_erectors]
+  pattern: pull
+  group: pull
+  gym: Hinge at the hips and HOLD the hinge. Both elbows drive back to the hip pockets. Moderate DBs, 3 x 12.
+  home: Flat band under both feet, same hinged position. 3 x 12-15.
+  home_equipment: [flat_band]
+  load_home: band
+  caution: Keep the lumbar spine neutral. If the hinge position is lost under load, end the set rather than grinding through.
+  notes: >
+    A row that also trains holding an isometric hip hinge, which a chest-supported row removes.
+    Shoulder blades retracted, chin tucked, back flat throughout.
+- id: seated_row
+  name: Seated Row
+  muscles: [lats, mid_back, rear_delts, biceps]
+  pattern: pull
+  group: pull
+  gym: Seated cable or machine row, chest tall, elbows to the ribs. Heavy as tolerated, 3 x 8-12.
+  home: Flat-band row anchored at chest height, seated on the floor. 3 x 12-15.
+  home_equipment: [flat_band]
+  load_home: band
+  notes: >
+    A supported horizontal pull and a good place to go genuinely heavy: the arm stays below
+    shoulder height and the back does the work. Load it enough to drive a strength change;
+    very light weights will not.
+- id: incline_pushup
+  name: Incline Push-Up
+  muscles: [chest, triceps, core]
+  pattern: push
+  group: push
+  gym: Hands on a bench or bar, body straight. 3 x 10-15. Lower the surface as it gets easy.
+  home: Hands on the kitchen counter, then a chair, then the floor. 3 x 12-15.
+  home_equipment: [bodyweight]
+  notes: >
+    The self-regulating press: the height of the surface is the load, so it can be dialled to
+    the day. Keep the shoulder blades retracted throughout; shoulders rounding forward under
+    the press is the fault to watch.
+- id: glute_bridge_press
+  name: Glute Bridge Chest Press
+  muscles: [chest, triceps, glutes]
+  pattern: push
+  group: push
+  gym: Shoulders on the floor, hips bridged, press two DBs from the ribs. 3 x 10-12 light.
+  home: Same with a flat band run under the upper back, or two filled bottles. 3 x 12.
+  home_equipment: [flat_band]
+  load_home: band
+  notes: >
+    A shoulder-friendly press. The floor stops the elbows travelling below the trunk, which
+    limits stretch on the front of the shoulder, and nothing goes overhead. Holding the bridge
+    adds glute work.
+- id: db_curl
+  name: DB / Band Biceps Curl
+  muscles: [biceps, grip]
+  pattern: pull
+  group: arm_isolation
+  gym: Standing DB curl, elbows at the ribs, no swing. 3 x 10-12.
+  home: Flat band under both feet, same strict form. 3 x 12-15.
+  home_equipment: [flat_band]
+  load_home: band
+  notes: >
+    Direct elbow flexion. Rows load the biceps only incidentally, so this is the dedicated
+    biceps work. The shoulder never leaves neutral, which makes it an easy upper-body addition.
+- id: overhead_press
+  name: Landmine / DB Overhead Press
+  muscles: [front_delts, triceps, serratus]
+  pattern: push
+  group: push
+  caution: Press only through a comfortable range. If overhead work is uncomfortable, use the landmine angle or stop at the height that stays comfortable.
+  gym: Landmine press first (the angled path is kinder), then neutral-grip DB overhead press. 3 x 8-10.
+  home: Flat-band overhead press, or a half-kneeling single-arm band press. 3 x 12.
+  home_equipment: [flat_band]
+  load_home: band
+  notes: >
+    Vertical pressing. The landmine is the easier entry because its angled path keeps the arm
+    short of straight overhead; progress to the neutral-grip DB press once that is solid. Ribs
+    down, glutes tight, no arching through the lower back to finish the rep.
+- id: hollow_hold
+  name: Hollow Hold / Heel Taps
+  muscles: [rectus_abdominis]
+  pattern: core
+  group: core
+  gym: Hollow hold, arms by the sides to start. 3 x 20-30 s.
+  home: Same, or alternating heel taps with the low back pressed flat. 3 x 12/side.
+  home_equipment: [bodyweight]
+  notes: A floor alternative to hanging knee raises, with no grip or shoulder load.
+- id: bike_intervals
+  name: Bike Intervals
+  muscles: [cardiovascular]
+  pattern: cardio
+  group: cardio
+  gym: "Stationary bike: 6-8 x 1 min hard / 2 min easy, after a 5 min warm-up. Twice a week."
+  home: Same on any bike, or brisk uphill walking intervals if there is no bike.
+  home_equipment: [bodyweight]
+  notes: >
+    An entry point to interval training. The bike is low-impact and uses no upper body, so it
+    is the easiest place to add intensity without joint stress. Longer rests than
+    hiit_intervals (2 min vs 1) because this is the introduction to the intensity, not a
+    conditioning peak.
+- id: hiit_intervals
+  name: Interval Conditioning
+  muscles: [cardiovascular]
+  pattern: cardio
+  group: cardio
+  gym: "Bike or rower: 8-10 x 1 min hard / 1 min easy, after a 5 min warm-up. Twice a week at most."
+  home: Rower intervals, same structure. Hard means hard — conversation impossible by the end of the minute.
+  home_equipment: [rower, bodyweight]
+  notes: >
+    The fuller version of bike_intervals, with shorter rests and the rower allowed. Higher
+    intensity interval work is an efficient way to build cardiorespiratory fitness. On the
+    rower, stop the set if posture or shoulder-blade control breaks down under fatigue.
+- id: walk_run
+  name: Graded Walk-Run Return
+  muscles: [cardiovascular]
+  pattern: cardio
+  group: cardio
+  gym: "Treadmill: 1 min jog / 4 min walk x 5-6. Add roughly 10-15% to the jog interval per week."
+  home: Same outdoors on a flat, even route. Three times a week, never on consecutive days.
+  home_equipment: [bodyweight]
+  notes: >
+    A graded way to build up to continuous jogging. Gate it on readiness, not the calendar:
+    brisk walking pain-free with no limp, clean eccentric step-downs (3 x 8 per leg, no inward
+    collapse) and 25 single-leg heel raises per side. Back off on next-morning pain or any
+    swelling; that means the previous step was the right size and this one was not. A
+    comfortable 20-minute jog is a fine ceiling to stop at.
+- id: shoulder_pendulum
+  name: Shoulder Pendulum + Scapular Circles
+  muscles: []
+  pattern: mobility
+  group: mobility
+  gym: Lean on a table, let one arm hang and swing it in small circles. 30 s each direction, then 10 slow scapular circles standing.
+  home: Same, leaning on the back of a chair.
+  home_equipment: [bodyweight]
+  notes: >
+    Gentle shoulder mobility. Shoulder CARs push the biggest circle available; a pendulum
+    deliberately does not, which makes it the easier option. Progress to full CARs once the
+    full range is comfortable.
+- id: thoracic_windmill
+  name: Seated Thoracic Windmill
+  muscles: []
+  pattern: mobility
+  group: mobility
+  gym: Seated, chest towards the knees. Reach down inside one knee while the other arm rotates up to the ceiling. 8 slow alternations.
+  home: Same on a chair or the floor.
+  home_equipment: [bodyweight]
+  notes: >
+    Rotation from the ribs. Stay upright as the top arm opens rather than leaning back; the
+    lean turns a thoracic drill into a lower-back one.
+- id: seated_pigeon
+  name: Seated Pigeon Stretch
+  muscles: []
+  pattern: mobility
+  group: mobility
+  gym: Seated, ankle crossed over the opposite knee. Sit tall and hinge forward from the hips. 30-45 s/side.
+  home: Same on a chair or the edge of the bed.
+  home_equipment: [bodyweight]
+  notes: >
+    Hip stretch. The hinge comes from the hips with a flat back; slouching into it loads the
+    lumbar spine and stops stretching the hip.
+- id: pec_stretch
+  name: Pec Major Stretch
+  muscles: []
+  pattern: mobility
+  group: mobility
+  gym: Forearm on a doorframe, elbow at shoulder height, hand above head height. Lean forward, shoulder blade held back. 30-45 s/side.
+  home: Same in any doorway.
+  home_equipment: [bodyweight]
+  caution: Back off immediately on numbness, tingling or pins and needles in the arm; that is nerve tension, not a stretch.
+  notes: >
+    A tight pec pulls the shoulder blade forward and rounds the shoulders. Keep the shoulder
+    blade held back so the stretch lands in the chest.
+- id: lunge_hip_flexion_stretch
+  name: Lunge Hip Flexion Stretch
+  muscles: []
+  pattern: mobility
+  group: mobility
+  gym: Runner's stance, sink down and reach the elbow towards the front heel. 60 s/side, sinking a little on each exhale.
+  home: Same, a yoga block or a book under the hand if the depth isn't there yet.
+  home_equipment: [bodyweight]
+  notes: >
+    A long static hold, which is why it is separate from dynamic hip-flexor mobility before
+    lifting: long holds right before a session reduce force output. Do it at the end of a
+    session or on its own, not in a warm-up.
+- id: adductor_machine
+  name: Adductor Machine
+  muscles: [adductors]
+  pattern: isolation
+  group: general_lower
+  plannable: false
+  gym: Seated adductor machine, moderate range. 3 x 12-15.
+  home: ''
+  notes: >
+    The low-skill version of what the Copenhagen plank trains at much higher difficulty. The
+    adductors contribute to side-to-side knee control.
+- id: lateral_raise_general
+  name: Lateral Raise
+  muscles: [lateral_delts]
+  pattern: isolation
+  group: general_upper
+  plannable: false
+  gym: DB or cable lateral raise, stopping at shoulder height. 3 x 12-15.
+  home: Loop-band lateral raise, band under the foot, to shoulder height. 3 x 15.
+  home_equipment: [loop_band]
+  load_home: band
+  caution: Stop at shoulder height if raising the arm higher is uncomfortable.
+- id: lateral_band_walk
+  name: Lateral Band Walk
+  muscles: [glute_medius, glutes]
+  pattern: prehab
+  group: hinge
+  gym: Loop band at the ankles, quarter-squat held, step sideways with the feet staying parallel. 3 x 10-12 steps each way.
+  home: Same, band at the ankles. 3 x 12 steps each way.
+  home_equipment: [loop_band]
+  load_home: band
+  notes: >
+    Trains side-to-side hip control while standing on the leg, which side-lying hip abduction
+    cannot. Band at the ankles and a quarter-squat position are both deliberate: that
+    combination gives good gluteus medius activation while limiting how much the TFL takes
+    over, and TFL substitution is the usual way this exercise stops working.
+
 - id: foam_roll
   name: Foam Roll
   muscles: []
@@ -385,47 +1758,3 @@
   gym: "Upper back, quads, calves. 30-60 s each, easy pressure."
   home: "Same."
   home_equipment: [foam_roller]
-
-# ---- Warm-up / cool-down ----
-- id: pulse_raiser
-  name: Pulse Raiser
-  muscles: []
-  pattern: warmup
-  group: warmup_cooldown
-  load_gym: bodyweight
-  load_home: bodyweight
-  gym: "5 minutes easy bike, rower or brisk walk."
-  home: "5 minutes marching, jumping jacks or skipping."
-  home_equipment: [bodyweight]
-- id: cooldown_stretch
-  name: Cool-Down Stretch
-  muscles: []
-  pattern: cooldown
-  group: warmup_cooldown
-  load_gym: bodyweight
-  load_home: bodyweight
-  gym: "5 minutes of easy stretching for whatever you trained."
-  home: "Same."
-  home_equipment: [bodyweight]
-
-# ---- Cardio ----
-- id: zone2_cardio
-  name: Easy Cardio (Zone 2)
-  muscles: [cardiovascular]
-  pattern: cardio
-  group: cardio
-  load_gym: bodyweight
-  load_home: bodyweight
-  gym: "30-45 minutes bike, rower or incline walk at a pace where you can still talk."
-  home: "Brisk walk or easy jog, same effort."
-  home_equipment: [bodyweight]
-- id: daily_walk
-  name: Daily Walk
-  muscles: [cardiovascular]
-  pattern: cardio
-  group: cardio
-  load_gym: bodyweight
-  load_home: bodyweight
-  gym: "20-30 minute walk."
-  home: "Same, outdoors."
-  home_equipment: [bodyweight]

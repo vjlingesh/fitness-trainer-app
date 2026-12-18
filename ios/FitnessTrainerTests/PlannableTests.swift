@@ -93,6 +93,13 @@ final class PlannableTests: XCTestCase {
         return try JSONDecoder().decode(Plan.self, from: Data(contentsOf: url))
     }
 
+    func testTheBundledPlanCarriesGeneralGymWork() throws {
+        let plan = try loadPlan()
+        let general = plan.exercises.filter { !$0.plannable }
+        XCTAssertGreaterThan(general.count, 10, "the general movements should reach the app")
+        XCTAssertTrue(general.contains { $0.id == "hack_squat" })
+    }
+
     func testNoSlotNamesAnUnplannableExercise() throws {
         let plan = try loadPlan()
         let unplannable = Set(plan.exercises.filter { !$0.plannable }.map(\.id))
@@ -109,4 +116,8 @@ final class PlannableTests: XCTestCase {
         }
     }
 
+    func testCautionsReachTheApp() throws {
+        let plan = try loadPlan()
+        XCTAssertTrue(plan.exercises.contains { !$0.caution.isEmpty })
+    }
 }

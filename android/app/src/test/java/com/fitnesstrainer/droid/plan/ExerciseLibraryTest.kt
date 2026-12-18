@@ -44,6 +44,19 @@ class ExerciseLibraryTest {
     }
 
     @Test
+    fun `grouping breaks up the biggest pattern bucket`() {
+        // Not "more groups than patterns": a catalog could pass that comparison with a scheme
+        // that merely renamed the buckets. What has to be true is that the largest section is
+        // smaller than the largest `pattern` bucket was.
+        val biggestGroup = plan.exercises.groupBy { it.group }.maxOf { it.value.size }
+        val biggestPattern = plan.exercises.groupBy { it.pattern }.maxOf { it.value.size }
+        assertTrue(
+            "biggest section $biggestGroup is not smaller than biggest pattern $biggestPattern",
+            biggestGroup < biggestPattern,
+        )
+    }
+
+    @Test
     fun `a group with no exercises renders no header`() {
         val ghosted = plan.copy(groups = listOf(ExerciseGroup("ghost", "Ghost")) + plan.groups)
         assertTrue(ghosted.librarySections.none { it.title == "Ghost" })

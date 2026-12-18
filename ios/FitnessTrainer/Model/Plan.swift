@@ -231,7 +231,7 @@ struct Slot: Codable, Identifiable, Hashable {
 /// value can mis-sort a list and can never change a session.
 struct ExerciseGroup: Codable, Identifiable, Hashable {
     let id: String
-    /// What the section header reads — "Cuff, labrum & scapula", not `cuff_scapula`.
+    /// What the section header reads — "Cuff & scapula", not `cuff_scapula`.
     let label: String
 }
 

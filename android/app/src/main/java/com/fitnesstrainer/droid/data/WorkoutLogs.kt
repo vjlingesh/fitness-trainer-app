@@ -12,7 +12,7 @@ import androidx.room.PrimaryKey
  * tables and touches no existing row — never a destructive one.
  */
 
-/** A note against one exercise in one session. "Left shoulder felt it on the third set." */
+/** A note against one exercise in one session. "Felt it on the third set." */
 @Entity(
     tableName = "exercise_note",
     indices = [Index(value = ["sessionId", "exerciseId"])],

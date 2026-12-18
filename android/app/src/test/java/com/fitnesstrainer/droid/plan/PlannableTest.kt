@@ -3,6 +3,7 @@ package com.fitnesstrainer.droid.plan
 import com.fitnesstrainer.droid.data.PinnedExercise
 import com.fitnesstrainer.droid.engine.AdaptiveEngine
 import com.fitnesstrainer.droid.engine.WorkoutHistory
+import com.fitnesstrainer.droid.ui.workout.AddExercise
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -18,9 +19,8 @@ import java.io.File
  * is otherwise fair game: `AdaptiveEngine.rebuild` builds its pool from every exercise except
  * `cardio` and `mobility`.
  *
- * A catalog can make the stake concrete: it may carry a clinician's Avoid-list movements on
- * purpose, each with the reason in `caution`. Without the filter the engine could put an
- * excluded movement straight back into a session.
+ * Some of these carry a `caution` explaining how to load them sensibly. Without the filter the
+ * engine could put one of them straight into a session.
  */
 class PlannableTest {
     private val plan: Plan by lazy {
@@ -54,7 +54,7 @@ class PlannableTest {
         )
 
         assertFalse(
-            "the engine prescribed an Avoid-list movement",
+            "the engine prescribed general gym work",
             rebuilt.any { it.id == "upright_row" },
         )
         assertTrue(rebuilt.any { it.id == "rdl" })
@@ -86,7 +86,23 @@ class PlannableTest {
         assertEquals(listOf("hack_squat"), extras.map { it.id })
     }
 
+    @Test
+    fun `the picker offers the general gym work in the real catalog`() {
+        // The pair's third leg: the sheet is where an unplannable movement is chosen, so it has
+        // to still be reachable from the catalog the app actually ships.
+        val offered = AddExercise.results(plan.exercises, "").map { it.id }.toSet()
+        assertTrue("hack_squat should be pickable", "hack_squat" in offered)
+        assertTrue("dips should be pickable, with its caution", "dips" in offered)
+    }
+
     // ---- the real catalog ----
+
+    @Test
+    fun `the bundled plan carries general gym work`() {
+        val general = plan.exercises.filter { !it.plannable }
+        assertTrue("general movements should reach the app", general.size > 10)
+        assertTrue(general.any { it.id == "hack_squat" })
+    }
 
     @Test
     fun `no slot names an unplannable exercise`() {
@@ -99,5 +115,17 @@ class PlannableTest {
                 (named intersect unplannable).isEmpty(),
             )
         }
+    }
+
+    @Test
+    fun `programme movements stay plannable`() {
+        // The mirror: the flag must not have leaked onto scheduled programme work, which would
+        // quietly empty the swap pool.
+        val rdl = plan.exercises.first { it.id == "rdl" }
+        assertTrue(rdl.plannable)
+        assertEquals(
+            plan.exercises.count { it.plannable },
+            plan.exercises.size - plan.exercises.count { !it.plannable },
+        )
     }
 }

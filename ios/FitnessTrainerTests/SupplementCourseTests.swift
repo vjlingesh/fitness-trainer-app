@@ -62,15 +62,15 @@ final class SupplementCourseTests: XCTestCase {
         return try JSONDecoder().decode(Plan.self, from: Data(contentsOf: url))
     }
 
-    private func dueIDs(_ store: PlanStore, on offset: Int, alphaGPC: Set<String>) -> Set<String> {
+    private func dueIDs(_ store: PlanStore, on offset: Int, taperCourse: Set<String>) -> Set<String> {
         // Another supplement's tick keeps the dictionary non-empty, which is what switches
         // quotas on — an empty one means "the plan's shape", not "nothing taken".
-        let ticks = ["creatine": keys([0]), "alpha_gpc": alphaGPC]
+        let ticks = ["creatine": keys([0]), "taper_course": taperCourse]
         return Set(store.supplements(on: day(offset), tickDays: ticks, training: false).map(\.id))
     }
 
     func testAFinishedCourseIsNeverDueAgain() throws {
         let store = PlanStore(plan: try loadPlan())
-        XCTAssertFalse(dueIDs(store, on: 0, alphaGPC: keys(-60 ..< -20)).contains("alpha_gpc"))
+        XCTAssertFalse(dueIDs(store, on: 0, taperCourse: keys(-60 ..< -20)).contains("taper_course"))
     }
 }

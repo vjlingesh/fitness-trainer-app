@@ -117,7 +117,7 @@ data class Nutrients(
     companion object {
         /**
          * The calcium key, which the app names directly — it is the only micronutrient with a
-         * target rather than only a ceiling, and the bone density is why.
+         * target rather than only a ceiling.
          */
         const val CALCIUM = "calcium_mg"
 

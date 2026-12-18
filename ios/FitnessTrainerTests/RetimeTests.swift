@@ -21,7 +21,7 @@ final class RetimeTests: XCTestCase {
 
     func testRetimingASupplementTickMovesItAndFixesTheDayKey() throws {
         let context = try store()
-        let tick = SupplementTick(supplementID: "psyllium", date: noon)
+        let tick = SupplementTick(supplementID: "fibre_supplement", date: noon)
         context.insert(tick)
         let earlier = noon.addingTimeInterval(-2 * 3600)
 
@@ -33,7 +33,7 @@ final class RetimeTests: XCTestCase {
 
     func testAFactCannotBeMovedIntoTheFuture() throws {
         let context = try store()
-        let tick = SupplementTick(supplementID: "psyllium", date: noon)
+        let tick = SupplementTick(supplementID: "fibre_supplement", date: noon)
         context.insert(tick)
         let later = noon.addingTimeInterval(6 * 3600)
 
@@ -43,7 +43,7 @@ final class RetimeTests: XCTestCase {
 
     func testAFactCannotLeaveItsOwnDay() throws {
         let context = try store()
-        let tick = SupplementTick(supplementID: "psyllium", date: noon)
+        let tick = SupplementTick(supplementID: "fibre_supplement", date: noon)
         context.insert(tick)
         let yesterday = noon.addingTimeInterval(-30 * 3600)
 
@@ -130,7 +130,7 @@ final class RetimeTests: XCTestCase {
     }
 
     func testAPinnedEventOffersNoMove() {
-        // A studio booking is WeWell's clock. Correcting attendance is fine; moving the
+        // A studio booking is studio's clock. Correcting attendance is fine; moving the
         // class is not something this app can do.
         XCTAssertFalse(RetimeSheet.canMovePlan(pinned: true, done: false, overrideID: "dinner"))
         XCTAssertTrue(RetimeSheet.canMovePlan(pinned: false, done: false, overrideID: "dinner"))
@@ -160,7 +160,7 @@ final class RetimeTests: XCTestCase {
             pinned: false, done: false, overrideID: nil
         )
         let booking = RetimeTarget(
-            id: "session.yin", title: "Zen Room - We Move | Active Yin for Hips", at: .now,
+            id: "session.yin", title: "Studio A - Move | Active Yin for Hips", at: .now,
             pinned: true, done: false, overrideID: "home_session"
         )
 

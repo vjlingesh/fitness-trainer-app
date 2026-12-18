@@ -35,7 +35,7 @@ class SupplementsDueTest {
         supplements = listOf(
             Supplement(id = "d3", name = "D3", frequency = "daily", daySlot = "morning"),
             Supplement(id = "ashwagandha", name = "Ashwagandha", frequency = "as_needed", standby = true),
-            Supplement(id = "collagen", name = "Collagen", frequency = "training_days", daySlot = "pre_workout"),
+            Supplement(id = "glycine", name = "Glycine", frequency = "training_days", daySlot = "pre_workout"),
             Supplement(id = "whey", name = "Whey", frequency = "as_needed", daySlot = "post_workout"),
             Supplement(id = "iron", name = "Iron", frequency = "daily", perWeek = 3, daySlot = "waking"),
         ),
@@ -53,8 +53,8 @@ class SupplementsDueTest {
 
     @Test
     fun `a training-day supplement is dropped on a rest day`() {
-        assertTrue("collagen" in dueIds(0, training = true))
-        assertFalse("collagen" in dueIds(1, training = false))
+        assertTrue("glycine" in dueIds(0, training = true))
+        assertFalse("glycine" in dueIds(1, training = false))
     }
 
     @Test
@@ -68,8 +68,8 @@ class SupplementsDueTest {
     @Test
     fun `a null training flag reads the weekday template`() {
         // What a caller with no log rows can do. Monday plans a strength slot, Tuesday does not.
-        assertTrue("collagen" in dueIds(0))
-        assertFalse("collagen" in dueIds(1))
+        assertTrue("glycine" in dueIds(0))
+        assertFalse("glycine" in dueIds(1))
     }
 
     @Test

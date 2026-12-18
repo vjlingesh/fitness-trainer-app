@@ -135,3 +135,10 @@ def test_an_excluded_movement_is_never_selectable(catalog):
     assert offenders == [], (
         f"these say they are excluded but the engine may still select them: {offenders}"
     )
+
+
+def test_both_fields_reach_the_wire():
+    plan = build_plan()
+    exercises = {e["id"]: e for e in plan["exercises"]}
+    assert any(e["plannable"] is False for e in exercises.values())
+    assert any(e["caution"] for e in exercises.values())

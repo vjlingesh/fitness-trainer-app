@@ -78,7 +78,7 @@ class Exercise:
     # recurs on its slot. The human may pin what the engine may not pick.
     plannable: bool = True
     # Prose shown on the exercise wherever it is listed. Carries a clinician's exclusion or a
-    # constraint that belongs to this person, e.g. a clinician's avoid list or an old injury.
+    # constraint that belongs to this person, e.g. a clinician's exclusion or an old injury.
     #
     # Authored once, not computed. The live version (conditions read against muscle heat,
     # phase, recent pain and cycle) is its own card; a future feature.
@@ -120,7 +120,7 @@ class ExerciseGroup:
     hardcoded `pattern != "cardio"` filter in Swift and Kotlin having to enumerate the finer
     values it used to get for free.
 
-    `label` exists so a section reads "Cuff, labrum & scapula" rather than `cuff_scapula`.
+    `label` exists so a section reads "Cuff & scapula" rather than `cuff_scapula`.
     """
 
     id: str

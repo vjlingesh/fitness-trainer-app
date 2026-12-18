@@ -1,5 +1,4 @@
-# Example catalog: replace with your own (ideally curated by your own AI assistant from your own records).
-# Home kit you own. Exercises list what their home variant needs from here.
+# Home kit you own (edit to match yours). Exercises list what their home variant needs from here.
 owned:
   - {id: bodyweight,  name: "Bodyweight, floor and furniture"}
   - {id: dumbbells,   name: "Adjustable dumbbells"}
@@ -7,3 +6,4 @@ owned:
   - {id: flat_band,   name: "Flat resistance bands with handles"}
   - {id: pullup_bar,  name: "Pull-up bar"}
   - {id: foam_roller, name: "Foam roller"}
+  - {id: rower,       name: "Rowing machine"}

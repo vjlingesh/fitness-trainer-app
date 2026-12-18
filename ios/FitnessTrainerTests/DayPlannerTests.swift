@@ -152,7 +152,7 @@ final class DayPlannerTests: XCTestCase {
         ]
         let supplements = [
             supplement("multivitamin", slot: "morning"),
-            supplement("psyllium", slot: "afternoon"),
+            supplement("fibre_supplement", slot: "afternoon"),
         ]
         // Planned 07:50; actually swallowed at 10:30.
         let out = planned(
@@ -161,7 +161,7 @@ final class DayPlannerTests: XCTestCase {
             supplements: supplements,
             takenAt: ["multivitamin": time("10:30")]
         )
-        let fiber = out.first { $0.refs.contains("psyllium") }!
+        let fiber = out.first { $0.refs.contains("fibre_supplement") }!
         XCTAssertGreaterThanOrEqual(
             fiber.time, time("12:30"),
             "the buffer should count from the 10:30 tick, not the 07:50 plan"
@@ -223,7 +223,7 @@ final class DayPlannerTests: XCTestCase {
     }
 
     func testBookedClassDoesNotMove() {
-        let classSlot = slot("We Build - Glutes & Core", kind: "class", time: "13:40", training: true)
+        let classSlot = slot("Build - Glutes & Core", kind: "class", time: "13:40", training: true)
         let out = planned(wake: time("10:30"), events: [], slots: [classSlot])
         let session = out.first { $0.kind == .session }
         XCTAssertEqual(session?.time, time("13:40"))
@@ -231,13 +231,13 @@ final class DayPlannerTests: XCTestCase {
     }
 
     func testWorkoutSupplementsHangOffTheClassNotTheClock() {
-        let classSlot = slot("We Build", kind: "class", time: "13:40", training: true)
+        let classSlot = slot("Build", kind: "class", time: "13:40", training: true)
         let events = [event("pre", "supplement", anchor: "class", offset: -45, slot: "pre_workout")]
         let out = planned(
             wake: time("06:00"),
             events: events,
             slots: [classSlot],
-            supplements: [supplement("collagen", slot: "pre_workout", frequency: "training_days")]
+            supplements: [supplement("glycine", slot: "pre_workout", frequency: "training_days")]
         )
         XCTAssertEqual(out.first { $0.kind == .supplement }?.time, time("12:55"))
     }
@@ -247,14 +247,14 @@ final class DayPlannerTests: XCTestCase {
         let out = planned(
             wake: time("07:00"),
             events: events,
-            supplements: [supplement("collagen", slot: "pre_workout")]
+            supplements: [supplement("glycine", slot: "pre_workout")]
         )
         XCTAssertFalse(out.contains { $0.kind == .supplement })
     }
 
     func testAFloatingTrainingSlotStillAnchorsTheWorkoutSupplements() {
         // The whole gym phase trains on floating slots. Requiring a pinned time here would
-        // drop collagen, electrolytes and whey on every one of those days.
+        // drop glycine, electrolytes and whey on every one of those days.
         let home = slot("Lower A - Posterior", kind: "strength", time: "", training: true)
         let events = [
             event("home_session", "session", anchor: "wake", offset: 120),
@@ -264,7 +264,7 @@ final class DayPlannerTests: XCTestCase {
             wake: time("07:00"),
             events: events,
             slots: [home],
-            supplements: [supplement("collagen", slot: "pre_workout", frequency: "training_days")]
+            supplements: [supplement("glycine", slot: "pre_workout", frequency: "training_days")]
         )
         XCTAssertEqual(out.first { $0.kind == .supplement }?.time, time("08:15"),
                        "pre-workout dose should sit 45 min before the 09:00 home session")
@@ -272,7 +272,7 @@ final class DayPlannerTests: XCTestCase {
 
     func testAPinnedClassWinsTheAnchorOverAFloatingSlot() {
         let home = slot("Zone-2 Cardio", kind: "cardio", time: "", training: false)
-        let classSlot = slot("We Build", kind: "class", time: "13:40", training: true)
+        let classSlot = slot("Build", kind: "class", time: "13:40", training: true)
         let events = [
             event("home_session", "session", anchor: "wake", offset: 120),
             event("pre", "supplement", anchor: "class", offset: -45, slot: "pre_workout")
@@ -281,7 +281,7 @@ final class DayPlannerTests: XCTestCase {
             wake: time("07:00"),
             events: events,
             slots: [home, classSlot],
-            supplements: [supplement("collagen", slot: "pre_workout", frequency: "training_days")]
+            supplements: [supplement("glycine", slot: "pre_workout", frequency: "training_days")]
         )
         XCTAssertEqual(out.first { $0.kind == .supplement }?.time, time("12:55"))
     }
@@ -313,7 +313,7 @@ final class DayPlannerTests: XCTestCase {
 
     func testAMealMovesClearOfABookedClass() {
         // Thursday: lunch would land 12:30, ten minutes before a 12:40 circuit.
-        let classSlot = slot("We Build - Abs & Arms", kind: "class", time: "12:40", training: true)
+        let classSlot = slot("Build - Abs & Arms", kind: "class", time: "12:40", training: true)
         let events = [
             event("lunch", "meal", anchor: "wake", offset: 330, ref: "lunch", avoidClass: 60)
         ]
@@ -327,7 +327,7 @@ final class DayPlannerTests: XCTestCase {
     }
 
     func testAMealAlreadyClearOfTheClassIsLeftAlone() {
-        let classSlot = slot("We Build", kind: "class", time: "17:40", training: true)
+        let classSlot = slot("Build", kind: "class", time: "17:40", training: true)
         let events = [
             event("lunch", "meal", anchor: "wake", offset: 330, ref: "lunch", avoidClass: 60)
         ]
@@ -366,7 +366,7 @@ final class DayPlannerTests: XCTestCase {
 
     // MARK: - Interactions
 
-    func testPsylliumKeepsItsBufferFromOtherSupplements() {
+    func testFibreSupplementKeepsItsBufferFromOtherSupplements() {
         let events = [
             event("afternoon", "supplement", anchor: "wake", offset: 480, slot: "afternoon", gap: 60),
             event("morning", "supplement", anchor: "wake", offset: 450, slot: "morning")
@@ -375,11 +375,11 @@ final class DayPlannerTests: XCTestCase {
             wake: time("07:00"),
             events: events,
             supplements: [
-                supplement("psyllium", slot: "afternoon"),
+                supplement("fibre_supplement", slot: "afternoon"),
                 supplement("multivitamin", slot: "morning")
             ]
         )
-        let fiber = out.first { $0.refs.contains("psyllium") }!
+        let fiber = out.first { $0.refs.contains("fibre_supplement") }!
         let other = out.first { $0.refs.contains("multivitamin") }!
         XCTAssertGreaterThanOrEqual(
             abs(fiber.time.timeIntervalSince(other.time)), 3600,
@@ -389,7 +389,7 @@ final class DayPlannerTests: XCTestCase {
         XCTAssertEqual(other.time, time("14:30"), "the event without a gap shouldn't move")
     }
 
-    /// The 08:30 wake that produced a 00:30 psyllium dose. The evening is crowded — dinner
+    /// The 08:30 wake that produced a 00:30 fibre_supplement dose. The evening is crowded — dinner
     /// supplements, magnesium, casein — so the only way to give the afternoon dose its two
     /// hours is to move it *earlier*, not to keep shoving it down the day.
     func testACrowdedEveningPushesTheFiberDoseEarlierNotPastBedtime() {
@@ -403,13 +403,13 @@ final class DayPlannerTests: XCTestCase {
         ]
         let supplements = [
             supplement("multivitamin", slot: "morning"),
-            supplement("psyllium", slot: "afternoon"),
+            supplement("fibre_supplement", slot: "afternoon"),
             supplement("curcumin", slot: "dinner"),
             supplement("magnesium", slot: "bedtime"),
         ]
         let out = planned(wake: time("08:30"), events: events, supplements: supplements)
 
-        let fiber = out.first { $0.refs.contains("psyllium") }!
+        let fiber = out.first { $0.refs.contains("fibre_supplement") }!
         let bedtime = out.first { $0.kind == .sleep }!
 
         XCTAssertLessThan(fiber.time, bedtime.time, "fiber must not land after lights out")
@@ -433,12 +433,12 @@ final class DayPlannerTests: XCTestCase {
             event("sleep", "sleep", anchor: "bed", offset: 0),
         ]
         let supplements = [
-            supplement("psyllium", slot: "afternoon", frequency: "as_needed"),
+            supplement("fibre_supplement", slot: "afternoon", frequency: "as_needed"),
             supplement("curcumin", slot: "dinner"),
         ]
         let out = planned(wake: time("07:00"), events: events, supplements: supplements)
 
-        let fiber = out.first { $0.refs.contains("psyllium") }!
+        let fiber = out.first { $0.refs.contains("fibre_supplement") }!
         XCTAssertTrue(fiber.deferred, "an as-needed dose with nowhere to go should stand down")
         XCTAssertFalse(fiber.deferredReason.isEmpty, "and should say why")
     }
@@ -471,7 +471,7 @@ final class DayPlannerTests: XCTestCase {
             event("sleep", "sleep", anchor: "bed", offset: 0),
         ]
         let supplements = [
-            supplement("psyllium", slot: "afternoon"),
+            supplement("fibre_supplement", slot: "afternoon"),
             supplement("curcumin", slot: "dinner"),
             supplement("casein", slot: "bedtime", frequency: "as_needed"),
             supplement("magnesium", slot: "bedtime"),
@@ -496,14 +496,14 @@ final class DayPlannerTests: XCTestCase {
     func testTheBufferHoldsAgainstEverySupplementNotJustTheFirst() {
         // Enough colliding events to exhaust the old fixed move cap.
         var events = [event("fiber", "supplement", anchor: "wake", offset: 480, slot: "afternoon", gap: 60)]
-        var supplements = [supplement("psyllium", slot: "afternoon")]
+        var supplements = [supplement("fibre_supplement", slot: "afternoon")]
         for index in 0..<9 {
             events.append(event("m\(index)", "supplement", anchor: "wake", offset: 480 + index * 20, slot: "s\(index)"))
             supplements.append(supplement("s\(index)", slot: "s\(index)"))
         }
         let out = planned(wake: time("07:00"), events: events, supplements: supplements)
 
-        let fiber = out.first { $0.refs.contains("psyllium") }!
+        let fiber = out.first { $0.refs.contains("fibre_supplement") }!
         for other in out where other.kind == .supplement && other.id != fiber.id {
             XCTAssertGreaterThanOrEqual(
                 abs(fiber.time.timeIntervalSince(other.time)), 3600,
@@ -670,7 +670,7 @@ final class DayPlannerTests: XCTestCase {
         ]
         let supplements = [
             supplement("multivitamin", slot: "morning"),
-            supplement("psyllium", slot: "afternoon"),
+            supplement("fibre_supplement", slot: "afternoon"),
         ]
         let pinned = time("08:30")
         let out = planned(
@@ -701,7 +701,7 @@ final class DayPlannerTests: XCTestCase {
     /// be quietly overruled by it, or `moved: true` would be reported next to a time the
     /// user never chose.
     func testAnOverrideIsNotPulledEarlierByAvoidClass() {
-        let classSlot = slot("We Build - Abs & Arms", kind: "class", time: "12:00", training: true)
+        let classSlot = slot("Build - Abs & Arms", kind: "class", time: "12:00", training: true)
         let events = [
             event("lunch", "meal", anchor: "wake", offset: 330, ref: "lunch", avoidClass: 60)
         ]
@@ -753,7 +753,7 @@ final class DayPlannerTests: XCTestCase {
         ]
         let supplements = [
             supplement("multivitamin", slot: "morning"),
-            supplement("psyllium", slot: "afternoon"),
+            supplement("fibre_supplement", slot: "afternoon"),
         ]
         let moved = time("08:30")
         let out = planned(
@@ -761,10 +761,10 @@ final class DayPlannerTests: XCTestCase {
             overrides: ["afternoon_supps": moved]
         )
         let multivitamin = out.first { $0.id == "morning_supps" }!
-        let psyllium = out.first { $0.id == "afternoon_supps" }!
-        XCTAssertEqual(psyllium.time, moved, "the moved event itself does not budge")
+        let fibreSupplement = out.first { $0.id == "afternoon_supps" }!
+        XCTAssertEqual(fibreSupplement.time, moved, "the moved event itself does not budge")
         XCTAssertGreaterThanOrEqual(
-            abs(multivitamin.time.timeIntervalSince(psyllium.time)), 7200,
+            abs(multivitamin.time.timeIntervalSince(fibreSupplement.time)), 7200,
             "the gap-declaring neighbour should have repositioned around the moved anchor"
         )
     }

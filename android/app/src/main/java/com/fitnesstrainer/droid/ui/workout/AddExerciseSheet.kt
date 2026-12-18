@@ -62,7 +62,7 @@ object AddExercise {
      *
      * **`plannable` is deliberately not filtered.** That flag says the *engine* may never
      * select a movement; it says nothing about what the user may choose. The general gym work and
-     * the Avoid-list movements are `plannable: false` and are most of the point of this sheet
+     * movements the catalog excludes are `plannable: false` and are most of the point of this sheet
      * — filtering them here would empty it of exactly what it exists for.
      */
     fun results(catalog: Collection<Exercise>, query: String): List<Exercise> {
@@ -426,7 +426,7 @@ private fun LoggingForm(
  *
  * Full ink rather than the faint grey, and deliberately **not** the oxide accent: that colour
  * means heat or deficit, and a second meaning would break what the body map reads as. Same
- * treatment as `ExerciseLibrary`'s, because a picker that offers an Avoid-list movement without
+ * treatment as `ExerciseLibrary`'s, because a picker that offers an excluded movement without
  * its reason is worse than one that omits the movement.
  */
 

@@ -9,8 +9,12 @@ apps bundle that file and use it to run your day: what to train today, set loggi
 progression prompts, a muscle "heat" map on a 3D body, meal and supplement tracking, body
 composition trends, and an optional AI coach chat.
 
-The catalog in this repo is a generic example. It is meant to be replaced with your own,
-and the easiest way to write your own is to have an AI assistant draft it from your records
+The catalog ships with a full exercise library: about 140 movements with muscles, movement
+pattern, library section, gym and home variants, equipment, form notes, generic safety cues,
+progression ladders (easy to hard rungs) and advance/regress rules. Around it sits a small
+generic example plan (schedule, day shape, nutrition, metrics) that only exists so both apps
+build and run. Edit or extend the library with your own AI assistant, and keep everything
+personal (your records, your rules, your weekly plan) in the gitignored `private/` folder
 (see [Use it with your own medical records](#use-it-with-your-own-medical-records)).
 
 > This is a personal project, not a medical device. Nothing it shows is medical advice.
@@ -20,7 +24,7 @@ and the easiest way to write your own is to have an AI assistant draft it from y
 | Path | What it is |
 |---|---|
 | `src/fitness_trainer/` | Python pipeline: loader, validation, exporter, markdown/HTML renderer, LAN sync server |
-| `src/fitness_trainer/catalog/` | The example catalog (YAML). Replace with your own |
+| `src/fitness_trainer/catalog/` | The catalog (YAML): full exercise library (`exercises.yaml`, `exercise_groups.yaml`, `progression_patterns.yaml`, `equipment.yaml`, `body.yaml`) plus a generic example plan in the other files |
 | `src/fitness_trainer/bodymesh/` | 3D body model (built from BodyParts3D, see its `LICENSE-ASSETS.md`) and its web viewer |
 | `tests/` | Python tests for the pipeline |
 | `tools/` | `make_secrets.py` (carries your API key into the apps), body-mesh fetch script, git pre-commit hook |
@@ -50,7 +54,7 @@ git clone <this repo>
 cd fitness-trainer-app
 poetry install
 poetry run pytest -q              # the pipeline's tests
-make export                       # writes plan.json into both apps from the example catalog
+make export                       # writes plan.json into both apps from the bundled catalog
 ```
 
 Other useful commands:
@@ -135,15 +139,15 @@ There are no other keys. The apps use no Firebase, analytics or ads, so there is
 
 ## Use it with your own medical records
 
-The example catalog knows nothing about you. The point of the app is a plan built around
-your body: your scans, your lab results, your injuries, what your physio told you to do and
+The bundled exercise library is generic and the plan around it is a placeholder; neither
+knows anything about you. The point of the app is a plan built around your body: your scans, your lab results, your injuries, what your physio told you to do and
 what to avoid. Here is how to set that up without any of it ever reaching GitHub.
 
 1. **Put your records in `private/`.** For example `private/medical/` for lab PDFs, DEXA or
    InBody scans, MRI reports and physio notes. Everything in `private/` except its README is
    gitignored.
 
-2. **Copy the example catalog into `private/`:**
+2. **Copy the catalog into `private/`** (the exercise library comes with it):
 
    ```sh
    cp -R src/fitness_trainer/catalog private/catalog
@@ -154,14 +158,21 @@ what to avoid. Here is how to set that up without any of it ever reaching GitHub
 
    > Read everything in `private/medical/`. Summarise my findings, injuries, restrictions
    > and goals, and show me that summary before changing anything. Then edit the YAML in
-   > `private/catalog/` so the plan fits me: pick and order exercises, add cautions and
-   > prehab for my injuries, set my phases and weekly schedule, and fill in `metrics.yaml`
-   > with my real baseline numbers and scans. Keep the file structure and field names
+   > `private/catalog/` so the plan fits me: choose exercises from the library in
+   > `exercises.yaml` (add new ones if something I need is missing), add cautions,
+   > `prehab_for` tags and avoid-lists for my injuries, tighten `progression_patterns.yaml`
+   > for any joint that needs it, set my phases and weekly schedule in `schedule.yaml` and
+   > `day.yaml`, and fill in `metrics.yaml` with my real baseline numbers and scans. Keep the file structure and field names
    > exactly as they are; `src/fitness_trainer/loader.py` and `models.py` define what is
    > valid. After each change run
    > `poetry run plan export --catalog private/catalog --out /tmp/plan-check.json`
    > and fix any error it reports. Cite which record each change comes from, in a YAML
    > comment. Do not write anything outside `private/`.
+
+   To improve the shared library itself (a new exercise, better form cues), edit
+   `src/fitness_trainer/catalog/exercises.yaml` directly, but keep anything about your own
+   body out of it: a cue that only makes sense because of your injury belongs in your
+   private copy.
 
 4. **Build the apps from your catalog:** `make export CATALOG=private/catalog`, then rebuild
    in Xcode or run `make android-install`.

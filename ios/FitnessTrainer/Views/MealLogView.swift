@@ -512,7 +512,7 @@ struct MealLogView: View {
                 field("Fat", "g", value: plate(\.macros.fat))
                 RowRule(inset: 0)
                 // Calcium sits under the same heading but is not one of the three above:
-                // the plan tracks it for the bone density, not as part of the energy budget.
+                // the plan tracks it as a micronutrient, not as part of the energy budget.
                 field("Calcium", "mg", value: plate(\.calciumMg))
             }
         }

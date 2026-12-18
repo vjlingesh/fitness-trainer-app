@@ -60,7 +60,7 @@ final class RotationTests: XCTestCase {
             ]),
             DayTemplate(day: "Fri", slots: []),
             DayTemplate(day: "Sat", slots: [
-                slot("We Build", kind: "class", muscles: ["glutes", "core"], time: "13:40"),
+                slot("Build", kind: "class", muscles: ["glutes", "core"], time: "13:40"),
             ]),
             DayTemplate(day: "Sun", slots: [slot("Rest", kind: "rest", muscles: [])]),
         ]
@@ -101,7 +101,7 @@ final class RotationTests: XCTestCase {
 
     func testABookedClassIsNotInTheRotation() {
         let titles = Rotation.movable(in: phase).map(\.slot.title)
-        XCTAssertFalse(titles.contains("We Build"), "a class at 13:40 cannot roll to another day")
+        XCTAssertFalse(titles.contains("Build"), "a class at 13:40 cannot roll to another day")
         XCTAssertEqual(titles, ["Lower A", "Upper A", "Prehab"])
     }
 
@@ -298,7 +298,7 @@ final class RotationTests: XCTestCase {
             for: day("Sat"), phase: phase, exercises: catalog, history: [],
             recovery: ["glutes": 0.9, "core": 0.9], completed: []
         )
-        XCTAssertEqual(session.slot?.title, "We Build")
+        XCTAssertEqual(session.slot?.title, "Build")
         XCTAssertFalse(session.isSwap)
     }
 

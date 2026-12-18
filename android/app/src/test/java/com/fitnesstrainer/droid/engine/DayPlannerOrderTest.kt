@@ -72,7 +72,7 @@ class DayPlannerOrderTest {
             slots = listOf(
                 com.fitnesstrainer.droid.plan.Slot(
                     kind = "class",
-                    title = "We Build",
+                    title = "Build",
                     time = "10:00",
                     countsAsTraining = true,
                 ),
@@ -80,6 +80,6 @@ class DayPlannerOrderTest {
             meals = emptyList(),
             supplements = emptyList(),
         )
-        assertEquals("session.We Build", events.first().id)
+        assertEquals("session.Build", events.first().id)
     }
 }

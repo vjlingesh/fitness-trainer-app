@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -849,3 +850,13 @@ def test_every_phase_declares_a_deficit():
     for phase in load_roadmap().phases:
         assert isinstance(phase.deficit_kcal, int)
         assert 0 <= phase.deficit_kcal <= 750, f"{phase.id}: {phase.deficit_kcal} kcal deficit"
+
+
+def test_home_prose_never_names_gym_only_kit():
+    """The tag list is what the equipment check reads, so a `home:` string that mentions a
+    barbell while tagged `[bodyweight]` would pass it silently. This checks the prose itself."""
+    from fitness_trainer.loader import load_exercises
+
+    banned = re.compile(r"\b(barbell|kettlebell|KB|machine|cable)\b", re.I)
+    offenders = sorted(e.id for e in load_exercises().values() if banned.search(e.home))
+    assert offenders == [], f"home prose names gym-only kit: {offenders}"

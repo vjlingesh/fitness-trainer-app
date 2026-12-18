@@ -8,7 +8,7 @@ events:
   - {id: morning_supps, kind: supplement, slot: morning, anchor: wake, offset: 50, latest: "10:35"}
   - {id: morning_mobility, kind: routine, anchor: wake, offset: 60,
      title: "Morning Mobility",
-     exercises: [cat_camel, hip_flexor_stretch, thoracic_rotation],
+     exercises: [cat_camel, hip_flexor_mob, thoracic_rotation],
      muscles: [spinal_erectors, mid_back, hip_flexors],
      note: "About 5 minutes. Gentle, nothing loaded."}
   - {id: home_session, kind: session, anchor: wake, offset: 120, earliest: "07:30",

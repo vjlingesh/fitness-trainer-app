@@ -53,7 +53,7 @@ def render_supplements(rm: Roadmap) -> str:
     daily = sum(1 for s in rm.supplements if s.frequency == "daily")
     out.append(
         "Rule: fat-soluble with a fatty meal (breakfast has eggs), minerals and "
-        "adaptogens at night, creatine daily, psyllium an hour clear of everything else. "
+        "adaptogens at night, creatine daily, fibre_supplement an hour clear of everything else. "
         f"Only the **{daily} daily core** are every-day; the rest are conditional.\n"
     )
     for freq in ("daily", "training_days", "as_needed"):
@@ -284,7 +284,7 @@ def render_roadmap(rm: Roadmap) -> str:
     out.append(
         "**Body recomposition** — slight calorie deficit + high protein + progressive "
         "resistance training. Low training age makes simultaneous fat-loss and "
-        "muscle-gain realistic. Target ~15-18 months to 15% BF. Re-DEXA every 4-6 months.\n"
+        "muscle-gain realistic. Re-scan body composition every 4-6 months if you can.\n"
     )
     out.append("## Monthly goals\n")
     for g in m.month_goals:

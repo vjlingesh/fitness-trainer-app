@@ -306,7 +306,7 @@ struct TodayView: View {
     private var timeline: some View {
         let events = self.events
         // Only what's actually expected today counts. `as_needed` items are shown at their
-        // time but stay out of the ratio — psyllium on a low-veg day isn't a missed dose.
+        // time but stay out of the ratio — fibre_supplement on a low-veg day isn't a missed dose.
         let scheduled = plan.supplements(on: today, tickDays: tickDays, training: isTrainingToday)
         let due = scheduled.filter { $0.frequency != "as_needed" }
         let taken = due.filter { isTicked(supplement: $0.id) }

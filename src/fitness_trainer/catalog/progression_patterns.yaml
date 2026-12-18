@@ -1,19 +1,57 @@
-# Example catalog: replace with your own (ideally curated by your own AI assistant from your own records).
-# Advance/regress rules for exercises that sit on a ladder (see exercises.yaml).
+# Shared advance/regress thresholds, keyed by `progression_pattern` on an exercises.yaml
+# entry. See ProgressionPattern in models.py for what each field means.
+#
+# A second axis, separate from `pattern:`. Both a held isometric and a band rotation can be
+# `pattern: prehab`, but a hold has no rep count to progress on and a band rotation does.
+#
+# These are neutral defaults: advance after 3 good sessions with at most mild discomfort,
+# step back after a painful session. The working rule is that discomfort up to about 3/10
+# during a set is acceptable if it settles within 24 h. If a joint of yours needs stricter
+# rules (advance_max_pain: none, regress_missed_sessions: 1), set that in your private copy.
+
+- id: single_leg_squat
+  advance_sessions: 3
+  advance_min_reps: 8
+  advance_max_pain: mild
+  regress_missed_sessions: 2
+  regress_painful_sessions: 1
+
+- id: isometric_rehab
+  # No advance_min_reps and no regress_missed_sessions: set logs store reps and weight, never
+  # a hold duration, so a held isometric is gated on session count and pain alone.
+  advance_sessions: 3
+  advance_max_pain: mild
+  regress_painful_sessions: 1
+
+- id: isometric_hold
+  advance_sessions: 3
+  advance_max_pain: mild
+  regress_painful_sessions: 1
+
 - id: hinge
   advance_sessions: 3
   advance_min_reps: 8
   advance_max_pain: mild
   regress_missed_sessions: 2
   regress_painful_sessions: 1
-- id: push_up
+
+- id: band_rotation
+  advance_sessions: 3
+  advance_min_reps: 15
+  advance_max_pain: mild
+  regress_missed_sessions: 2
+  regress_painful_sessions: 1
+
+- id: press
   advance_sessions: 3
   advance_min_reps: 10
   advance_max_pain: mild
   regress_missed_sessions: 2
   regress_painful_sessions: 1
-# Held positions have no rep count, so there is no rep target or rep-shortfall regress.
-- id: isometric_hold
+
+- id: push_up
   advance_sessions: 3
+  advance_min_reps: 10
   advance_max_pain: mild
+  regress_missed_sessions: 2
   regress_painful_sessions: 1

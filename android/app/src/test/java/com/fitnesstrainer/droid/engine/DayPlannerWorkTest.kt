@@ -167,7 +167,7 @@ class DayPlannerWorkTest {
             monday,
             LocalTime.of(7, 20),
             s,
-            slots = listOf(Slot(kind = "class", title = "We Build", time = "12:30", countsAsTraining = true)),
+            slots = listOf(Slot(kind = "class", title = "Build", time = "12:30", countsAsTraining = true)),
         )
         val session = events.first { it.kind == DayPlanner.PlannedEvent.Kind.SESSION }
         assertFalse(session.missable)

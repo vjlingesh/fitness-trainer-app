@@ -15,7 +15,7 @@ import java.time.LocalTime
 
 /**
  * The planner's rules. Almost every one of these exists because a simpler version shipped and
- * placed something somewhere wrong — the psyllium at half past midnight, the mobility block
+ * placed something somewhere wrong — the fibre_supplement at half past midnight, the mobility block
  * before the spine had decompressed, a meal ten minutes before a weighted circuit.
  */
 class DayPlannerTest {
@@ -157,7 +157,7 @@ class DayPlannerTest {
         // and the class cannot move.
         val s = shape(event("lunch", "meal", offset = 300, ref = "lunch", avoidClass = 60))
         val slots = listOf(
-            Slot(kind = "class", title = "We Build", time = "12:30", countsAsTraining = true),
+            Slot(kind = "class", title = "Build", time = "12:30", countsAsTraining = true),
         )
         val events = plan(s, wake = LocalTime.of(7, 0), slots = slots, meals = listOf(Meal(slot = "lunch", name = "Rice")))
         assertEquals(at(11, 30), byId(events, "lunch")!!.time)
@@ -167,7 +167,7 @@ class DayPlannerTest {
     fun `a meal the user placed on purpose is left where they put it`() {
         // Adjusting it here would report `moved` while quietly showing a different time.
         val s = shape(event("lunch", "meal", offset = 300, ref = "lunch", avoidClass = 60))
-        val slots = listOf(Slot(kind = "class", title = "We Build", time = "12:30", countsAsTraining = true))
+        val slots = listOf(Slot(kind = "class", title = "Build", time = "12:30", countsAsTraining = true))
         val events = plan(
             s,
             wake = LocalTime.of(7, 0),
@@ -288,7 +288,7 @@ class DayPlannerTest {
 
     @Test
     fun `a gap-declaring dose is pushed clear of the other supplements`() {
-        // Psyllium binds minerals.
+        // Fibre supplement binds minerals.
         val s = shape(
             event(
                 "afternoon_supps",
@@ -304,7 +304,7 @@ class DayPlannerTest {
         val events = plan(
             s,
             wake = LocalTime.of(7, 0),
-            supplements = listOf(supplement("psyllium", "afternoon"), supplement("iron", "pre_dinner")),
+            supplements = listOf(supplement("fibre_supplement", "afternoon"), supplement("iron", "pre_dinner")),
         )
         val fiber = byId(events, "afternoon_supps")!!
         val iron = byId(events, "pre_dinner_supps")!!
@@ -315,14 +315,14 @@ class DayPlannerTest {
     @Test
     fun `separation searches both directions rather than only forwards`() {
         // A forwards-only version walked the afternoon fiber past dinner, past the magnesium,
-        // past the casein and out the far side of bedtime — which is how psyllium ended up
+        // past the casein and out the far side of bedtime — which is how fibre_supplement ended up
         // scheduled for 00:30.
         val s = shape(
             event(
                 "fiber",
                 "supplement",
                 offset = 480,
-                ref = "psyllium",
+                ref = "fibre_supplement",
                 gap = 120,
                 earliest = "10:00",
                 latest = "20:00"
@@ -334,7 +334,7 @@ class DayPlannerTest {
             s,
             wake = LocalTime.of(7, 0),
             supplements = listOf(
-                supplement("psyllium", "afternoon"),
+                supplement("fibre_supplement", "afternoon"),
                 supplement("iron", "dinner"),
                 supplement("mag", "bedtime"),
             ),
@@ -352,7 +352,7 @@ class DayPlannerTest {
                 "fiber",
                 "supplement",
                 offset = 60,
-                ref = "psyllium",
+                ref = "fibre_supplement",
                 gap = 600,
                 earliest = "07:30",
                 latest = "08:30"
@@ -363,7 +363,7 @@ class DayPlannerTest {
             s,
             wake = LocalTime.of(7, 0),
             supplements = listOf(
-                supplement("psyllium", "afternoon", frequency = "as_needed"),
+                supplement("fibre_supplement", "afternoon", frequency = "as_needed"),
                 supplement("d3", "morning"),
             ),
         )
@@ -380,7 +380,7 @@ class DayPlannerTest {
                 "fiber",
                 "supplement",
                 offset = 60,
-                ref = "psyllium",
+                ref = "fibre_supplement",
                 gap = 600,
                 earliest = "07:30",
                 latest = "08:30"
@@ -390,7 +390,7 @@ class DayPlannerTest {
         val events = plan(
             s,
             wake = LocalTime.of(7, 0),
-            supplements = listOf(supplement("psyllium", "afternoon"), supplement("d3", "morning")),
+            supplements = listOf(supplement("fibre_supplement", "afternoon"), supplement("d3", "morning")),
         )
         assertFalse(byId(events, "fiber")!!.deferred)
     }
@@ -399,14 +399,14 @@ class DayPlannerTest {
     fun `a dose already taken is never rescheduled`() {
         // Rescheduling it would be telling you to take it again at a tidier time.
         val s = shape(
-            event("fiber", "supplement", offset = 60, ref = "psyllium", gap = 120),
+            event("fiber", "supplement", offset = 60, ref = "fibre_supplement", gap = 120),
             event("morning_supps", "supplement", offset = 65, slot = "morning"),
         )
         val events = plan(
             s,
             wake = LocalTime.of(7, 0),
-            supplements = listOf(supplement("psyllium", "afternoon"), supplement("d3", "morning")),
-            takenAt = mapOf("psyllium" to at(8, 0)),
+            supplements = listOf(supplement("fibre_supplement", "afternoon"), supplement("d3", "morning")),
+            takenAt = mapOf("fibre_supplement" to at(8, 0)),
         )
         assertEquals(at(8, 0), byId(events, "fiber")!!.time)
     }
@@ -415,7 +415,7 @@ class DayPlannerTest {
 
     @Test
     fun `a booked class is pinned at its own clock time`() {
-        val slots = listOf(Slot(kind = "class", title = "We Build", time = "18:00", countsAsTraining = true))
+        val slots = listOf(Slot(kind = "class", title = "Build", time = "18:00", countsAsTraining = true))
         val events = plan(shape(), slots = slots)
         val session = events.first { it.kind == DayPlanner.PlannedEvent.Kind.SESSION }
         assertEquals(at(18, 0), session.time)
@@ -445,7 +445,7 @@ class DayPlannerTest {
 
     @Test
     fun `class-anchored events hang off a floating session, not only a booked one`() {
-        // Requiring a pinned time here would silently drop collagen, electrolytes and whey on
+        // Requiring a pinned time here would silently drop glycine, electrolytes and whey on
         // every day whose training isn't a class — which is the whole gym phase.
         val s = shape(
             event("home_session", "session", offset = 180),

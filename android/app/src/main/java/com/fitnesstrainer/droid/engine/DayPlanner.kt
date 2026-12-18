@@ -22,7 +22,7 @@ import kotlin.math.abs
  *
  * 1. **Pinned wins.** A slot with a `time` is a booked class. Events anchored to the session
  *    hang off it, and the surrounding meals give it room.
- * 2. **Gaps are honoured.** Psyllium binds minerals, so its event declares a `gap` and gets
+ * 2. **Gaps are honoured.** Fibre supplement binds minerals, so its event declares a `gap` and gets
  *    pushed until it has that much clear air from every other supplement event.
  *
  * The Kotlin twin of `ios/FitnessTrainer/Engine/DayPlanner.swift`.
@@ -476,7 +476,7 @@ object DayPlanner {
      * supplement is not. The search goes **both** directions and stays inside the event's own
      * window: an earlier forwards-only version walked the afternoon fiber dose past the dinner
      * supplements, past the magnesium, past the casein and out the far side of bedtime, which is
-     * how psyllium ended up scheduled for 00:30.
+     * how fibre_supplement ended up scheduled for 00:30.
      */
     private fun separate(
         events: List<PlannedEvent>,
@@ -486,7 +486,7 @@ object DayPlanner {
         bed: LocalDateTime,
         date: LocalDate,
     ): List<PlannedEvent> {
-        // An event is skippable when everything in it is as-needed: psyllium on a low-veg day
+        // An event is skippable when everything in it is as-needed: fibre_supplement on a low-veg day
         // has six other days to land on, and no reason to displace the magnesium.
         val optional = supplements.filter { it.frequency == "as_needed" }.map { it.id }.toSet()
         val declared = shape.events.filter { (it.gap ?: 0) > 0 }.associateBy { it.id }
@@ -567,7 +567,7 @@ object DayPlanner {
      *
      * A booked class supplies its own clock time. Home and gym strength days don't — they float
      * on the wake anchor like everything else — and requiring a pinned time here would silently
-     * drop collagen, electrolytes and whey on every day whose training isn't a class, which is
+     * drop glycine, electrolytes and whey on every day whose training isn't a class, which is
      * the whole gym phase.
      */
     private fun firstSessionTime(

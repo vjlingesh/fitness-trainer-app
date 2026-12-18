@@ -17,20 +17,20 @@
     - day: Mon
       slots:
         - {kind: strength, title: "Lower Body", time_of_day: AM,
-           warmup: [pulse_raiser, ankle_rocks, hip_flexor_stretch],
+           warmup: [pulse_raiser, ankle_rocks, hip_flexor_mob],
            cooldown: [cooldown_stretch],
-           detail: "goblet_squat, rdl, split_squat, glute_bridge, calf_raise, plank"}
+           detail: "goblet_squat, rdl, split_squat, glute_bridge_march, calf_raise, plank"}
     - day: Tue
       slots:
         - {kind: cardio, title: "Easy Cardio", time_of_day: anytime, detail: "zone2_cardio"}
         - {kind: mobility, title: "Shoulder Health", time_of_day: evening, optional: true,
-           detail: "band_external_rotation, band_pull_apart, wall_slide"}
+           detail: "external_rotation, band_pull_apart, prone_ytw"}
     - day: Wed
       slots:
         - {kind: strength, title: "Upper Body", time_of_day: AM,
            warmup: [pulse_raiser, thoracic_rotation],
            cooldown: [cooldown_stretch],
-           detail: "push_up, db_row, overhead_press, lat_pulldown, face_pull, db_curl, triceps_extension"}
+           detail: "pushup, chest_supported_row, overhead_press, lat_pulldown, face_pull, db_curl, tricep_pushdown"}
     - day: Thu
       slots:
         - {kind: class, ref: group_strength, time_of_day: evening, time: "18:00", optional: true}
@@ -39,9 +39,9 @@
         - {kind: strength, title: "Full Body Circuit", time_of_day: AM,
            warmup: [pulse_raiser],
            cooldown: [cooldown_stretch],
-           detail: "hip_thrust, step_up, db_bench_press, pullup, farmer_carry, side_plank, dead_bug",
+           detail: "hip_thrust, step_up, db_bench_neutral, pullup, farmer_carry, side_plank, dead_bug",
            circuits: [
-             {name: "A", rounds: 3, exercises: [hip_thrust, db_bench_press, dead_bug]},
+             {name: "A", rounds: 3, exercises: [hip_thrust, db_bench_neutral, dead_bug]},
              {name: "B", rounds: 3, exercises: [step_up, pullup, side_plank]}
            ]}
     - day: Sat
@@ -67,20 +67,20 @@
     - day: Mon
       slots:
         - {kind: strength, title: "Lower Body", time_of_day: AM,
-           warmup: [pulse_raiser, ankle_rocks, hip_flexor_stretch],
+           warmup: [pulse_raiser, ankle_rocks, hip_flexor_mob],
            cooldown: [cooldown_stretch],
-           detail: "goblet_squat, rdl, reverse_lunge, hip_thrust, hip_abduction, tib_raise, pallof_press"}
+           detail: "goblet_squat, rdl, posterior_lunge, hip_thrust, hip_abduction, tib_raise, pallof_press"}
     - day: Tue
       slots:
         - {kind: cardio, title: "Easy Cardio", time_of_day: anytime, detail: "zone2_cardio"}
         - {kind: mobility, title: "Shoulder Health", time_of_day: evening, optional: true,
-           detail: "band_external_rotation, band_pull_apart, wall_slide"}
+           detail: "external_rotation, band_pull_apart, prone_ytw"}
     - day: Wed
       slots:
         - {kind: strength, title: "Upper Body", time_of_day: AM,
            warmup: [pulse_raiser, thoracic_rotation],
            cooldown: [cooldown_stretch],
-           detail: "db_bench_press, pullup, overhead_press, db_row, lateral_raise, db_curl, triceps_extension"}
+           detail: "db_bench_neutral, pullup, overhead_press, chest_supported_row, lateral_raise, db_curl, tricep_pushdown"}
     - day: Thu
       slots:
         - {kind: class, ref: group_strength, time_of_day: evening, time: "18:00"}
@@ -89,7 +89,7 @@
         - {kind: strength, title: "Full Body", time_of_day: AM,
            warmup: [pulse_raiser],
            cooldown: [cooldown_stretch],
-           detail: "split_squat, rdl, push_up, face_pull, farmer_carry, plank, bird_dog"}
+           detail: "split_squat, rdl, pushup, face_pull, farmer_carry, plank, bird_dog"}
     - day: Sat
       slots:
         - {kind: mobility, ref: yoga_flow, time_of_day: midday, time: "10:00", optional: true}

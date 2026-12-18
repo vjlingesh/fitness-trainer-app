@@ -77,7 +77,7 @@ class RotationTest {
             DayTemplate(
                 "Sat",
                 listOf(
-                    slot("We Build", kind = "class", muscles = listOf("glutes", "core"), time = "13:40"),
+                    slot("Build", kind = "class", muscles = listOf("glutes", "core"), time = "13:40"),
                 )
             ),
             DayTemplate("Sun", listOf(slot("Rest", kind = "rest", muscles = emptyList()))),
@@ -97,7 +97,7 @@ class RotationTest {
     @Test
     fun `a booked class is not in the rotation`() {
         val titles = Rotation.movable(phase).map { it.slot.title }
-        assertFalse("a class at 13:40 cannot roll to another day", titles.contains("We Build"))
+        assertFalse("a class at 13:40 cannot roll to another day", titles.contains("Build"))
         assertEquals(listOf("Lower A", "Upper A", "Prehab"), titles)
     }
 

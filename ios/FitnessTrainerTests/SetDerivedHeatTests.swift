@@ -103,7 +103,7 @@ final class SetDerivedHeatTests: XCTestCase {
         // they have, and it must keep working.
         let today = Date.now
         let yin = SessionLog(
-            date: today, slotTitle: "Zen Room - We Move | Active Yin for Hips",
+            date: today, slotTitle: "Studio A - Move | Active Yin for Hips",
             kind: "mobility", muscles: ["hip_flexors"], done: true
         )
         let records = SessionResolver.loadHistory(

@@ -437,7 +437,7 @@ data class Exercise(
     /**
      * Whether anything may schedule or select this movement, as opposed to the user choosing it.
      *
-     * False is the general gym work — hack squat, the stepper, and the Avoid-list movements
+     * False is the general gym work — hack squat, the stepper, and movements the catalog excludes
      * that are present so their exclusion is visible. [AdaptiveEngine] skips it and no schedule
      * slot may name it (the exporter enforces that), while the library lists it and a logged
      * set counts exactly as any other: deficit and heat read the log, not the plan.

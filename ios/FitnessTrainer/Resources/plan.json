@@ -22,29 +22,30 @@
               "title": "Lower Body",
               "timeOfDay": "AM",
               "time": "",
-              "detail": "goblet_squat, rdl, split_squat, glute_bridge, calf_raise, plank",
+              "detail": "goblet_squat, rdl, split_squat, glute_bridge_march, calf_raise, plank",
               "optional": false,
               "muscles": [
                 "quads",
                 "glutes",
+                "core",
                 "hamstrings",
                 "spinal_erectors",
+                "deep_core",
                 "calves",
-                "core",
-                "deep_core"
+                "rectus_abdominis"
               ],
               "exerciseIds": [
                 "goblet_squat",
                 "rdl",
                 "split_squat",
-                "glute_bridge",
+                "glute_bridge_march",
                 "calf_raise",
                 "plank"
               ],
               "warmupIds": [
                 "pulse_raiser",
                 "ankle_rocks",
-                "hip_flexor_stretch"
+                "hip_flexor_mob"
               ],
               "cooldownIds": [
                 "cooldown_stretch"
@@ -82,7 +83,7 @@
               "title": "Shoulder Health",
               "timeOfDay": "evening",
               "time": "",
-              "detail": "band_external_rotation, band_pull_apart, wall_slide",
+              "detail": "external_rotation, band_pull_apart, prone_ytw",
               "optional": true,
               "muscles": [
                 "infraspinatus",
@@ -90,12 +91,12 @@
                 "rear_delts",
                 "mid_back",
                 "lower_traps",
-                "serratus"
+                "supraspinatus"
               ],
               "exerciseIds": [
-                "band_external_rotation",
+                "external_rotation",
                 "band_pull_apart",
-                "wall_slide"
+                "prone_ytw"
               ],
               "warmupIds": [],
               "cooldownIds": [],
@@ -113,29 +114,29 @@
               "title": "Upper Body",
               "timeOfDay": "AM",
               "time": "",
-              "detail": "push_up, db_row, overhead_press, lat_pulldown, face_pull, db_curl, triceps_extension",
+              "detail": "pushup, chest_supported_row, overhead_press, lat_pulldown, face_pull, db_curl, tricep_pushdown",
               "optional": false,
               "muscles": [
                 "chest",
-                "front_delts",
                 "triceps",
-                "core",
+                "deep_core",
                 "lats",
                 "mid_back",
                 "rear_delts",
+                "front_delts",
+                "serratus",
                 "biceps",
-                "lateral_delts",
                 "rotator_cuff",
                 "grip"
               ],
               "exerciseIds": [
-                "push_up",
-                "db_row",
+                "pushup",
+                "chest_supported_row",
                 "overhead_press",
                 "lat_pulldown",
                 "face_pull",
                 "db_curl",
-                "triceps_extension"
+                "tricep_pushdown"
               ],
               "warmupIds": [
                 "pulse_raiser",
@@ -185,30 +186,29 @@
               "title": "Full Body Circuit",
               "timeOfDay": "AM",
               "time": "",
-              "detail": "hip_thrust, step_up, db_bench_press, pullup, farmer_carry, side_plank, dead_bug",
+              "detail": "hip_thrust, step_up, db_bench_neutral, pullup, farmer_carry, side_plank, dead_bug",
               "optional": false,
               "muscles": [
                 "glutes",
                 "hamstrings",
                 "quads",
                 "chest",
-                "front_delts",
                 "triceps",
+                "front_delts",
                 "lats",
                 "biceps",
                 "mid_back",
                 "grip",
-                "traps",
                 "core",
+                "traps",
                 "obliques",
-                "glute_medius",
-                "deep_core",
-                "rectus_abdominis"
+                "spinal_erectors",
+                "deep_core"
               ],
               "exerciseIds": [
                 "hip_thrust",
                 "step_up",
-                "db_bench_press",
+                "db_bench_neutral",
                 "pullup",
                 "farmer_carry",
                 "side_plank",
@@ -227,7 +227,7 @@
                   "name": "A",
                   "exerciseIds": [
                     "hip_thrust",
-                    "db_bench_press",
+                    "db_bench_neutral",
                     "dead_bug"
                   ],
                   "rounds": 3,
@@ -311,15 +311,13 @@
         "biceps": 2,
         "calves": 1,
         "chest": 3,
-        "core": 4,
-        "deep_core": 2,
+        "core": 3,
+        "deep_core": 3,
         "front_delts": 2,
-        "glute_medius": 1,
         "glutes": 3,
         "grip": 2,
         "hamstrings": 3,
         "infraspinatus": 1,
-        "lateral_delts": 1,
         "lats": 2,
         "lower_traps": 1,
         "mid_back": 4,
@@ -329,7 +327,8 @@
         "rectus_abdominis": 1,
         "rotator_cuff": 1,
         "serratus": 1,
-        "spinal_erectors": 1,
+        "spinal_erectors": 2,
+        "supraspinatus": 1,
         "teres_minor": 1,
         "traps": 1,
         "triceps": 2
@@ -355,23 +354,23 @@
               "title": "Lower Body",
               "timeOfDay": "AM",
               "time": "",
-              "detail": "goblet_squat, rdl, reverse_lunge, hip_thrust, hip_abduction, tib_raise, pallof_press",
+              "detail": "goblet_squat, rdl, posterior_lunge, hip_thrust, hip_abduction, tib_raise, pallof_press",
               "optional": false,
               "muscles": [
                 "quads",
                 "glutes",
+                "core",
                 "hamstrings",
                 "spinal_erectors",
-                "balance",
                 "glute_medius",
                 "tibialis",
                 "obliques",
-                "core"
+                "deep_core"
               ],
               "exerciseIds": [
                 "goblet_squat",
                 "rdl",
-                "reverse_lunge",
+                "posterior_lunge",
                 "hip_thrust",
                 "hip_abduction",
                 "tib_raise",
@@ -380,7 +379,7 @@
               "warmupIds": [
                 "pulse_raiser",
                 "ankle_rocks",
-                "hip_flexor_stretch"
+                "hip_flexor_mob"
               ],
               "cooldownIds": [
                 "cooldown_stretch"
@@ -418,7 +417,7 @@
               "title": "Shoulder Health",
               "timeOfDay": "evening",
               "time": "",
-              "detail": "band_external_rotation, band_pull_apart, wall_slide",
+              "detail": "external_rotation, band_pull_apart, prone_ytw",
               "optional": true,
               "muscles": [
                 "infraspinatus",
@@ -426,12 +425,12 @@
                 "rear_delts",
                 "mid_back",
                 "lower_traps",
-                "serratus"
+                "supraspinatus"
               ],
               "exerciseIds": [
-                "band_external_rotation",
+                "external_rotation",
                 "band_pull_apart",
-                "wall_slide"
+                "prone_ytw"
               ],
               "warmupIds": [],
               "cooldownIds": [],
@@ -449,27 +448,28 @@
               "title": "Upper Body",
               "timeOfDay": "AM",
               "time": "",
-              "detail": "db_bench_press, pullup, overhead_press, db_row, lateral_raise, db_curl, triceps_extension",
+              "detail": "db_bench_neutral, pullup, overhead_press, chest_supported_row, lateral_raise, db_curl, tricep_pushdown",
               "optional": false,
               "muscles": [
                 "chest",
-                "front_delts",
                 "triceps",
+                "front_delts",
                 "lats",
                 "biceps",
                 "mid_back",
-                "lateral_delts",
+                "serratus",
                 "rear_delts",
+                "lateral_delts",
                 "grip"
               ],
               "exerciseIds": [
-                "db_bench_press",
+                "db_bench_neutral",
                 "pullup",
                 "overhead_press",
-                "db_row",
+                "chest_supported_row",
                 "lateral_raise",
                 "db_curl",
-                "triceps_extension"
+                "tricep_pushdown"
               ],
               "warmupIds": [
                 "pulse_raiser",
@@ -519,7 +519,7 @@
               "title": "Full Body",
               "timeOfDay": "AM",
               "time": "",
-              "detail": "split_squat, rdl, push_up, face_pull, farmer_carry, plank, bird_dog",
+              "detail": "split_squat, rdl, pushup, face_pull, farmer_carry, plank, bird_dog",
               "optional": false,
               "muscles": [
                 "quads",
@@ -527,20 +527,20 @@
                 "hamstrings",
                 "spinal_erectors",
                 "chest",
-                "front_delts",
                 "triceps",
-                "core",
+                "deep_core",
                 "rear_delts",
-                "mid_back",
                 "rotator_cuff",
+                "mid_back",
                 "grip",
+                "core",
                 "traps",
-                "deep_core"
+                "rectus_abdominis"
               ],
               "exerciseIds": [
                 "split_squat",
                 "rdl",
-                "push_up",
+                "pushup",
                 "face_pull",
                 "farmer_carry",
                 "plank",
@@ -619,12 +619,11 @@
         }
       ],
       "muscleTargets": {
-        "balance": 1,
         "biceps": 1,
         "chest": 3,
         "core": 3,
-        "deep_core": 1,
-        "front_delts": 2,
+        "deep_core": 2,
+        "front_delts": 1,
         "glute_medius": 1,
         "glutes": 3,
         "grip": 2,
@@ -637,9 +636,11 @@
         "obliques": 1,
         "quads": 3,
         "rear_delts": 3,
+        "rectus_abdominis": 1,
         "rotator_cuff": 1,
         "serratus": 1,
         "spinal_erectors": 2,
+        "supraspinatus": 1,
         "teres_minor": 1,
         "tibialis": 1,
         "traps": 1,
@@ -661,19 +662,19 @@
       "plannable": true,
       "caution": "",
       "advisories": [],
-      "gym": "Dumbbell RDL to mid-shin. 3 x 8-10. Flat back, hips back.",
-      "home": "Dumbbell RDL to mid-shin. 3 x 10-12.",
+      "gym": "DB RDL to mid-shin rather than the floor. 3 x 8-10. Flat back throughout, hips back.",
+      "home": "Flat-band RDL through the same shortened range, band under both feet. 3 x 12-15.",
       "prehabFor": [],
       "loadGym": "weight",
-      "loadHome": "weight",
+      "loadHome": "band",
       "homeEquipment": [
-        "dumbbells"
+        "flat_band"
       ],
       "progressionPattern": "",
       "ladder": [],
       "perDay": 0,
       "perWeek": 0,
-      "notes": "Easier rung of the RDL ladder."
+      "notes": "The regressed rung of rdl, for a week the lower back feels irritable. Same hinge through less range: the lumbar spine is loaded least at the top of the movement and most at the bottom, so cutting the bottom is the part that matters.\nThis is a rung, not a resting place. Glute and core strength builds a resilient back better than avoidance, so the intent is to earn the full range back, not to settle here.\n"
     },
     {
       "id": "rdl",
@@ -689,24 +690,16 @@
       "caution": "",
       "advisories": [
         {
-          "when": "muscle_hot",
-          "threshold": 0.6,
-          "severity": "mild",
-          "withinDays": 7,
-          "phases": [],
-          "say": "Hamstrings or lower back are still recovering. Keep the load moderate today."
-        },
-        {
           "when": "ladder_held",
           "threshold": 0.5,
           "severity": "mild",
           "withinDays": 7,
           "phases": [],
-          "say": "This ladder is held. Own the current rung before adding load."
+          "say": "This ladder is held, so today is for owning the current rung rather than adding load. The hold is there because something was off last time, not because the movement is."
         }
       ],
-      "gym": "Barbell or dumbbell RDL. 3-4 x 6-8. Flat back, bar close to the legs.",
-      "home": "Flat-band RDL, band under both feet. 3 x 12-15.",
+      "gym": "Barbell/DB RDL. 3-4 x 6-8. Flat back, push hips back, bar close. Progress load weekly.",
+      "home": "Flat-band RDL (band under both feet, handles at the hips), or single-leg bodyweight RDL. 3 x 12-15.",
       "prehabFor": [],
       "loadGym": "weight",
       "loadHome": "band",
@@ -720,7 +713,7 @@
       ],
       "perDay": 0,
       "perWeek": 0,
-      "notes": ""
+      "notes": "Cornerstone posterior-chain builder. Own the eccentric.\nThe top rung of a two-rung ladder. A bodyweight-and-a-half RDL with clean form is a reasonable long-term target, so load goes up within this rung rather than past it into another exercise.\n"
     },
     {
       "id": "hip_thrust",
@@ -734,13 +727,153 @@
       "plannable": true,
       "caution": "",
       "advisories": [],
-      "gym": "Barbell hip thrust. 3 x 8-12. Full lockout, ribs down.",
-      "home": "Band hip thrust, shoulders on a couch. 3 x 15-20.",
+      "gym": "Barbell or machine hip thrust. 3-4 x 8-12. Full lockout, ribs down, chin tucked.",
+      "home": "Band hip thrust (band over hips, shoulders on couch) or single-leg hip thrust. 3 x 15-20.",
       "prehabFor": [],
       "loadGym": "weight",
       "loadHome": "band",
       "homeEquipment": [
+        "loop_band",
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Top glute isolator."
+    },
+    {
+      "id": "single_leg_rdl",
+      "name": "Single-Leg RDL",
+      "muscles": [
+        "hamstrings",
+        "glutes",
+        "balance"
+      ],
+      "pattern": "hinge",
+      "group": "hinge",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "DB single-leg RDL. 3 x 8/leg. Hips square.",
+      "home": "Bodyweight or band single-leg RDL. 3 x 10/leg.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "bodyweight",
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Fixes left/right asymmetry; trains balance."
+    },
+    {
+      "id": "split_squat_supported",
+      "name": "ATG Split Squat (Supported)",
+      "muscles": [
+        "quads",
+        "glutes"
+      ],
+      "pattern": "squat",
+      "group": "squat",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Bodyweight split squat, front foot flat on the floor, fingertips on a rack upright. 3 x 8-10/leg to whatever depth the knee tracks cleanly.",
+      "home": "Same, fingertips on a doorframe or the back of a chair.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "The regressed rung of split_squat: no elevation, no load, and a hand on something. The two variables that make the anchor hard - front-foot elevation opening the range, and a DB in each hand - both come off, so what is left is the same movement through the range the knee currently owns.\nUseful for a weaker side: a rung it can do cleanly is worth more than a heavier one it compensates through.\n"
+    },
+    {
+      "id": "split_squat",
+      "name": "ATG Split Squat",
+      "muscles": [
+        "quads",
+        "glutes"
+      ],
+      "pattern": "squat",
+      "group": "squat",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "DB ATG split squat, front foot elevated 2-6\". 3 x 8-10/leg.",
+      "home": "Bodyweight or band ATG split squat, rear foot on couch. 3 x 10-12/leg.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "bodyweight",
         "loop_band"
+      ],
+      "progressionPattern": "single_leg_squat",
+      "ladder": [
+        "split_squat_supported",
+        "split_squat",
+        "split_squat_rfe"
+      ],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Knee-friendly deep-range quad work. Often described as VMO work, but selective VMO activation isn't achievable; it works as general quadriceps strengthening, which is what matters.\n"
+    },
+    {
+      "id": "split_squat_rfe",
+      "name": "ATG Split Squat (Rear Foot Elevated)",
+      "muscles": [
+        "quads",
+        "glutes"
+      ],
+      "pattern": "squat",
+      "group": "squat",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "DB rear-foot-elevated split squat, front foot still elevated 2-6\". 3 x 8-10/leg. Full depth, torso upright.",
+      "home": "Rear foot on the couch, front foot on a book stack, backpack loaded. 3 x 10-12/leg.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "bodyweight",
+        "loop_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "The advanced rung, once the anchor is clean and pain-free on both sides for three sessions. Elevating the rear foot as well as the front removes the trail leg's contribution rather than adding weight, so the front knee gets more range and more of the load without the spine taking a heavier DB.\n"
+    },
+    {
+      "id": "goblet_squat",
+      "name": "Goblet Squat",
+      "muscles": [
+        "quads",
+        "glutes",
+        "core"
+      ],
+      "pattern": "squat",
+      "group": "squat",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "DB/KB goblet squat. 3 x 10-12. Full depth, upright torso.",
+      "home": "Backpack goblet squat or tempo bodyweight squat (3s down). 3 x 15.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
       ],
       "progressionPattern": "",
       "ladder": [],
@@ -749,19 +882,829 @@
       "notes": ""
     },
     {
-      "id": "glute_bridge",
-      "name": "Glute Bridge",
+      "id": "step_up",
+      "name": "Step Up",
       "muscles": [
-        "glutes",
-        "hamstrings"
+        "quads",
+        "glutes"
       ],
-      "pattern": "hinge",
-      "group": "hinge",
+      "pattern": "squat",
+      "group": "squat",
       "plannable": true,
       "caution": "",
       "advisories": [],
-      "gym": "Floor glute bridge. 3 x 15. Pause 1 s at the top.",
-      "home": "Same. Add a march at the top when it gets easy.",
+      "gym": "DB step-up onto bench. 3 x 8/leg. Drive through heel, control down.",
+      "home": "Stair/chair step-up, backpack for load. 3 x 10/leg.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "calf_raise",
+      "name": "KOT Calf Raise",
+      "muscles": [
+        "calves"
+      ],
+      "pattern": "calf",
+      "group": "calf_foot",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Knees-over-toes calf raise on step. 3 x 15.",
+      "home": "Stair calf raise, slow. 3 x 15-20.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "short_foot",
+      "name": "Short Foot (arch doming)",
+      "muscles": [
+        "feet"
+      ],
+      "pattern": "prehab",
+      "group": "calf_foot",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Seated, foot flat. Draw the ball of the foot toward the heel to raise the arch, without curling the toes or lifting the heel. 3 x 10 holds of 5 s/side.",
+      "home": "Same, barefoot, seated then progressed to standing and then to single-leg stance. 3 x 10 holds of 5 s/side.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Trains the intrinsic foot muscles, the one part of the chain the calf and tibialis work does not reach: those move the foot rather than working inside it. Two minutes in an unloaded warm-up block, and the first thing to cut if the block runs long.\nThe toes are the tell. Curling them is the long flexors taking over: the arch should rise with the toes flat and long.\n"
+    },
+    {
+      "id": "toe_yoga",
+      "name": "Toe Yoga (big toe / lesser toes)",
+      "muscles": [
+        "feet"
+      ],
+      "pattern": "prehab",
+      "group": "calf_foot",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Foot flat. Press the big toe down while lifting the other four, then reverse. 2 x 10 each way/side.",
+      "home": "Same, barefoot on the floor. 2 x 10 each way/side.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Control rather than strength. The big toe is what the arch pushes off, and a big toe that cannot press independently is a foot that rolls in to find the ground. Expect it to be difficult at first and to look like nothing is happening - it is a coordination problem before it is a strength one.\n"
+    },
+    {
+      "id": "tib_raise",
+      "name": "Tibialis Raise",
+      "muscles": [
+        "tibialis"
+      ],
+      "pattern": "calf",
+      "group": "calf_foot",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Tib raise against wall or tib-bar. 3 x 15-20.",
+      "home": "Wall tibialis raise (heels out, toes up). 3 x 20.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Plausible for ankle control and costs a minute, though the evidence for it is thin. First thing to cut if a session runs long.\n"
+    },
+    {
+      "id": "bone_hops",
+      "name": "Multidirectional Hops",
+      "muscles": [
+        "calves",
+        "quads",
+        "glutes"
+      ],
+      "pattern": "impact",
+      "group": "calf_foot",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "~50 hops - forward/back, side to side, quarter-turns. Land softly, knees tracking. 2-3 min.",
+      "home": "Same, on a firm floor rather than a mat: the impact is the point, not the cushioning.",
+      "prehabFor": [],
+      "loadGym": "bodyweight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Impact loading. Bone responds to strain rate, which a squat doesn't generate however heavy it is; pairing heavy compound lifting with jumping or landings is the combination that works. Two or three minutes. Build up gradually and stop if a joint complains.\n"
+    },
+    {
+      "id": "chest_supported_row",
+      "name": "Chest-Supported Row",
+      "muscles": [
+        "lats",
+        "mid_back",
+        "rear_delts"
+      ],
+      "pattern": "pull",
+      "group": "pull",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Chest-supported DB/machine row. 3-4 x 8-10. Squeeze shoulder blades.",
+      "home": "Band row (anchor at door) or inverted row under a sturdy table. 3 x 12-15.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band",
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Chest support spares the lower back; posture builder."
+    },
+    {
+      "id": "pullup",
+      "name": "Pull-Up / Assisted Pull-Up",
+      "muscles": [
+        "lats",
+        "biceps",
+        "mid_back"
+      ],
+      "pattern": "pull",
+      "group": "pull",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Neutral or narrow grip, assisted machine or lat pulldown. 3 x 6-8, stopping 1-2 reps short.",
+      "home": "Pull-up bar, neutral grip, band-assisted. 3 x 6-8. Stay scapula-active at the bottom rather than hanging relaxed.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "pullup_bar",
+        "loop_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "A shoulder-friendly setup: neutral grip loads the biceps tendon less than a supinated chin-up, an active bottom position (see `scapular_pullup`) avoids passive traction through the joint, and keeping reps in reserve stops form from being what fails first. Elbows stop just short of lockout.\n"
+    },
+    {
+      "id": "db_bench_neutral",
+      "name": "Neutral-Grip DB Bench Press",
+      "muscles": [
+        "chest",
+        "triceps",
+        "front_delts"
+      ],
+      "pattern": "push",
+      "group": "push",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Neutral-grip DB press, flat or slight incline. 3 x 8-10. Stop the descent at the torso line - the elbow never travels behind it.",
+      "home": "Band chest press or push-ups (incline->flat). 3 x 10-15. Same depth limit.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band",
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Neutral grip is the shoulder-friendly pressing variant. The depth limit matters too: an elbow travelling behind the torso pushes the front of the shoulder into its least comfortable position. Keep the blades set on the bench rather than letting them dump.\n"
+    },
+    {
+      "id": "pushup",
+      "name": "Push-Up",
+      "muscles": [
+        "chest",
+        "triceps",
+        "deep_core"
+      ],
+      "pattern": "push",
+      "group": "push",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Push-ups or parallette push-ups. 3 x 10-15.",
+      "home": "Push-ups, feet elevated to progress. 3 x 12-15.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "push_up",
+      "ladder": [
+        "incline_pushup",
+        "pushup"
+      ],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "external_rotation_light",
+      "name": "External Rotation (Short Range)",
+      "muscles": [
+        "infraspinatus",
+        "teres_minor"
+      ],
+      "pattern": "prehab",
+      "group": "shoulder_prehab",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Cable/DB external rotation from neutral to about halfway out, elbow pinned at the side. 2 x 15/side, lighter than it feels it should be.",
+      "home": "Band external rotation through the same shortened arc, a towel roll under the elbow.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "The regressed rung of external_rotation. A band loads hardest at the end of the range, which is the part an irritated shoulder tolerates least, so this rung cuts the end range rather than the effort.\nNot the same thing as er_isometric, which is deliberately not a rung on this ladder: it is a standalone daily drill, and substituting it in and out of this slot would take that daily dose away.\n"
+    },
+    {
+      "id": "external_rotation",
+      "name": "External Rotation",
+      "muscles": [
+        "infraspinatus",
+        "teres_minor"
+      ],
+      "pattern": "prehab",
+      "group": "shoulder_prehab",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Cable/DB external rotation, elbow at side. 2 x 12-15 light.",
+      "home": "Band external rotation, elbow pinned to ribs. 2 x 15/side.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
+      ],
+      "progressionPattern": "band_rotation",
+      "ladder": [
+        "external_rotation_light",
+        "external_rotation"
+      ],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Trains the rotator cuff in external rotation. A good fit for every upper warm-up.\nThe top rung of a two-rung ladder, with nothing above it on purpose. Past band ER at the side, the next step is scaption and then loaded overhead work - separate exercises, not a heavier version of this one.\n"
+    },
+    {
+      "id": "face_pull",
+      "name": "Face Pull",
+      "muscles": [
+        "rear_delts",
+        "rotator_cuff",
+        "mid_back"
+      ],
+      "pattern": "pull",
+      "group": "shoulder_prehab",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Cable face pull, high anchor. 3 x 12-15.",
+      "home": "Band face pull (anchor at head height). 3 x 15.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "trap3_raise",
+      "name": "Trap-3 Raise",
+      "muscles": [
+        "lower_traps",
+        "supraspinatus"
+      ],
+      "pattern": "prehab",
+      "group": "shoulder_prehab",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Prone/incline DB trap-3 raise (arm to ~130 deg). 2 x 10-12 light.",
+      "home": "Flat-band trap-3 raise, thumb leading, arm at ~135 degrees. 2 x 12.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "er_isometric",
+      "name": "External Rotation Isometric",
+      "muscles": [
+        "infraspinatus",
+        "teres_minor"
+      ],
+      "pattern": "prehab",
+      "group": "cuff",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Elbow at the side, press the back of the wrist into a wall or doorframe. 3 x 20-30 s at ~50% effort, at 0 and at 45 deg abduction.",
+      "home": "Same against a doorframe, or pull a band to tension and hold it there. 3 x 20-30 s per angle.",
+      "prehabFor": [],
+      "loadGym": "bodyweight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "bodyweight",
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "The option for a bad week, so a sore shoulder never has to mean skipping. Isometrics load the tendon without moving the joint through a painful arc. Safe to run daily.\n"
+    },
+    {
+      "id": "internal_rotation",
+      "name": "Internal Rotation",
+      "muscles": [
+        "subscapularis"
+      ],
+      "pattern": "prehab",
+      "group": "cuff",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Cable/DB internal rotation, elbow pinned at the side over a rolled towel. 3 x 10-12, progressing the load.",
+      "home": "Band internal rotation, anchor at elbow height on the far side. 3 x 12-15/side.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Subscapularis, the internal rotator that most cuff programmes skip in favour of external rotation work. It is also the muscle that stops the humeral head drifting forward under a press.\n"
+    },
+    {
+      "id": "belly_press",
+      "name": "Belly Press",
+      "muscles": [
+        "subscapularis"
+      ],
+      "pattern": "prehab",
+      "group": "cuff",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Palm flat on the belly, elbow held forward of the torso; press into the hand and keep the elbow there. 3 x 8-10 slow.",
+      "home": "Same with a band pulling the hand away from the belly. 3 x 10/side.",
+      "prehabFor": [],
+      "loadGym": "bodyweight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Upper subscapularis specifically, and the only cuff exercise here that keeps the arm out of abduction entirely, so it stays comfortable on days the others don't. The elbow drifting backwards means subscap quit and pec took over: that is the rep to stop on, not a rep to grind out.\n"
+    },
+    {
+      "id": "serratus_punch",
+      "name": "Serratus Punch",
+      "muscles": [
+        "serratus"
+      ],
+      "pattern": "prehab",
+      "group": "scapula",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Supine, arm vertical with a light DB; punch the shoulder blade off the floor without bending the elbow. 3 x 12-15.",
+      "home": "Band serratus punch, anchor behind you, arm at ~120 deg. 3 x 15.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band",
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Protraction, kept below shoulder height. Serratus is the primary upward rotator of the scapula; when it can't hold the blade, upper trap does the job instead and the neck is what gets sore.\n"
+    },
+    {
+      "id": "pushup_plus",
+      "name": "Push-Up Plus",
+      "muscles": [
+        "serratus",
+        "chest"
+      ],
+      "pattern": "push",
+      "group": "scapula",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Push-up, then at the top push the floor away until the blades wrap around the ribs. 3 x 8-12.",
+      "home": "Same with hands on a counter to take the load off. 3 x 10-15.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "The loaded serratus dose, and closed-chain, so the humeral head stays centred throughout. Stop the descent when the elbows reach the line of the torso; deeper loads the front of the shoulder rather than the chest.\n"
+    },
+    {
+      "id": "prone_ytw",
+      "name": "Prone Y-T-W",
+      "muscles": [
+        "lower_traps",
+        "rear_delts",
+        "supraspinatus",
+        "infraspinatus"
+      ],
+      "pattern": "prehab",
+      "group": "scapula",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Prone on an incline bench with light DBs: 8 Y, 8 T, 8 W. Thumbs up, no shrug.",
+      "home": "Prone on the floor or over a foam roller, no weight. 8 of each, 2 rounds.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight",
+        "foam_roller"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Lower and middle trapezius with the upper trap deliberately quiet. The activation ratio is the whole point of the exercise, not the load - any shrug and the set is training the exact compensation it exists to undo. Light stays light on this one.\n"
+    },
+    {
+      "id": "band_pull_apart",
+      "name": "Band Pull-Apart",
+      "muscles": [
+        "rear_delts",
+        "mid_back"
+      ],
+      "pattern": "prehab",
+      "group": "scapula",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Band pull-apart at chest height, arms straight. 3 x 15-20.",
+      "home": "Same. 3 x 20.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Cheap enough to run daily and to fill the rest between sets of something else. Keep it at or below chest height; taking it overhead adds shoulder stress for no extra benefit.\n"
+    },
+    {
+      "id": "scapular_pullup",
+      "name": "Scapular Pull-Up",
+      "muscles": [
+        "lats",
+        "lower_traps"
+      ],
+      "pattern": "prehab",
+      "group": "scapula",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Hang with straight arms, then pull the shoulders down and back without bending the elbows. 3 x 8 with a 2 s hold.",
+      "home": "Same on the pull-up bar, toes lightly on the floor to unload if needed. 3 x 8.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "pullup_bar"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Trains the active hang. A relaxed dead hang puts passive traction through the shoulder; learning to set the blades first makes every pull-up safer. These go before any pulling.\n"
+    },
+    {
+      "id": "wall_slide",
+      "name": "Wall Slide",
+      "muscles": [],
+      "pattern": "mobility",
+      "group": "scapula",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Forearms on the wall, slide up while pushing into it; stop where the shoulder starts to shrug. 8-10 slow reps.",
+      "home": "Same on a wall or doorframe, optionally with a band round the wrists.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "bodyweight",
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Upward rotation practice with the serratus doing the rotating. Unloaded on purpose so it can sit in the morning block and in every warm-up. The height at which the shrug starts is the honest current ceiling for overhead work, and it should climb over the weeks.\n"
+    },
+    {
+      "id": "sleeper_stretch",
+      "name": "Sleeper Stretch",
+      "muscles": [],
+      "pattern": "mobility",
+      "group": "cuff",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Side-lying on the side being stretched, arm at 90 deg, gently rotate the forearm down. 3 x 30 s, mild stretch only.",
+      "home": "Same on a bed or a mat.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Posterior capsule stretch. Gentler on the top of the shoulder than a hard cross-body stretch for the same range. Mild means mild: forcing it irritates the joint.\n"
+    },
+    {
+      "id": "doorway_pec_stretch",
+      "name": "Doorway Pec Stretch",
+      "muscles": [],
+      "pattern": "mobility",
+      "group": "scapula",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Forearm on a doorframe at ~90 deg, step through gently. 2 x 30 s/side.",
+      "home": "Same. Ribs down - the stretch belongs to the chest, not the lower back.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Sits between sets of pressing, where the rest is otherwise dead time and the chest is what just shortened. Elbow at shoulder height and not above it, and stop at a mild stretch: forcing end-range external rotation with the arm raised strains the front of the shoulder.\n"
+    },
+    {
+      "id": "chin_tuck",
+      "name": "Chin Tuck (Deep Neck Flexors)",
+      "muscles": [
+        "neck"
+      ],
+      "pattern": "prehab",
+      "group": "scapula",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Supine, gently nod the chin without lifting the head off the floor. 3 x 10 s holds.",
+      "home": "Same, or standing with the back of the head against a wall. 3 x 10 s.",
+      "prehabFor": [],
+      "loadGym": "bodyweight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Deep neck flexor endurance is what stops levator and upper trap holding the head up all day, which is the same compensation that fatigues the scapula. Endurance, never load: holds, not reps against resistance.\n"
+    },
+    {
+      "id": "farmer_carry",
+      "name": "Farmer Carry",
+      "muscles": [
+        "grip",
+        "core",
+        "traps"
+      ],
+      "pattern": "carry",
+      "group": "carry",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Moderate-heavy DB/KB carry. 3 x 30-40 m. Blades down and set; the moment it turns into a shrug the load is too heavy.",
+      "home": "Backpack or water-jug carry. 3 x 40 s. Same rule.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Grip, core and posture in one. A carry heavy enough to force a reflexive shrug trains upper-trap dominance; slightly lighter with the scapula held is the version that helps posture.\n"
+    },
+    {
+      "id": "pallof_press",
+      "name": "Pallof Press",
+      "muscles": [
+        "obliques",
+        "deep_core"
+      ],
+      "pattern": "core",
+      "group": "core",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Cable Pallof press. 3 x 12/side.",
+      "home": "Band Pallof press (anchor at chest height). 3 x 12/side.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "captains_chair",
+      "name": "Captain's Chair Knee Raise",
+      "muscles": [
+        "hip_flexors",
+        "rectus_abdominis"
+      ],
+      "pattern": "core",
+      "group": "core",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Captain's chair knee raise (back supported, forearms on the pads). 3 x 12-16.",
+      "home": "Floor reverse crunch or a supported knee raise. 3 x 12-15.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "The chair supports the back and the arms, so nothing hangs and the shoulders stay out of it. A hanging knee raise is a separate, harder variant, not a substitute.\n"
+    },
+    {
+      "id": "dead_bug",
+      "name": "Dead Bug",
+      "muscles": [
+        "deep_core"
+      ],
+      "pattern": "core",
+      "group": "core",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Dead bug. 3 x 10/side.",
+      "home": "Dead bug. 3 x 10/side.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "bird_dog",
+      "name": "Bird Dog",
+      "muscles": [
+        "spinal_erectors",
+        "glutes"
+      ],
+      "pattern": "core",
+      "group": "core",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Bird dog. 3 x 8/side, 3-5s hold.",
+      "home": "Bird dog. 3 x 8/side.",
+      "prehabFor": [],
+      "loadGym": "bodyweight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "McGill big-3 staple."
+    },
+    {
+      "id": "side_plank",
+      "name": "Side Plank",
+      "muscles": [
+        "obliques",
+        "spinal_erectors"
+      ],
+      "pattern": "core",
+      "group": "core",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Side plank. 3 x 20-30s/side.",
+      "home": "Side plank. 3 x 20-30s/side.",
       "prehabFor": [],
       "loadGym": "bodyweight",
       "loadHome": "bodyweight",
@@ -775,24 +1718,23 @@
       "notes": ""
     },
     {
-      "id": "goblet_squat",
-      "name": "Goblet Squat",
+      "id": "mcgill_curlup",
+      "name": "McGill Curl-Up",
       "muscles": [
-        "quads",
-        "glutes"
+        "rectus_abdominis"
       ],
-      "pattern": "squat",
-      "group": "squat",
+      "pattern": "core",
+      "group": "core",
       "plannable": true,
       "caution": "",
       "advisories": [],
-      "gym": "Dumbbell goblet squat. 3 x 8-12. Elbows inside knees, chest up.",
-      "home": "Same with a dumbbell. 3 x 12-15.",
+      "gym": "McGill curl-up (one knee bent, hands under low back). 3 x 6.",
+      "home": "McGill curl-up. 3 x 6.",
       "prehabFor": [],
-      "loadGym": "weight",
-      "loadHome": "weight",
+      "loadGym": "bodyweight",
+      "loadHome": "bodyweight",
       "homeEquipment": [
-        "dumbbells"
+        "bodyweight"
       ],
       "progressionPattern": "",
       "ladder": [],
@@ -801,48 +1743,21 @@
       "notes": ""
     },
     {
-      "id": "split_squat",
-      "name": "Split Squat",
+      "id": "glute_bridge_march",
+      "name": "Glute Bridge March",
       "muscles": [
-        "quads",
-        "glutes"
-      ],
-      "pattern": "squat",
-      "group": "squat",
-      "plannable": true,
-      "caution": "",
-      "advisories": [],
-      "gym": "Dumbbell split squat. 3 x 8/leg. Back knee to just above the floor.",
-      "home": "Bodyweight or dumbbell split squat. 3 x 12/leg.",
-      "prehabFor": [],
-      "loadGym": "weight",
-      "loadHome": "weight",
-      "homeEquipment": [
-        "dumbbells"
-      ],
-      "progressionPattern": "",
-      "ladder": [],
-      "perDay": 0,
-      "perWeek": 0,
-      "notes": ""
-    },
-    {
-      "id": "reverse_lunge",
-      "name": "Reverse Lunge",
-      "muscles": [
-        "quads",
         "glutes",
-        "balance"
+        "deep_core"
       ],
-      "pattern": "squat",
-      "group": "squat",
+      "pattern": "core",
+      "group": "core",
       "plannable": true,
       "caution": "",
       "advisories": [],
-      "gym": "Dumbbell reverse lunge. 3 x 8/leg.",
-      "home": "Bodyweight reverse lunge. 3 x 12/leg.",
+      "gym": "Glute bridge march. 2 x 8/side.",
+      "home": "Glute bridge march. 2 x 8/side.",
       "prehabFor": [],
-      "loadGym": "weight",
+      "loadGym": "bodyweight",
       "loadHome": "bodyweight",
       "homeEquipment": [
         "bodyweight"
@@ -854,24 +1769,511 @@
       "notes": ""
     },
     {
-      "id": "step_up",
-      "name": "Step-Up",
+      "id": "hip_abduction",
+      "name": "Side-Lying Hip Abduction",
       "muscles": [
-        "quads",
-        "glutes"
+        "glute_medius"
       ],
-      "pattern": "squat",
-      "group": "squat",
+      "pattern": "prehab",
+      "group": "core",
       "plannable": true,
       "caution": "",
       "advisories": [],
-      "gym": "Dumbbell step-up to a knee-height box. 3 x 8/leg.",
-      "home": "Step-up onto a sturdy stair or bench. 3 x 12/leg.",
+      "gym": "Side-lying abduction, or banded. 3 x 12-15/side.",
+      "home": "Side-lying abduction with a band above the knees. 3 x 12-15/side.",
+      "prehabFor": [],
+      "loadGym": "band",
+      "loadHome": "band",
+      "homeEquipment": [
+        "loop_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Hip strengthening adds to quad work for knee health. Cheap, and it belongs in a lower-body warm-up.\n"
+    },
+    {
+      "id": "pulse_raiser",
+      "name": "Pulse Raiser",
+      "muscles": [],
+      "pattern": "warmup",
+      "group": "warmup_cooldown",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "5 min bike, row or incline walk. Easy - break a light sweat, hold a conversation.",
+      "home": "5 min easy on the rower, brisk walk, stair laps or skipping. Same target: warm, not tired.",
       "prehabFor": [],
       "loadGym": "weight",
-      "loadHome": "bodyweight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight",
+        "rower"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "The R of RAMP. Raises muscle temperature and blood flow, which is the part of a warm-up with an actual performance effect; the stretching is not.\n"
+    },
+    {
+      "id": "ramp_sets",
+      "name": "Ramp Sets (first lift only)",
+      "muscles": [],
+      "pattern": "warmup",
+      "group": "warmup_cooldown",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "2 sets on the day's first big lift: ~50% x 5, ~70% x 3. Rest 60 s, then working sets.",
+      "home": "2 easy sets of the first movement - lighter band, or slower bodyweight reps.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band",
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "The P of RAMP. Specific practice at the pattern, not general fatigue. Only the first compound needs it; accessories inherit the warm-up.\n"
+    },
+    {
+      "id": "cat_camel",
+      "name": "Cat-Camel",
+      "muscles": [],
+      "pattern": "mobility",
+      "group": "mobility",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "5-8 slow cycles, quadruped. Motion, not a stretch - never push into end range.",
+      "home": "5-8 slow cycles. Reduces spine viscosity before anything else is asked of it.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
       "homeEquipment": [
         "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "McGill's own preface to the big-3, and deliberately not a stretch: the cycles are unloaded and mid-range, which is what makes it safe in the morning window when a loaded or end-range flexion (toe touches, seated forward fold, weighted crunches) is not.\n"
+    },
+    {
+      "id": "hip_flexor_mob",
+      "name": "Half-Kneeling Hip Flexor Mobilisation",
+      "muscles": [],
+      "pattern": "mobility",
+      "group": "mobility",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Half-kneeling, squeeze the glute, ribs down, 5 slow reps/side into the stretch.",
+      "home": "Same on a cushion. Dynamic reps, not a 60 s hold.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "The desk-job counter. Short hip flexors tip the pelvis and load the lower back."
+    },
+    {
+      "id": "thoracic_rotation",
+      "name": "Open-Book Thoracic Rotation",
+      "muscles": [],
+      "pattern": "mobility",
+      "group": "mobility",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Side-lying open book, 8 slow reps/side, exhale into the rotation.",
+      "home": "Same. Rotation comes from the ribs, not the lower back.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "A stiff thoracic spine makes the shoulder and the lumbar spine take the range instead."
+    },
+    {
+      "id": "shoulder_cars",
+      "name": "Shoulder CARs",
+      "muscles": [],
+      "pattern": "mobility",
+      "group": "mobility",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "3-5 slow controlled circles/side, biggest pain-free circle. Stop short of any pinch.",
+      "home": "Same, standing. Deliberately slow - this is control, not a swing.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Active shoulder range before any pressing or pulling."
+    },
+    {
+      "id": "leg_swings",
+      "name": "Leg Swings",
+      "muscles": [],
+      "pattern": "mobility",
+      "group": "mobility",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "10 front-back and 10 side-side per leg, holding support. Build range gradually.",
+      "home": "Same, hand on a wall.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Dynamic hip range. Swings before lifting; long static holds after, not before."
+    },
+    {
+      "id": "ankle_rocks",
+      "name": "Ankle Dorsiflexion Rocks",
+      "muscles": [],
+      "pattern": "mobility",
+      "group": "mobility",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Half-kneeling, drive the knee over the toes. 10 slow reps/side.",
+      "home": "Same, foot flat, heel down throughout.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Restricted dorsiflexion pushes squat depth into the knee and the lower back."
+    },
+    {
+      "id": "cooldown_stretch",
+      "name": "Cool-Down Static Stretch",
+      "muscles": [],
+      "pattern": "cooldown",
+      "group": "warmup_cooldown",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "5 min: 30-45 s holds on what was trained, plus hip flexors and chest. Nasal breathing.",
+      "home": "Same on a mat, plus a couple of minutes on the foam roller for whatever worked hardest.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight",
+        "foam_roller"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "The one place long static holds belong. Held for this long before lifting they measurably cut force output for a while afterwards, which is why they sit at the end of a session or on their own days.\n"
+    },
+    {
+      "id": "daily_walk",
+      "name": "Daily Walk (NEAT)",
+      "muscles": [
+        "cardiovascular"
+      ],
+      "pattern": "cardio",
+      "group": "cardio",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Not a session - accumulate 8-10k steps/day. Walk calls, 10-min post-meal walks.",
+      "home": "Same - outdoor walk or treadmill. A big fat-loss lever if you sit most of the day.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Daily habit, every day. A short walk after meals is an easy way to fit it in."
+    },
+    {
+      "id": "zone2_cardio",
+      "name": "Zone-2 Cardio",
+      "muscles": [
+        "cardiovascular"
+      ],
+      "pattern": "cardio",
+      "group": "cardio",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Bike / row / incline treadmill 30-40 min, HR 120-140 (can hold a conversation).",
+      "home": "Rower 30-40 min easy, or a brisk outdoor walk with hills. HR 120-140.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight",
+        "rower"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Low-impact by design, easy on the knees. Aids fat loss and recovery."
+    },
+    {
+      "id": "jog",
+      "name": "Easy Jog (phase in later)",
+      "muscles": [
+        "cardiovascular"
+      ],
+      "pattern": "cardio",
+      "group": "cardio",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Treadmill easy jog, short intervals.",
+      "home": "Outdoor easy jog on soft surface (grass/track), start 10-15 min.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Introduce once leg strength and knee control are solid, a few months in. Build slowly."
+    },
+    {
+      "id": "wrist_curl",
+      "name": "Wrist Curl",
+      "muscles": [
+        "grip"
+      ],
+      "pattern": "isolation",
+      "group": "arm_isolation",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "DB wrist curl, forearm on bench. 3 x 15-20.",
+      "home": "Band wrist curl, forearm on a table edge. 3 x 15-20.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "wrist_extension",
+      "name": "Wrist Extension",
+      "muscles": [
+        "grip"
+      ],
+      "pattern": "isolation",
+      "group": "arm_isolation",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "DB reverse wrist curl, forearm on bench. 3 x 15-20.",
+      "home": "Band reverse wrist curl. 3 x 15-20.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Balances wrist_curl - flexors get worked far more often than extensors."
+    },
+    {
+      "id": "bicep_curl",
+      "name": "Bicep Curl",
+      "muscles": [
+        "biceps"
+      ],
+      "pattern": "isolation",
+      "group": "arm_isolation",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "DB bicep curl, standing. 3 x 8-12.",
+      "home": "Band bicep curl, standing on the band. 3 x 12-15.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "hammer_curl",
+      "name": "Hammer Curl",
+      "muscles": [
+        "biceps",
+        "grip"
+      ],
+      "pattern": "isolation",
+      "group": "arm_isolation",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "DB hammer curl, neutral grip. 3 x 8-12.",
+      "home": "Band hammer curl, neutral grip. 3 x 12-15.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "tricep_pushdown",
+      "name": "Tricep Pushdown",
+      "muscles": [
+        "triceps"
+      ],
+      "pattern": "isolation",
+      "group": "arm_isolation",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Cable pushdown, elbows pinned. 3 x 10-15.",
+      "home": "Band pressdown, anchor overhead. 3 x 12-15.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "lateral_raise",
+      "name": "DB Lateral Raise",
+      "muscles": [
+        "lateral_delts"
+      ],
+      "pattern": "isolation",
+      "group": "shoulder_back_isolation",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "DB lateral raise in the scapular plane (~30 deg forward), thumbs up, stopping at shoulder height. 3 x 12-15 light.",
+      "home": "Band lateral raise, stand on the band. Same plane, same ceiling. 3 x 12-15.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "loop_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Raising in the scapular plane with the thumbs up and stopping at shoulder height trains the same muscle while keeping the shoulder out of its most pinched position.\n"
+    },
+    {
+      "id": "shrug",
+      "name": "Shrug",
+      "muscles": [
+        "traps"
+      ],
+      "pattern": "isolation",
+      "group": "shoulder_back_isolation",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "DB or barbell shrug, straight up and down, brief hold at the top. 3 x 10-15.",
+      "home": "Band shrug, standing on the band. 3 x 15.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Upper trapezius. If neck or shoulder fatigue is an issue, balance it with trap3_raise and prone_ytw, which load the lower and middle trapezius.\n"
+    },
+    {
+      "id": "lat_pulldown",
+      "name": "Lat Pulldown",
+      "muscles": [
+        "lats",
+        "biceps"
+      ],
+      "pattern": "pull",
+      "group": "shoulder_back_isolation",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Cable lat pulldown, wide grip. 3 x 8-12.",
+      "home": "Band lat pulldown, anchor overhead. 3 x 12-15.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
       ],
       "progressionPattern": "",
       "ladder": [],
@@ -887,40 +2289,15 @@
         "glutes"
       ],
       "pattern": "squat",
-      "group": "squat",
-      "plannable": false,
-      "caution": "",
-      "advisories": [],
-      "gym": "Machine leg press. 3 x 10-12.",
-      "home": "",
-      "prehabFor": [],
-      "loadGym": "weight",
-      "loadHome": "weight",
-      "homeEquipment": [],
-      "progressionPattern": "",
-      "ladder": [],
-      "perDay": 0,
-      "perWeek": 0,
-      "notes": "Gym-only, for logging a session you chose. Never scheduled automatically."
-    },
-    {
-      "id": "incline_push_up",
-      "name": "Incline Push-Up",
-      "muscles": [
-        "chest",
-        "front_delts",
-        "triceps"
-      ],
-      "pattern": "push",
-      "group": "push",
+      "group": "leg_isolation",
       "plannable": true,
       "caution": "",
       "advisories": [],
-      "gym": "Hands on a bench or bar. 3 x 10-15. Body in one straight line.",
-      "home": "Hands on a counter or sturdy table. 3 x 10-15.",
+      "gym": "Leg press machine. 3 x 10-12.",
+      "home": "Goblet squat or tempo bodyweight squat (3s down). 3 x 15.",
       "prehabFor": [],
-      "loadGym": "bodyweight",
-      "loadHome": "bodyweight",
+      "loadGym": "weight",
+      "loadHome": "weight",
       "homeEquipment": [
         "bodyweight"
       ],
@@ -931,218 +2308,75 @@
       "notes": ""
     },
     {
-      "id": "push_up",
-      "name": "Push-Up",
+      "id": "leg_curl",
+      "name": "Leg Curl",
       "muscles": [
-        "chest",
-        "front_delts",
-        "triceps",
-        "core"
+        "hamstrings"
       ],
-      "pattern": "push",
-      "group": "push",
+      "pattern": "isolation",
+      "group": "leg_isolation",
       "plannable": true,
       "caution": "",
       "advisories": [],
-      "gym": "Floor push-up. 3 x 8-15. Elbows about 45 degrees from the body.",
-      "home": "Same.",
+      "gym": "Seated or lying leg curl machine. 3 x 10-15.",
+      "home": "Single-leg bodyweight or band RDL. 3 x 10/leg.",
       "prehabFor": [],
-      "loadGym": "bodyweight",
-      "loadHome": "bodyweight",
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "bodyweight",
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "leg_extension",
+      "name": "Leg Extension",
+      "muscles": [
+        "quads"
+      ],
+      "pattern": "isolation",
+      "group": "leg_isolation",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Leg extension machine. 3 x 10-15.",
+      "home": "Tempo bodyweight squat (3s down), or backpack goblet squat. 3 x 15.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
       "homeEquipment": [
         "bodyweight"
       ],
-      "progressionPattern": "push_up",
-      "ladder": [
-        "incline_push_up",
-        "push_up"
-      ],
+      "progressionPattern": "",
+      "ladder": [],
       "perDay": 0,
       "perWeek": 0,
       "notes": ""
     },
     {
-      "id": "db_bench_press",
-      "name": "Dumbbell Bench Press",
+      "id": "walking_lunge",
+      "name": "Walking Lunge",
       "muscles": [
-        "chest",
-        "front_delts",
-        "triceps"
+        "quads",
+        "glutes"
       ],
-      "pattern": "push",
-      "group": "push",
+      "pattern": "squat",
+      "group": "leg_isolation",
       "plannable": true,
       "caution": "",
       "advisories": [],
-      "gym": "Flat dumbbell press. 3 x 8-10. Shoulder blades pinned back.",
-      "home": "Floor press with dumbbells. 3 x 10-12.",
+      "gym": "DB walking lunge. 3 x 10/leg.",
+      "home": "Bodyweight walking lunge, backpack for load. 3 x 12/leg.",
       "prehabFor": [],
       "loadGym": "weight",
       "loadHome": "weight",
       "homeEquipment": [
-        "dumbbells"
-      ],
-      "progressionPattern": "",
-      "ladder": [],
-      "perDay": 0,
-      "perWeek": 0,
-      "notes": ""
-    },
-    {
-      "id": "overhead_press",
-      "name": "Overhead Press",
-      "muscles": [
-        "front_delts",
-        "lateral_delts",
-        "triceps"
-      ],
-      "pattern": "push",
-      "group": "push",
-      "plannable": true,
-      "caution": "",
-      "advisories": [],
-      "gym": "Standing dumbbell or barbell press. 3 x 6-10. Ribs down, glutes tight.",
-      "home": "Standing dumbbell press. 3 x 10-12.",
-      "prehabFor": [],
-      "loadGym": "weight",
-      "loadHome": "weight",
-      "homeEquipment": [
-        "dumbbells"
-      ],
-      "progressionPattern": "",
-      "ladder": [],
-      "perDay": 0,
-      "perWeek": 0,
-      "notes": ""
-    },
-    {
-      "id": "pullup",
-      "name": "Pull-Up",
-      "muscles": [
-        "lats",
-        "biceps",
-        "mid_back"
-      ],
-      "pattern": "pull",
-      "group": "pull",
-      "plannable": true,
-      "caution": "",
-      "advisories": [],
-      "gym": "Pull-up or assisted pull-up. 3 x 5-8. Full hang to chin over bar.",
-      "home": "Pull-up bar; use slow negatives if full reps are not there yet.",
-      "prehabFor": [],
-      "loadGym": "bodyweight",
-      "loadHome": "bodyweight",
-      "homeEquipment": [
-        "pullup_bar"
-      ],
-      "progressionPattern": "",
-      "ladder": [],
-      "perDay": 0,
-      "perWeek": 0,
-      "notes": ""
-    },
-    {
-      "id": "db_row",
-      "name": "One-Arm Dumbbell Row",
-      "muscles": [
-        "lats",
-        "mid_back",
-        "rear_delts",
-        "biceps"
-      ],
-      "pattern": "pull",
-      "group": "pull",
-      "plannable": true,
-      "caution": "",
-      "advisories": [],
-      "gym": "Hand and knee on a bench. 3 x 8-12/side. Pull to the hip.",
-      "home": "Same with a dumbbell and a chair. 3 x 12/side.",
-      "prehabFor": [],
-      "loadGym": "weight",
-      "loadHome": "weight",
-      "homeEquipment": [
-        "dumbbells"
-      ],
-      "progressionPattern": "",
-      "ladder": [],
-      "perDay": 0,
-      "perWeek": 0,
-      "notes": ""
-    },
-    {
-      "id": "lat_pulldown",
-      "name": "Lat Pulldown",
-      "muscles": [
-        "lats",
-        "biceps"
-      ],
-      "pattern": "pull",
-      "group": "pull",
-      "plannable": true,
-      "caution": "",
-      "advisories": [],
-      "gym": "Cable pulldown. 3 x 10-12. Pull the bar to the upper chest.",
-      "home": "Band pulldown, band anchored high. 3 x 15.",
-      "prehabFor": [],
-      "loadGym": "weight",
-      "loadHome": "band",
-      "homeEquipment": [
-        "flat_band"
-      ],
-      "progressionPattern": "",
-      "ladder": [],
-      "perDay": 0,
-      "perWeek": 0,
-      "notes": ""
-    },
-    {
-      "id": "face_pull",
-      "name": "Face Pull",
-      "muscles": [
-        "rear_delts",
-        "mid_back",
-        "rotator_cuff"
-      ],
-      "pattern": "pull",
-      "group": "pull",
-      "plannable": true,
-      "caution": "",
-      "advisories": [],
-      "gym": "Cable face pull with rope. 3 x 12-15. Elbows high.",
-      "home": "Band face pull, band anchored at face height. 3 x 15-20.",
-      "prehabFor": [],
-      "loadGym": "weight",
-      "loadHome": "band",
-      "homeEquipment": [
-        "flat_band"
-      ],
-      "progressionPattern": "",
-      "ladder": [],
-      "perDay": 0,
-      "perWeek": 0,
-      "notes": ""
-    },
-    {
-      "id": "farmer_carry",
-      "name": "Farmer Carry",
-      "muscles": [
-        "grip",
-        "traps",
-        "core"
-      ],
-      "pattern": "carry",
-      "group": "carry",
-      "plannable": true,
-      "caution": "",
-      "advisories": [],
-      "gym": "Heavy dumbbells. 3 x 30-40 m. Tall posture, slow steps.",
-      "home": "Same with dumbbells, walk the hallway.",
-      "prehabFor": [],
-      "loadGym": "weight",
-      "loadHome": "weight",
-      "homeEquipment": [
-        "dumbbells"
+        "bodyweight"
       ],
       "progressionPattern": "",
       "ladder": [],
@@ -1154,7 +2388,7 @@
       "id": "plank",
       "name": "Plank",
       "muscles": [
-        "core",
+        "rectus_abdominis",
         "deep_core"
       ],
       "pattern": "core",
@@ -1162,37 +2396,11 @@
       "plannable": true,
       "caution": "",
       "advisories": [],
-      "gym": "Forearm plank. 3 x 30-45 s. Squeeze glutes, ribs down.",
-      "home": "Same.",
+      "gym": "Front plank, straight line hips to shoulders. 3 x 30-45s.",
+      "home": "Front plank. 3 x 30-45s.",
       "prehabFor": [],
-      "loadGym": "bodyweight",
-      "loadHome": "bodyweight",
-      "homeEquipment": [
-        "bodyweight"
-      ],
-      "progressionPattern": "isometric_hold",
-      "ladder": [],
-      "perDay": 0,
-      "perWeek": 0,
-      "notes": ""
-    },
-    {
-      "id": "side_plank",
-      "name": "Side Plank",
-      "muscles": [
-        "obliques",
-        "glute_medius"
-      ],
-      "pattern": "core",
-      "group": "core",
-      "plannable": true,
-      "caution": "",
-      "advisories": [],
-      "gym": "Forearm side plank. 3 x 20-30 s/side.",
-      "home": "Same.",
-      "prehabFor": [],
-      "loadGym": "bodyweight",
-      "loadHome": "bodyweight",
+      "loadGym": "weight",
+      "loadHome": "weight",
       "homeEquipment": [
         "bodyweight"
       ],
@@ -1203,10 +2411,34 @@
       "notes": ""
     },
     {
-      "id": "dead_bug",
-      "name": "Dead Bug",
+      "id": "russian_twist",
+      "name": "Russian Twist",
       "muscles": [
-        "deep_core",
+        "obliques"
+      ],
+      "pattern": "core",
+      "group": "core",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Seated russian twist, feet lifted. 3 x 15/side.",
+      "home": "Same, bodyweight or a backpack for load. 3 x 15/side.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "cable_crunch",
+      "name": "Cable Crunch",
+      "muscles": [
         "rectus_abdominis"
       ],
       "pattern": "core",
@@ -1214,61 +2446,8 @@
       "plannable": true,
       "caution": "",
       "advisories": [],
-      "gym": "On your back, opposite arm and leg lower slowly. 3 x 8/side.",
-      "home": "Same.",
-      "prehabFor": [],
-      "loadGym": "bodyweight",
-      "loadHome": "bodyweight",
-      "homeEquipment": [
-        "bodyweight"
-      ],
-      "progressionPattern": "",
-      "ladder": [],
-      "perDay": 0,
-      "perWeek": 0,
-      "notes": ""
-    },
-    {
-      "id": "bird_dog",
-      "name": "Bird Dog",
-      "muscles": [
-        "spinal_erectors",
-        "glutes",
-        "deep_core"
-      ],
-      "pattern": "core",
-      "group": "core",
-      "plannable": true,
-      "caution": "",
-      "advisories": [],
-      "gym": "On hands and knees, reach opposite arm and leg. 3 x 8/side, 2 s hold.",
-      "home": "Same.",
-      "prehabFor": [],
-      "loadGym": "bodyweight",
-      "loadHome": "bodyweight",
-      "homeEquipment": [
-        "bodyweight"
-      ],
-      "progressionPattern": "",
-      "ladder": [],
-      "perDay": 0,
-      "perWeek": 0,
-      "notes": ""
-    },
-    {
-      "id": "pallof_press",
-      "name": "Pallof Press",
-      "muscles": [
-        "obliques",
-        "core"
-      ],
-      "pattern": "core",
-      "group": "core",
-      "plannable": true,
-      "caution": "",
-      "advisories": [],
-      "gym": "Cable anti-rotation press. 3 x 10/side.",
-      "home": "Band anchored at chest height. 3 x 12/side.",
+      "gym": "Kneeling cable crunch, high anchor. 3 x 12-15.",
+      "home": "Band crunch, anchor overhead, kneeling. 3 x 12-15.",
       "prehabFor": [],
       "loadGym": "weight",
       "loadHome": "band",
@@ -1282,21 +2461,1366 @@
       "notes": ""
     },
     {
-      "id": "band_external_rotation",
-      "name": "Band External Rotation",
+      "id": "seated_calf_raise",
+      "name": "Seated Calf Raise",
+      "muscles": [
+        "calves"
+      ],
+      "pattern": "calf",
+      "group": "leg_isolation",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Seated calf raise machine. 3 x 15-20.",
+      "home": "Seated calf raise, backpack on knees. 3 x 15-20.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "hack_squat",
+      "name": "Hack Squat",
+      "muscles": [
+        "quads",
+        "glutes"
+      ],
+      "pattern": "squat",
+      "group": "general_lower",
+      "plannable": false,
+      "caution": "",
+      "advisories": [],
+      "gym": "Hack squat machine, feet mid-platform, back flat to the pad. 3 x 8-12.",
+      "home": "",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Machine quad work with the torso supported, so the lower back carries much less than a barbell squat does. A good pick on a day the back feels tired.\n"
+    },
+    {
+      "id": "leg_press_wide",
+      "name": "Leg Press (wide stance)",
+      "muscles": [
+        "quads",
+        "glutes"
+      ],
+      "pattern": "squat",
+      "group": "general_lower",
+      "plannable": false,
+      "caution": "",
+      "advisories": [],
+      "gym": "Leg press, feet wide and high on the platform. 3 x 10-12.",
+      "home": "",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "The wide, high foot position shifts work toward the glutes and adductors; the leg_press entry is the standard-stance quad version.\n"
+    },
+    {
+      "id": "smith_squat",
+      "name": "Smith Machine Squat",
+      "muscles": [
+        "quads",
+        "glutes"
+      ],
+      "pattern": "squat",
+      "group": "general_lower",
+      "plannable": false,
+      "caution": "",
+      "advisories": [],
+      "gym": "Smith machine squat, feet slightly forward, to parallel. 3 x 8-10.",
+      "home": "",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "bulgarian_split_squat",
+      "name": "Bulgarian Split Squat",
+      "muscles": [
+        "quads",
+        "glutes"
+      ],
+      "pattern": "squat",
+      "group": "general_lower",
+      "plannable": false,
+      "caution": "",
+      "advisories": [],
+      "gym": "Rear foot elevated on a bench, DBs at the sides. 3 x 8-10/leg.",
+      "home": "Rear foot on the couch, bodyweight or a loaded backpack. 3 x 10-12/leg.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "The loaded cousin of split_squat_rfe, which is the programmed version and stays the one a session asks for.\n"
+    },
+    {
+      "id": "hip_thrust_machine",
+      "name": "Hip Thrust Machine",
+      "muscles": [
+        "glutes",
+        "hamstrings"
+      ],
+      "pattern": "hinge",
+      "group": "general_lower",
+      "plannable": false,
+      "caution": "",
+      "advisories": [],
+      "gym": "Hip thrust machine, chin tucked, ribs down. 3 x 8-12.",
+      "home": "",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "back_extension",
+      "name": "45-Degree Back Extension",
+      "muscles": [
+        "spinal_erectors",
+        "glutes",
+        "hamstrings"
+      ],
+      "pattern": "hinge",
+      "group": "general_lower",
+      "plannable": false,
+      "caution": "Hinge at the hip with a neutral spine. Rounding to get depth turns this into loaded lumbar flexion.\n",
+      "advisories": [
+        {
+          "when": "muscle_hot",
+          "threshold": 0.6,
+          "severity": "mild",
+          "withinDays": 7,
+          "phases": [],
+          "say": "The erectors are still carrying most of a recovery window. They hold the neutral spine this movement depends on, and a tired one is how the hinge turns into lumbar flexion."
+        }
+      ],
+      "gym": "45-degree bench, hinge from the hips, spine neutral. 3 x 10-12.",
+      "home": "",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "good_morning",
+      "name": "Good Morning",
+      "muscles": [
+        "hamstrings",
+        "glutes",
+        "spinal_erectors"
+      ],
+      "pattern": "hinge",
+      "group": "general_lower",
+      "plannable": false,
+      "caution": "A long lever on a loaded spine. Keep it light and stop well short of the range where the back rounds. The RDL trains the same hinge with a shorter lever.\n",
+      "advisories": [
+        {
+          "when": "pain_recent",
+          "threshold": 0.5,
+          "severity": "mild",
+          "withinDays": 10,
+          "phases": [],
+          "say": "The back has complained within the last ten days and this is the longest lever in the catalog over a loaded spine. The RDL is the same hinge with a shorter one."
+        }
+      ],
+      "gym": "Barbell high on the traps, soft knees, hinge to mid-shin range. 3 x 8-10 light.",
+      "home": "Flat-band good morning, band under both feet and across the upper back. 3 x 12-15.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "standing_calf_machine",
+      "name": "Standing Calf Raise (machine)",
+      "muscles": [
+        "calves"
+      ],
+      "pattern": "calf",
+      "group": "general_lower",
+      "plannable": false,
+      "caution": "",
+      "advisories": [],
+      "gym": "Standing calf machine, full stretch at the bottom, pause at the top. 3 x 12-15.",
+      "home": "",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "dips",
+      "name": "Dips",
+      "muscles": [
+        "chest",
+        "triceps",
+        "front_delts"
+      ],
+      "pattern": "push",
+      "group": "general_upper",
+      "plannable": false,
+      "caution": "Stop where the upper arm reaches parallel rather than sinking, and skip them on a day the shoulder is already sore. The bottom of a dip is the deepest loaded end-range position the shoulder sees.\n",
+      "advisories": [
+        {
+          "when": "muscle_hot",
+          "threshold": 0.6,
+          "severity": "mild",
+          "withinDays": 7,
+          "phases": [],
+          "say": "The shoulder is still most of the way through its recovery window, and the bottom of a dip is the deepest loaded position it sees all week. The neutral-grip press trains the same push with the elbow kept in front of the torso."
+        },
+        {
+          "when": "pain_recent",
+          "threshold": 0.5,
+          "severity": "mild",
+          "withinDays": 7,
+          "phases": [],
+          "say": "This one hurt within the last week. Give it the week and come back to it."
+        }
+      ],
+      "gym": "Parallel bars or dip station, slight forward lean. 3 x 6-10.",
+      "home": "",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "assisted_pullup",
+      "name": "Assisted Pull-Up",
+      "muscles": [
+        "lats",
+        "mid_back",
+        "biceps"
+      ],
+      "pattern": "pull",
+      "group": "general_upper",
+      "plannable": false,
+      "caution": "",
+      "advisories": [],
+      "gym": "Assisted pull-up machine, or a long band under one knee. 3 x 6-10.",
+      "home": "Band-assisted pull-up on the bar, band under one knee. 3 x 6-10.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "pullup_bar",
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "The regression of pullup, for days a full one isn't there. The pullup entry stays the one a session asks for.\n`load_home: band` is the one place in this catalog where the band assists rather than resists, so the tension logged against a set is how much help was used: a lighter band is a harder set, the opposite of everywhere else.\n"
+    },
+    {
+      "id": "chest_press_machine",
+      "name": "Chest Press Machine",
+      "muscles": [
+        "chest",
+        "triceps",
+        "front_delts"
+      ],
+      "pattern": "push",
+      "group": "general_upper",
+      "plannable": false,
+      "caution": "Stop the handles level with the chest rather than letting them travel behind it; end-range horizontal extension stresses the front of the shoulder.\n",
+      "advisories": [],
+      "gym": "Seated chest press machine, neutral or slightly narrow grip. 3 x 8-12.",
+      "home": "",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "pec_deck",
+      "name": "Pec Deck / Cable Flye",
+      "muscles": [
+        "chest",
+        "front_delts"
+      ],
+      "pattern": "isolation",
+      "group": "general_upper",
+      "plannable": false,
+      "caution": "Keep the hands in view. A deep flye stretch puts the shoulder at end range under load.\n",
+      "advisories": [],
+      "gym": "Pec deck or standing cable flye, elbows soft. 3 x 12-15.",
+      "home": "Flat-band standing flye, anchor behind you at chest height. 3 x 15.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "seated_row_machine",
+      "name": "Seated Row (machine)",
+      "muscles": [
+        "mid_back",
+        "lats",
+        "biceps"
+      ],
+      "pattern": "pull",
+      "group": "general_upper",
+      "plannable": false,
+      "caution": "",
+      "advisories": [],
+      "gym": "Seated row machine, chest against the pad, elbows past the ribs. 3 x 10-12.",
+      "home": "",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "straight_arm_pulldown",
+      "name": "Straight-Arm Pulldown",
+      "muscles": [
+        "lats"
+      ],
+      "pattern": "isolation",
+      "group": "general_upper",
+      "plannable": false,
+      "caution": "",
+      "advisories": [],
+      "gym": "High cable, straight arms, sweep to the thighs. 3 x 12-15.",
+      "home": "Flat-band straight-arm pulldown from a high anchor. 3 x 15.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "preacher_curl",
+      "name": "Preacher Curl",
+      "muscles": [
+        "biceps"
+      ],
+      "pattern": "isolation",
+      "group": "general_upper",
+      "plannable": false,
+      "caution": "The fully extended bottom of a preacher curl loads the biceps tendon most. Start light, and stop if it pinches at the front of the shoulder rather than working the arm.\n",
+      "advisories": [],
+      "gym": "Preacher bench, EZ bar or DB, full range. 3 x 10-12.",
+      "home": "",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "skull_crusher",
+      "name": "Skull Crusher",
+      "muscles": [
+        "triceps"
+      ],
+      "pattern": "isolation",
+      "group": "general_upper",
+      "plannable": false,
+      "caution": "",
+      "advisories": [],
+      "gym": "EZ bar or DBs, lying, elbows steady. 3 x 10-12.",
+      "home": "",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "cable_lateral_raise",
+      "name": "Cable Lateral Raise",
+      "muscles": [
+        "lateral_delts"
+      ],
+      "pattern": "isolation",
+      "group": "general_upper",
+      "plannable": false,
+      "caution": "Stop at shoulder height if raising higher is uncomfortable.\n",
+      "advisories": [],
+      "gym": "Low cable, one arm, raise to shoulder height. 3 x 12-15.",
+      "home": "Loop-band lateral raise, band under the foot. 3 x 15.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "loop_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "reverse_pec_deck",
+      "name": "Reverse Pec Deck",
+      "muscles": [
+        "rear_delts",
+        "mid_back"
+      ],
+      "pattern": "isolation",
+      "group": "general_upper",
+      "plannable": false,
+      "caution": "",
+      "advisories": [],
+      "gym": "Reverse pec deck, thumbs up, squeeze at the back. 3 x 12-15.",
+      "home": "Flat-band reverse flye at chest height. 3 x 15.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "wrist_roller",
+      "name": "Wrist Roller",
+      "muscles": [
+        "grip"
+      ],
+      "pattern": "isolation",
+      "group": "general_upper",
+      "plannable": false,
+      "caution": "",
+      "advisories": [],
+      "gym": "Wrist roller at shoulder height, roll up and down under control. 2-3 sets.",
+      "home": "",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "farmer_walk_heavy",
+      "name": "Heavy Farmer's Walk",
+      "muscles": [
+        "grip",
+        "traps",
+        "obliques"
+      ],
+      "pattern": "carry",
+      "group": "general_upper",
+      "plannable": false,
+      "caution": "",
+      "advisories": [],
+      "gym": "Heavy DBs or a trap bar, tall posture, 30-40 m. 3 trips.",
+      "home": "",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "The heavy version of farmer_carry, which stays lighter because it is there for grip and trunk control rather than for load.\n"
+    },
+    {
+      "id": "stepper",
+      "name": "Stair Stepper",
+      "muscles": [
+        "quads",
+        "glutes",
+        "cardiovascular"
+      ],
+      "pattern": "cardio",
+      "group": "general_conditioning",
+      "plannable": false,
+      "caution": "",
+      "advisories": [],
+      "gym": "Stair stepper, 15-25 min steady. Don't lean on the handles.",
+      "home": "",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "ski_erg",
+      "name": "Ski Erg",
+      "muscles": [
+        "lats",
+        "triceps",
+        "rectus_abdominis",
+        "cardiovascular"
+      ],
+      "pattern": "cardio",
+      "group": "general_conditioning",
+      "plannable": false,
+      "caution": "The catch starts with the hands overhead, a loaded overhead position. If overhead work is uncomfortable, start with a shorter, chest-height pull before using the full range.\n",
+      "advisories": [],
+      "gym": "Ski erg, 10-20 min steady or intervals.",
+      "home": "",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "sled_push",
+      "name": "Sled Push",
+      "muscles": [
+        "quads",
+        "glutes",
+        "calves",
+        "cardiovascular"
+      ],
+      "pattern": "cardio",
+      "group": "general_conditioning",
+      "plannable": false,
+      "caution": "",
+      "advisories": [],
+      "gym": "Sled push, 20-30 m, walk back. 5-8 trips.",
+      "home": "",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "All concentric, no eccentric loading, so it costs little recovery for the work done. Useful on a day the legs are sore but the conditioning is still wanted.\n"
+    },
+    {
+      "id": "battle_ropes",
+      "name": "Battle Ropes",
+      "muscles": [
+        "front_delts",
+        "core",
+        "grip",
+        "cardiovascular"
+      ],
+      "pattern": "cardio",
+      "group": "general_conditioning",
+      "plannable": false,
+      "caution": "Waves are repeated shoulder movement under fatigue. Keep the amplitude small and the sets short, and stop when the shoulder starts aching rather than the lungs.\n",
+      "advisories": [],
+      "gym": "Battle ropes, 30 s on / 30 s off x 8-10.",
+      "home": "",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "elliptical",
+      "name": "Elliptical",
+      "muscles": [
+        "quads",
+        "glutes",
+        "cardiovascular"
+      ],
+      "pattern": "cardio",
+      "group": "general_conditioning",
+      "plannable": false,
+      "caution": "",
+      "advisories": [],
+      "gym": "Elliptical, 20-30 min conversational.",
+      "home": "",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Low-impact zone-2 work. It does not load bone; impact and lifting (bone_hops and the strength work) do that.\n"
+    },
+    {
+      "id": "tib_post_raise",
+      "name": "Resisted Foot Inversion (tibialis posterior)",
+      "muscles": [
+        "tibialis",
+        "feet"
+      ],
+      "pattern": "prehab",
+      "group": "calf_foot",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Seated, band around the forefoot anchored to the outside. Turn the sole inward against the band, slow return. 3 x 15/side.",
+      "home": "Loop band around the forefoot, other end under the opposite foot. Same inward turn. 3 x 15/side.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "loop_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Tibialis posterior, the main dynamic support of the arch, which tib_raise (tibialis anterior) does not reach. Together with short_foot and toe_yoga (intrinsics), calf_raise (gastrosoleus) and tib_raise, it rounds out lower-leg and foot strength.\nSlow and light. It is a small muscle with a long tendon and it responds to repetition rather than load.\n"
+    },
+    {
+      "id": "side_lying_wiper",
+      "name": "Side-Lying Wiper",
+      "muscles": [
+        "subscapularis"
+      ],
+      "pattern": "prehab",
+      "group": "cuff",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Side-lying on the working side, elbow tucked at 90 degrees, forearm sweeping across the belly like a windscreen wiper against a light DB. 3 x 12-15.",
+      "home": "Same position, flat band anchored at floor level for the inward sweep. 3 x 15.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Subscapularis strengthening. Of the belly press, bear hug and side-lying wiper, the wiper gives the best subscapularis activation; the other two are better known as tests.\nIt complements belly_press rather than repeating it: the belly press biases the upper fibres, the lift-off position biases the lower, and this one loads the sweep between them.\n"
+    },
+    {
+      "id": "overhead_press_general",
+      "name": "Overhead Press",
+      "muscles": [
+        "front_delts",
+        "triceps",
+        "supraspinatus"
+      ],
+      "pattern": "push",
+      "group": "general_upper",
+      "plannable": false,
+      "caution": "Build up in order: cuff and scapular control first, then loaded angles below shoulder height, then vertical. If it pinches at the top or aches the next morning, the answer is a shallower angle, not a lighter bar.\n",
+      "advisories": [],
+      "gym": "Barbell or DB overhead press. Build from a landmine or high-incline angle first.",
+      "home": "",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "upright_row",
+      "name": "Upright Row",
+      "muscles": [
+        "lateral_delts",
+        "traps"
+      ],
+      "pattern": "pull",
+      "group": "general_upper",
+      "plannable": false,
+      "caution": "Keep the elbows below shoulder height and stop at whatever elevation is comfortable: internal rotation combined with elevation narrows the space at the top of the shoulder. face_pull trains the same muscles in the opposite rotation.\n",
+      "advisories": [],
+      "gym": "Barbell or cable upright row.",
+      "home": "",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "behind_neck_press",
+      "name": "Behind-the-Neck Press or Pulldown",
+      "muscles": [
+        "front_delts",
+        "lats",
+        "traps"
+      ],
+      "pattern": "push",
+      "group": "general_upper",
+      "plannable": false,
+      "caution": "Forces maximal external rotation with the arm fully raised, which needs a lot of shoulder mobility. The in-front version of either movement trains the same muscles and gives up nothing.\n",
+      "advisories": [],
+      "gym": "Barbell press or lat pulldown taken behind the head.",
+      "home": "",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "quad_isometric",
+      "name": "Long-Lever Quad Isometric (Wall Sit / Spanish Squat)",
+      "muscles": [
+        "quads"
+      ],
+      "pattern": "prehab",
+      "group": "squat",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Spanish squat with a band behind the knees, or wall sit. 5 x 45 s, 60 s rest. Both legs, then a set on one leg.",
+      "home": "Band Spanish squat (loop band anchored behind the knees) or a plain wall sit. 5 x 45 s.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "loop_band",
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "A good opener for a knee session and the one to keep on a low-energy day. Long isometric holds load the quads hard with almost no joint movement, so they are easy to tolerate when moving through range is not. Builds a strength base before harder single-leg work.\n"
+    },
+    {
+      "id": "single_leg_extension",
+      "name": "Single-Leg Knee Extension",
+      "muscles": [
+        "quads"
+      ],
+      "pattern": "squat",
+      "group": "leg_isolation",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Single-leg leg-extension machine. Start with the weaker leg and match its reps on the other side. 3 x 10-12.",
+      "home": "Seated single-leg extension against a flat band anchored behind you, or ankle-weighted. 3 x 12-15, 3 s hold at the top.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band",
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Isolates the quadriceps with nowhere to hide. Working one leg at a time shows any left-right difference; start with the weaker side and cap the stronger side at the same reps so the gap closes instead of widening.\n"
+    },
+    {
+      "id": "step_down_easy",
+      "name": "Eccentric Step-Down (Low Step)",
+      "muscles": [
+        "quads",
+        "glutes"
+      ],
+      "pattern": "squat",
+      "group": "squat",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Step-down from a 2-4\" box or the bottom stair, 3 s lowering, tap the heel, drive back up. 3 x 8/leg.",
+      "home": "Step-down from the bottom stair or a thick book stack, same tempo.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "The regressed rung of step_down. If the knee collapses inward on the higher step, drop to this one: same movement and tempo through less range, so the eccentric control it trains is unchanged.\n"
+    },
+    {
+      "id": "step_down",
+      "name": "Eccentric Step-Down",
+      "muscles": [
+        "quads",
+        "glutes"
+      ],
+      "pattern": "squat",
+      "group": "squat",
+      "plannable": true,
+      "caution": "",
+      "advisories": [
+        {
+          "when": "ladder_held",
+          "threshold": 0.5,
+          "severity": "mild",
+          "withinDays": 7,
+          "phases": [],
+          "say": "The ladder is held, so today is the current step height done well rather than the next one. The hold is about how the last one went, not about the movement."
+        },
+        {
+          "when": "pain_recent",
+          "threshold": 0.5,
+          "severity": "mild",
+          "withinDays": 7,
+          "phases": [],
+          "say": "The knee was sore within the last week. Drop to the lower step rather than skipping the movement; the slow lowering is the part worth keeping."
+        }
+      ],
+      "gym": "Step-down from a 6-8\" box, 3 s lowering, tap the heel, drive back up. 3 x 8-10/leg.",
+      "home": "Stair step-down, same tempo. Hand on the wall only if the knee dives inward.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "single_leg_squat",
+      "ladder": [
+        "step_down_easy",
+        "step_down",
+        "step_down_weighted"
+      ],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Trains eccentric control of the knee. Watch the knee track over the second toe: if it collapses inward, the step is too high, so lower it rather than fighting it. The middle rung of its own ladder.\n"
+    },
+    {
+      "id": "step_down_weighted",
+      "name": "Eccentric Step-Down (Loaded)",
+      "muscles": [
+        "quads",
+        "glutes"
+      ],
+      "pattern": "squat",
+      "group": "squat",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Step-down from a 6-8\" box holding a DB goblet-style, 3 s lowering. 3 x 8/leg.",
+      "home": "Stair step-down holding a filled water jug or a loaded backpack, same tempo.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "The advanced rung, once the unloaded version is clean and pain-free for three sessions with no next-morning swelling. Add load before adding depth.\n"
+    },
+    {
+      "id": "posterior_lunge",
+      "name": "Posterior (Reverse) Lunge",
+      "muscles": [
+        "quads",
+        "glutes"
+      ],
+      "pattern": "squat",
+      "group": "squat",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Step backwards into a lunge, pause at the bottom, return. 3 x 12-15, alternating. About 80% of the weight stays on the front leg.",
+      "home": "Same, bodyweight, hand on a wall if balance wobbles. 3 x 12-15.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Stepping back rather than forward keeps the front shin more vertical and asks the knee to decelerate less, which makes it a friendlier lunge than the forward version and a good partner to split squats. The back knee stops short of the floor; no trunk rotation at the bottom.\n"
+    },
+    {
+      "id": "long_sitting_slr",
+      "name": "Long-Sitting SLR - Lift Over",
+      "muscles": [
+        "quads",
+        "hip_flexors"
+      ],
+      "pattern": "prehab",
+      "group": "leg_isolation",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Sit tall, legs straight in front. Set a yoga block outside the shin. Push the knee down into the floor, keep the leg straight, lift it up and over the block and back. 3 x 10/side.",
+      "home": "Same with a cushion or a book as the object. 3 x 10/side.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "A straight-leg raise with a lateral obstacle: quad work with the knee locked out, the one position where the glutes cannot share the load. Trains terminal knee extension and complements single_leg_extension rather than repeating it. The lift itself is hip flexion against gravity. Keep the back tall and the knee straight; rounding turns it into a hip-flexor-only drill.\n"
+    },
+    {
+      "id": "hamstring_curl",
+      "name": "Hamstring Curl (band / slider / Nordic)",
+      "muscles": [
+        "hamstrings"
+      ],
+      "pattern": "hinge",
+      "group": "hinge",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Seated or lying hamstring curl machine, weaker leg first. 3 x 10-12/leg.",
+      "home": "Slider or towel leg curl on a smooth floor, or band leg curl lying prone. 3 x 12/leg. Progress toward slow Nordic lowers.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band",
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Isolated knee-flexion work, done one leg at a time so a left-right difference is measurable. Slow Nordic lowers are the hardest progression; earn them gradually.\n"
+    },
+    {
+      "id": "copenhagen_plank",
+      "name": "Copenhagen Plank (adductors)",
+      "muscles": [
+        "adductors",
+        "obliques"
+      ],
+      "pattern": "core",
+      "group": "hinge",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Copenhagen side plank, top leg on a bench. Start bent-knee. 3 x 15-20 s/side.",
+      "home": "Same with the top leg on the couch. Bent-knee version until 20 s is easy, then straight-leg.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "The cheapest way to load the adductors, which help control the knee side to side. Start bent-knee: the straight-leg version is far harder than it looks, and groin strains come from skipping the progression.\n"
+    },
+    {
+      "id": "single_leg_balance",
+      "name": "Single-Leg Balance / Reach",
+      "muscles": [
+        "balance"
+      ],
+      "pattern": "prehab",
+      "group": "balance_impact",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Single-leg stand, 30 s. Progress: eyes closed, then on a folded mat, then with a three-way toe reach.",
+      "home": "Same, barefoot, next to a wall. 3 x 30 s/leg.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight",
+        "foam_roller"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Proprioception and single-leg stability. Two minutes a session on leg days. It carries no muscle tag because balance is not a weekly muscle exposure.\n"
+    },
+    {
+      "id": "double_leg_landing",
+      "name": "Double-Leg Landing Mechanics",
+      "muscles": [
+        "quads",
+        "glutes",
+        "calves"
+      ],
+      "pattern": "impact",
+      "group": "balance_impact",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Drop from a low box (8-12\"), land soft on both feet, hips back, knees over toes. 3 x 5. Quality over height.",
+      "home": "Step off the bottom stair and land soft, or squat-jump and absorb the landing. 3 x 5.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "The bridge between strength and impact work. Coach the landing, not the jump: knees tracking over the toes, no inward collapse, no audible thud. Hold the position cleanly for five reps before moving to single-leg hops.\n"
+    },
+    {
+      "id": "single_leg_hop",
+      "name": "Single-Leg Hop and Hold",
+      "muscles": [
+        "quads",
+        "glutes",
+        "calves",
+        "balance"
+      ],
+      "pattern": "impact",
+      "group": "balance_impact",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Hop forward on one leg and stick the landing for 3 s. 3 x 5/leg. Then lateral, then rotational.",
+      "home": "Same on a firm floor. Progress forward → lateral → 90-degree rotational only when each is clean.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Advanced single-leg impact work. Gate it on strength, not on the calendar: step-downs and double-leg landings should be clean first. It doubles as a test, since single-hop and triple-hop distances compared between legs are a common measure of left-right symmetry.\n"
+    },
+    {
+      "id": "cuff_isometric",
+      "name": "Rotator Cuff Isometrics",
+      "muscles": [
+        "rotator_cuff"
+      ],
+      "pattern": "prehab",
+      "group": "cuff",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Elbow at the side, bent to 90 degrees. Press into a wall or doorframe — external, then internal, then abduction. 5 x 30 s each, at about 50-70% effort.",
+      "home": "Same against a doorframe or a folded towel at the ribs. Daily is fine.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "An easy entry point for rotator cuff work. Isometric holds load the cuff without moving the joint through range, so they are well tolerated on days nothing else is. Mild discomfort during the hold is acceptable if it settles within 24 hours.\n"
+    },
+    {
+      "id": "side_lying_er",
+      "name": "Side-Lying External Rotation",
       "muscles": [
         "infraspinatus",
         "teres_minor"
       ],
       "pattern": "prehab",
-      "group": "shoulder_health",
+      "group": "cuff",
       "plannable": true,
       "caution": "",
       "advisories": [],
-      "gym": "Elbow at your side, rotate the forearm out against a band. 2 x 15/side.",
-      "home": "Same.",
+      "gym": "Side-lying, top elbow pinned to the ribs at 90 degrees, towel under the arm. Rotate a light DB up to vertical, 3 s down. 3 x 12-15.",
+      "home": "Same on the floor or the bed. A water bottle or a 1-2 kg weight is enough to start.",
       "prehabFor": [],
-      "loadGym": "band",
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Trains the rotator cuff in external rotation. Band external rotation is hardest at the end of the range, where the band is longest; gravity here loads the middle of the range, so both versions belong in a programme. Stays below shoulder height throughout. Keep it light: this is cuff endurance work, not a strength lift.\n"
+    },
+    {
+      "id": "scaption",
+      "name": "Scaption Raise to 90 Degrees",
+      "muscles": [
+        "front_delts",
+        "rotator_cuff",
+        "serratus"
+      ],
+      "pattern": "prehab",
+      "group": "scapula",
+      "plannable": true,
+      "caution": "",
+      "advisories": [
+        {
+          "when": "pain_recent",
+          "threshold": 0.5,
+          "severity": "mild",
+          "withinDays": 5,
+          "phases": [],
+          "say": "The shoulder was sore within the last few days. Keep the movement, but raise only to the height that stays comfortable rather than to ninety degrees."
+        }
+      ],
+      "gym": "Light DBs, thumbs up, raised in the scapular plane — about 30 degrees forward of straight out to the side. Stop at shoulder height, 3 s lowering. 3 x 10.",
+      "home": "Same with water bottles or light DBs, or a flat band under both feet. 3 x 10-12, 3 s down.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "bodyweight",
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "A shoulder-friendly way to train raising the arm. The scapular plane and thumbs-up position keep the top of the upper arm clear of the bony roof of the shoulder, so this is gentler than a straight lateral raise. Stop at shoulder height and lower slowly.\n"
+    },
+    {
+      "id": "serratus_scoop",
+      "name": "Serratus Scoop - External Rotation, Band",
+      "muscles": [
+        "serratus",
+        "infraspinatus",
+        "teres_minor",
+        "lower_traps"
+      ],
+      "pattern": "prehab",
+      "group": "scapula",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Band around both wrists, palms up. Squeeze the shoulder blades back and pull the band apart, then keep that tension while the arms travel forward and back down. 3 x 12-15.",
+      "home": "Same with a loop band around the wrists. 3 x 12-15.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "loop_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Holds external rotation while the arms reach forward, so the cuff works isometrically and the serratus does the moving. The band tension must never go slack; letting the wrists fall in is the compensation to watch. Stays below shoulder height.\n"
+    },
+    {
+      "id": "supine_er_ir",
+      "name": "Supine Shoulder External / Internal Rotation",
+      "muscles": [
+        "infraspinatus",
+        "teres_minor",
+        "subscapularis"
+      ],
+      "pattern": "prehab",
+      "group": "cuff",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "On the back, upper arm on the floor, elbow at 90 degrees. Rotate a light DB out, then in, slowly. 3 x 12-15 each direction.",
+      "home": "Same on the floor or the bed with a light DB or a filled bottle.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Lying down is what sets it apart from the band versions: the floor supports the shoulder blade, so the rotation cannot be faked with a shrug or a trunk lean, and gravity loads the middle of the range rather than the end. Both directions in one entry.\n"
+    },
+    {
+      "id": "prone_yt",
+      "name": "Prone Y and T Raises",
+      "muscles": [
+        "lower_traps",
+        "rear_delts",
+        "rotator_cuff"
+      ],
+      "pattern": "prehab",
+      "group": "scapula",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Prone on an incline bench, thumbs up. Y then T, 2 x 10-12 each, no weight to start.",
+      "home": "Prone on the floor or over a foam roller, same. 2 x 12 each.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight",
+        "foam_roller"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Lower trap and scapular work. Almost no load is needed for this to be hard done properly."
+    },
+    {
+      "id": "bear_hold",
+      "name": "Bear Position Hold + Shoulder Tap",
+      "muscles": [
+        "serratus",
+        "rotator_cuff",
+        "deep_core"
+      ],
+      "pattern": "prehab",
+      "group": "scapula",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Hands and knees, knees an inch off the floor, back flat. Hold. Progress by tapping the opposite shoulder, slowly, without the hips rotating. 3 x 20-30 s.",
+      "home": "Same on the floor. Knees down first if the hold breaks before 20 s.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Closed-chain shoulder stability. Most cuff work is open-chain, where the arm moves and the cuff steers it; bearing weight through the hand compresses the joint and makes the cuff co-contract to keep the shoulder centred. The shoulder tap is the progression and is a stability demand, not a strength one: if the hips swing, the tap is too advanced and the hold is still the exercise.\n"
+    },
+    {
+      "id": "bent_over_row",
+      "name": "Bent-Over Row - Dumbbell",
+      "muscles": [
+        "lats",
+        "mid_back",
+        "rear_delts",
+        "spinal_erectors"
+      ],
+      "pattern": "pull",
+      "group": "pull",
+      "plannable": true,
+      "caution": "Keep the lumbar spine neutral. If the hinge position is lost under load, end the set rather than grinding through.",
+      "advisories": [],
+      "gym": "Hinge at the hips and HOLD the hinge. Both elbows drive back to the hip pockets. Moderate DBs, 3 x 12.",
+      "home": "Flat band under both feet, same hinged position. 3 x 12-15.",
+      "prehabFor": [],
+      "loadGym": "weight",
       "loadHome": "band",
       "homeEquipment": [
         "flat_band"
@@ -1305,52 +3829,54 @@
       "ladder": [],
       "perDay": 0,
       "perWeek": 0,
-      "notes": ""
+      "notes": "A row that also trains holding an isometric hip hinge, which a chest-supported row removes. Shoulder blades retracted, chin tucked, back flat throughout.\n"
     },
     {
-      "id": "band_pull_apart",
-      "name": "Band Pull-Apart",
+      "id": "seated_row",
+      "name": "Seated Row",
       "muscles": [
-        "rear_delts",
+        "lats",
         "mid_back",
-        "lower_traps"
+        "rear_delts",
+        "biceps"
       ],
-      "pattern": "prehab",
-      "group": "shoulder_health",
+      "pattern": "pull",
+      "group": "pull",
       "plannable": true,
       "caution": "",
       "advisories": [],
-      "gym": "Arms straight, pull the band apart to chest. 2 x 15-20.",
-      "home": "Same.",
+      "gym": "Seated cable or machine row, chest tall, elbows to the ribs. Heavy as tolerated, 3 x 8-12.",
+      "home": "Flat-band row anchored at chest height, seated on the floor. 3 x 12-15.",
       "prehabFor": [],
-      "loadGym": "band",
+      "loadGym": "weight",
       "loadHome": "band",
       "homeEquipment": [
-        "loop_band"
+        "flat_band"
       ],
       "progressionPattern": "",
       "ladder": [],
       "perDay": 0,
       "perWeek": 0,
-      "notes": ""
+      "notes": "A supported horizontal pull and a good place to go genuinely heavy: the arm stays below shoulder height and the back does the work. Load it enough to drive a strength change; very light weights will not.\n"
     },
     {
-      "id": "wall_slide",
-      "name": "Wall Slide",
+      "id": "incline_pushup",
+      "name": "Incline Push-Up",
       "muscles": [
-        "serratus",
-        "lower_traps"
+        "chest",
+        "triceps",
+        "core"
       ],
-      "pattern": "prehab",
-      "group": "shoulder_health",
+      "pattern": "push",
+      "group": "push",
       "plannable": true,
       "caution": "",
       "advisories": [],
-      "gym": "Forearms on the wall, slide up while keeping ribs down. 2 x 10.",
-      "home": "Same.",
+      "gym": "Hands on a bench or bar, body straight. 3 x 10-15. Lower the surface as it gets easy.",
+      "home": "Hands on the kitchen counter, then a chair, then the floor. 3 x 12-15.",
       "prehabFor": [],
-      "loadGym": "bodyweight",
-      "loadHome": "bodyweight",
+      "loadGym": "weight",
+      "loadHome": "weight",
       "homeEquipment": [
         "bodyweight"
       ],
@@ -1358,149 +3884,342 @@
       "ladder": [],
       "perDay": 0,
       "perWeek": 0,
-      "notes": ""
+      "notes": "The self-regulating press: the height of the surface is the load, so it can be dialled to the day. Keep the shoulder blades retracted throughout; shoulders rounding forward under the press is the fault to watch.\n"
+    },
+    {
+      "id": "glute_bridge_press",
+      "name": "Glute Bridge Chest Press",
+      "muscles": [
+        "chest",
+        "triceps",
+        "glutes"
+      ],
+      "pattern": "push",
+      "group": "push",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Shoulders on the floor, hips bridged, press two DBs from the ribs. 3 x 10-12 light.",
+      "home": "Same with a flat band run under the upper back, or two filled bottles. 3 x 12.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "A shoulder-friendly press. The floor stops the elbows travelling below the trunk, which limits stretch on the front of the shoulder, and nothing goes overhead. Holding the bridge adds glute work.\n"
     },
     {
       "id": "db_curl",
-      "name": "Dumbbell Curl",
+      "name": "DB / Band Biceps Curl",
       "muscles": [
         "biceps",
         "grip"
       ],
-      "pattern": "isolation",
-      "group": "arms",
+      "pattern": "pull",
+      "group": "arm_isolation",
       "plannable": true,
       "caution": "",
       "advisories": [],
-      "gym": "Standing curl. 3 x 10-12. No swinging.",
-      "home": "Same with dumbbells.",
+      "gym": "Standing DB curl, elbows at the ribs, no swing. 3 x 10-12.",
+      "home": "Flat band under both feet, same strict form. 3 x 12-15.",
       "prehabFor": [],
       "loadGym": "weight",
-      "loadHome": "weight",
+      "loadHome": "band",
       "homeEquipment": [
-        "dumbbells"
+        "flat_band"
       ],
       "progressionPattern": "",
       "ladder": [],
       "perDay": 0,
       "perWeek": 0,
-      "notes": ""
+      "notes": "Direct elbow flexion. Rows load the biceps only incidentally, so this is the dedicated biceps work. The shoulder never leaves neutral, which makes it an easy upper-body addition.\n"
     },
     {
-      "id": "triceps_extension",
-      "name": "Overhead Triceps Extension",
+      "id": "overhead_press",
+      "name": "Landmine / DB Overhead Press",
       "muscles": [
-        "triceps"
+        "front_delts",
+        "triceps",
+        "serratus"
       ],
-      "pattern": "isolation",
-      "group": "arms",
+      "pattern": "push",
+      "group": "push",
       "plannable": true,
-      "caution": "",
+      "caution": "Press only through a comfortable range. If overhead work is uncomfortable, use the landmine angle or stop at the height that stays comfortable.",
       "advisories": [],
-      "gym": "One dumbbell overhead, both hands. 3 x 10-12.",
-      "home": "Same.",
+      "gym": "Landmine press first (the angled path is kinder), then neutral-grip DB overhead press. 3 x 8-10.",
+      "home": "Flat-band overhead press, or a half-kneeling single-arm band press. 3 x 12.",
       "prehabFor": [],
       "loadGym": "weight",
-      "loadHome": "weight",
+      "loadHome": "band",
       "homeEquipment": [
-        "dumbbells"
+        "flat_band"
       ],
       "progressionPattern": "",
       "ladder": [],
       "perDay": 0,
       "perWeek": 0,
-      "notes": ""
+      "notes": "Vertical pressing. The landmine is the easier entry because its angled path keeps the arm short of straight overhead; progress to the neutral-grip DB press once that is solid. Ribs down, glutes tight, no arching through the lower back to finish the rep.\n"
     },
     {
-      "id": "lateral_raise",
+      "id": "hollow_hold",
+      "name": "Hollow Hold / Heel Taps",
+      "muscles": [
+        "rectus_abdominis"
+      ],
+      "pattern": "core",
+      "group": "core",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Hollow hold, arms by the sides to start. 3 x 20-30 s.",
+      "home": "Same, or alternating heel taps with the low back pressed flat. 3 x 12/side.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "A floor alternative to hanging knee raises, with no grip or shoulder load."
+    },
+    {
+      "id": "bike_intervals",
+      "name": "Bike Intervals",
+      "muscles": [
+        "cardiovascular"
+      ],
+      "pattern": "cardio",
+      "group": "cardio",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Stationary bike: 6-8 x 1 min hard / 2 min easy, after a 5 min warm-up. Twice a week.",
+      "home": "Same on any bike, or brisk uphill walking intervals if there is no bike.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "An entry point to interval training. The bike is low-impact and uses no upper body, so it is the easiest place to add intensity without joint stress. Longer rests than hiit_intervals (2 min vs 1) because this is the introduction to the intensity, not a conditioning peak.\n"
+    },
+    {
+      "id": "hiit_intervals",
+      "name": "Interval Conditioning",
+      "muscles": [
+        "cardiovascular"
+      ],
+      "pattern": "cardio",
+      "group": "cardio",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Bike or rower: 8-10 x 1 min hard / 1 min easy, after a 5 min warm-up. Twice a week at most.",
+      "home": "Rower intervals, same structure. Hard means hard — conversation impossible by the end of the minute.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "rower",
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "The fuller version of bike_intervals, with shorter rests and the rower allowed. Higher intensity interval work is an efficient way to build cardiorespiratory fitness. On the rower, stop the set if posture or shoulder-blade control breaks down under fatigue.\n"
+    },
+    {
+      "id": "walk_run",
+      "name": "Graded Walk-Run Return",
+      "muscles": [
+        "cardiovascular"
+      ],
+      "pattern": "cardio",
+      "group": "cardio",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Treadmill: 1 min jog / 4 min walk x 5-6. Add roughly 10-15% to the jog interval per week.",
+      "home": "Same outdoors on a flat, even route. Three times a week, never on consecutive days.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "A graded way to build up to continuous jogging. Gate it on readiness, not the calendar: brisk walking pain-free with no limp, clean eccentric step-downs (3 x 8 per leg, no inward collapse) and 25 single-leg heel raises per side. Back off on next-morning pain or any swelling; that means the previous step was the right size and this one was not. A comfortable 20-minute jog is a fine ceiling to stop at.\n"
+    },
+    {
+      "id": "shoulder_pendulum",
+      "name": "Shoulder Pendulum + Scapular Circles",
+      "muscles": [],
+      "pattern": "mobility",
+      "group": "mobility",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Lean on a table, let one arm hang and swing it in small circles. 30 s each direction, then 10 slow scapular circles standing.",
+      "home": "Same, leaning on the back of a chair.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Gentle shoulder mobility. Shoulder CARs push the biggest circle available; a pendulum deliberately does not, which makes it the easier option. Progress to full CARs once the full range is comfortable.\n"
+    },
+    {
+      "id": "thoracic_windmill",
+      "name": "Seated Thoracic Windmill",
+      "muscles": [],
+      "pattern": "mobility",
+      "group": "mobility",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Seated, chest towards the knees. Reach down inside one knee while the other arm rotates up to the ceiling. 8 slow alternations.",
+      "home": "Same on a chair or the floor.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Rotation from the ribs. Stay upright as the top arm opens rather than leaning back; the lean turns a thoracic drill into a lower-back one.\n"
+    },
+    {
+      "id": "seated_pigeon",
+      "name": "Seated Pigeon Stretch",
+      "muscles": [],
+      "pattern": "mobility",
+      "group": "mobility",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Seated, ankle crossed over the opposite knee. Sit tall and hinge forward from the hips. 30-45 s/side.",
+      "home": "Same on a chair or the edge of the bed.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Hip stretch. The hinge comes from the hips with a flat back; slouching into it loads the lumbar spine and stops stretching the hip.\n"
+    },
+    {
+      "id": "pec_stretch",
+      "name": "Pec Major Stretch",
+      "muscles": [],
+      "pattern": "mobility",
+      "group": "mobility",
+      "plannable": true,
+      "caution": "Back off immediately on numbness, tingling or pins and needles in the arm; that is nerve tension, not a stretch.",
+      "advisories": [],
+      "gym": "Forearm on a doorframe, elbow at shoulder height, hand above head height. Lean forward, shoulder blade held back. 30-45 s/side.",
+      "home": "Same in any doorway.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "A tight pec pulls the shoulder blade forward and rounds the shoulders. Keep the shoulder blade held back so the stretch lands in the chest.\n"
+    },
+    {
+      "id": "lunge_hip_flexion_stretch",
+      "name": "Lunge Hip Flexion Stretch",
+      "muscles": [],
+      "pattern": "mobility",
+      "group": "mobility",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Runner's stance, sink down and reach the elbow towards the front heel. 60 s/side, sinking a little on each exhale.",
+      "home": "Same, a yoga block or a book under the hand if the depth isn't there yet.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "A long static hold, which is why it is separate from dynamic hip-flexor mobility before lifting: long holds right before a session reduce force output. Do it at the end of a session or on its own, not in a warm-up.\n"
+    },
+    {
+      "id": "adductor_machine",
+      "name": "Adductor Machine",
+      "muscles": [
+        "adductors"
+      ],
+      "pattern": "isolation",
+      "group": "general_lower",
+      "plannable": false,
+      "caution": "",
+      "advisories": [],
+      "gym": "Seated adductor machine, moderate range. 3 x 12-15.",
+      "home": "",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "The low-skill version of what the Copenhagen plank trains at much higher difficulty. The adductors contribute to side-to-side knee control.\n"
+    },
+    {
+      "id": "lateral_raise_general",
       "name": "Lateral Raise",
       "muscles": [
         "lateral_delts"
       ],
       "pattern": "isolation",
-      "group": "arms",
-      "plannable": true,
-      "caution": "",
+      "group": "general_upper",
+      "plannable": false,
+      "caution": "Stop at shoulder height if raising the arm higher is uncomfortable.",
       "advisories": [],
-      "gym": "Light dumbbells to shoulder height. 3 x 12-15.",
-      "home": "Same.",
+      "gym": "DB or cable lateral raise, stopping at shoulder height. 3 x 12-15.",
+      "home": "Loop-band lateral raise, band under the foot, to shoulder height. 3 x 15.",
       "prehabFor": [],
       "loadGym": "weight",
-      "loadHome": "weight",
-      "homeEquipment": [
-        "dumbbells"
-      ],
-      "progressionPattern": "",
-      "ladder": [],
-      "perDay": 0,
-      "perWeek": 0,
-      "notes": ""
-    },
-    {
-      "id": "calf_raise",
-      "name": "Calf Raise",
-      "muscles": [
-        "calves"
-      ],
-      "pattern": "calf",
-      "group": "legs_accessory",
-      "plannable": true,
-      "caution": "",
-      "advisories": [],
-      "gym": "Standing calf raise on a step, dumbbell in hand. 3 x 12-15. Full stretch at the bottom.",
-      "home": "Single-leg calf raise on a stair. 3 x 12/leg.",
-      "prehabFor": [],
-      "loadGym": "weight",
-      "loadHome": "bodyweight",
-      "homeEquipment": [
-        "bodyweight"
-      ],
-      "progressionPattern": "",
-      "ladder": [],
-      "perDay": 0,
-      "perWeek": 0,
-      "notes": ""
-    },
-    {
-      "id": "tib_raise",
-      "name": "Tibialis Raise",
-      "muscles": [
-        "tibialis"
-      ],
-      "pattern": "calf",
-      "group": "legs_accessory",
-      "plannable": true,
-      "caution": "",
-      "advisories": [],
-      "gym": "Back against a wall, lift your toes. 2 x 15-20.",
-      "home": "Same.",
-      "prehabFor": [],
-      "loadGym": "bodyweight",
-      "loadHome": "bodyweight",
-      "homeEquipment": [
-        "bodyweight"
-      ],
-      "progressionPattern": "",
-      "ladder": [],
-      "perDay": 0,
-      "perWeek": 0,
-      "notes": ""
-    },
-    {
-      "id": "hip_abduction",
-      "name": "Banded Hip Abduction",
-      "muscles": [
-        "glute_medius"
-      ],
-      "pattern": "isolation",
-      "group": "legs_accessory",
-      "plannable": true,
-      "caution": "",
-      "advisories": [],
-      "gym": "Loop band above the knees, side-lying or seated. 2 x 15/side.",
-      "home": "Same.",
-      "prehabFor": [],
-      "loadGym": "band",
       "loadHome": "band",
       "homeEquipment": [
         "loop_band"
@@ -1512,121 +4231,30 @@
       "notes": ""
     },
     {
-      "id": "cat_camel",
-      "name": "Cat-Camel",
-      "muscles": [],
-      "pattern": "mobility",
-      "group": "mobility",
-      "plannable": true,
-      "caution": "",
-      "advisories": [],
-      "gym": "On hands and knees, slowly round and arch the back. 8-10 reps.",
-      "home": "Same.",
-      "prehabFor": [],
-      "loadGym": "bodyweight",
-      "loadHome": "bodyweight",
-      "homeEquipment": [
-        "bodyweight"
-      ],
-      "progressionPattern": "",
-      "ladder": [],
-      "perDay": 0,
-      "perWeek": 0,
-      "notes": ""
-    },
-    {
-      "id": "hip_flexor_stretch",
-      "name": "Half-Kneeling Hip Flexor Stretch",
-      "muscles": [],
-      "pattern": "mobility",
-      "group": "mobility",
-      "plannable": true,
-      "caution": "",
-      "advisories": [],
-      "gym": "Half-kneeling, squeeze the back glute and shift forward. 30 s/side.",
-      "home": "Same.",
-      "prehabFor": [],
-      "loadGym": "bodyweight",
-      "loadHome": "bodyweight",
-      "homeEquipment": [
-        "bodyweight"
-      ],
-      "progressionPattern": "",
-      "ladder": [],
-      "perDay": 0,
-      "perWeek": 0,
-      "notes": ""
-    },
-    {
-      "id": "thoracic_rotation",
-      "name": "Open Book Rotation",
-      "muscles": [],
-      "pattern": "mobility",
-      "group": "mobility",
-      "plannable": true,
-      "caution": "",
-      "advisories": [],
-      "gym": "Side-lying, rotate the top arm open. 8/side.",
-      "home": "Same.",
-      "prehabFor": [],
-      "loadGym": "bodyweight",
-      "loadHome": "bodyweight",
-      "homeEquipment": [
-        "bodyweight"
-      ],
-      "progressionPattern": "",
-      "ladder": [],
-      "perDay": 0,
-      "perWeek": 0,
-      "notes": ""
-    },
-    {
-      "id": "chin_tuck",
-      "name": "Chin Tuck",
+      "id": "lateral_band_walk",
+      "name": "Lateral Band Walk",
       "muscles": [
-        "neck"
+        "glute_medius",
+        "glutes"
       ],
-      "pattern": "mobility",
-      "group": "mobility",
+      "pattern": "prehab",
+      "group": "hinge",
       "plannable": true,
       "caution": "",
       "advisories": [],
-      "gym": "Seated tall, draw the chin straight back. 10 x 5 s.",
-      "home": "Same.",
+      "gym": "Loop band at the ankles, quarter-squat held, step sideways with the feet staying parallel. 3 x 10-12 steps each way.",
+      "home": "Same, band at the ankles. 3 x 12 steps each way.",
       "prehabFor": [],
-      "loadGym": "bodyweight",
-      "loadHome": "bodyweight",
+      "loadGym": "weight",
+      "loadHome": "band",
       "homeEquipment": [
-        "bodyweight"
+        "loop_band"
       ],
       "progressionPattern": "",
       "ladder": [],
       "perDay": 0,
       "perWeek": 0,
-      "notes": ""
-    },
-    {
-      "id": "ankle_rocks",
-      "name": "Ankle Rocks",
-      "muscles": [],
-      "pattern": "mobility",
-      "group": "mobility",
-      "plannable": true,
-      "caution": "",
-      "advisories": [],
-      "gym": "Knee-to-wall ankle rocks. 10/side.",
-      "home": "Same.",
-      "prehabFor": [],
-      "loadGym": "bodyweight",
-      "loadHome": "bodyweight",
-      "homeEquipment": [
-        "bodyweight"
-      ],
-      "progressionPattern": "",
-      "ladder": [],
-      "perDay": 0,
-      "perWeek": 0,
-      "notes": ""
+      "notes": "Trains side-to-side hip control while standing on the leg, which side-lying hip abduction cannot. Band at the ankles and a quarter-squat position are both deliberate: that combination gives good gluteus medius activation while limiting how much the TFL takes over, and TFL substitution is the usual way this exercise stops working.\n"
     },
     {
       "id": "foam_roll",
@@ -1650,102 +4278,6 @@
       "perDay": 0,
       "perWeek": 0,
       "notes": ""
-    },
-    {
-      "id": "pulse_raiser",
-      "name": "Pulse Raiser",
-      "muscles": [],
-      "pattern": "warmup",
-      "group": "warmup_cooldown",
-      "plannable": true,
-      "caution": "",
-      "advisories": [],
-      "gym": "5 minutes easy bike, rower or brisk walk.",
-      "home": "5 minutes marching, jumping jacks or skipping.",
-      "prehabFor": [],
-      "loadGym": "bodyweight",
-      "loadHome": "bodyweight",
-      "homeEquipment": [
-        "bodyweight"
-      ],
-      "progressionPattern": "",
-      "ladder": [],
-      "perDay": 0,
-      "perWeek": 0,
-      "notes": ""
-    },
-    {
-      "id": "cooldown_stretch",
-      "name": "Cool-Down Stretch",
-      "muscles": [],
-      "pattern": "cooldown",
-      "group": "warmup_cooldown",
-      "plannable": true,
-      "caution": "",
-      "advisories": [],
-      "gym": "5 minutes of easy stretching for whatever you trained.",
-      "home": "Same.",
-      "prehabFor": [],
-      "loadGym": "bodyweight",
-      "loadHome": "bodyweight",
-      "homeEquipment": [
-        "bodyweight"
-      ],
-      "progressionPattern": "",
-      "ladder": [],
-      "perDay": 0,
-      "perWeek": 0,
-      "notes": ""
-    },
-    {
-      "id": "zone2_cardio",
-      "name": "Easy Cardio (Zone 2)",
-      "muscles": [
-        "cardiovascular"
-      ],
-      "pattern": "cardio",
-      "group": "cardio",
-      "plannable": true,
-      "caution": "",
-      "advisories": [],
-      "gym": "30-45 minutes bike, rower or incline walk at a pace where you can still talk.",
-      "home": "Brisk walk or easy jog, same effort.",
-      "prehabFor": [],
-      "loadGym": "bodyweight",
-      "loadHome": "bodyweight",
-      "homeEquipment": [
-        "bodyweight"
-      ],
-      "progressionPattern": "",
-      "ladder": [],
-      "perDay": 0,
-      "perWeek": 0,
-      "notes": ""
-    },
-    {
-      "id": "daily_walk",
-      "name": "Daily Walk",
-      "muscles": [
-        "cardiovascular"
-      ],
-      "pattern": "cardio",
-      "group": "cardio",
-      "plannable": true,
-      "caution": "",
-      "advisories": [],
-      "gym": "20-30 minute walk.",
-      "home": "Same, outdoors.",
-      "prehabFor": [],
-      "loadGym": "bodyweight",
-      "loadHome": "bodyweight",
-      "homeEquipment": [
-        "bodyweight"
-      ],
-      "progressionPattern": "",
-      "ladder": [],
-      "perDay": 0,
-      "perWeek": 0,
-      "notes": ""
     }
   ],
   "groups": [
@@ -1755,15 +4287,31 @@
     },
     {
       "id": "squat",
-      "label": "Squat / lunge"
+      "label": "Squat / lunge / quad-knee"
+    },
+    {
+      "id": "calf_foot",
+      "label": "Calf, tibialis & foot"
+    },
+    {
+      "id": "pull",
+      "label": "Pull"
     },
     {
       "id": "push",
       "label": "Push"
     },
     {
-      "id": "pull",
-      "label": "Pull"
+      "id": "shoulder_prehab",
+      "label": "Shoulder prehab"
+    },
+    {
+      "id": "cuff",
+      "label": "Rotator cuff"
+    },
+    {
+      "id": "scapula",
+      "label": "Scapula & posture"
     },
     {
       "id": "carry",
@@ -1771,19 +4319,23 @@
     },
     {
       "id": "core",
-      "label": "Core"
+      "label": "Core & anti-rotation"
     },
     {
-      "id": "shoulder_health",
-      "label": "Shoulder health"
+      "id": "arm_isolation",
+      "label": "Arms & forearms"
     },
     {
-      "id": "arms",
-      "label": "Arms & shoulders accessory"
+      "id": "shoulder_back_isolation",
+      "label": "Shoulder & back accessory"
     },
     {
-      "id": "legs_accessory",
+      "id": "leg_isolation",
       "label": "Leg accessory"
+    },
+    {
+      "id": "balance_impact",
+      "label": "Balance, landing & jumps"
     },
     {
       "id": "mobility",
@@ -1795,14 +4347,66 @@
     },
     {
       "id": "cardio",
-      "label": "Cardio"
+      "label": "Cardio & conditioning"
+    },
+    {
+      "id": "general_lower",
+      "label": "General gym: lower body"
+    },
+    {
+      "id": "general_upper",
+      "label": "General gym: upper body"
+    },
+    {
+      "id": "general_conditioning",
+      "label": "General gym: conditioning"
     }
   ],
   "progressionPatterns": [
     {
+      "id": "single_leg_squat",
+      "advanceSessions": 3,
+      "advanceMinReps": 8,
+      "advanceMaxPain": "mild",
+      "regressMissedSessions": 2,
+      "regressPainfulSessions": 1
+    },
+    {
+      "id": "isometric_rehab",
+      "advanceSessions": 3,
+      "advanceMinReps": null,
+      "advanceMaxPain": "mild",
+      "regressMissedSessions": null,
+      "regressPainfulSessions": 1
+    },
+    {
+      "id": "isometric_hold",
+      "advanceSessions": 3,
+      "advanceMinReps": null,
+      "advanceMaxPain": "mild",
+      "regressMissedSessions": null,
+      "regressPainfulSessions": 1
+    },
+    {
       "id": "hinge",
       "advanceSessions": 3,
       "advanceMinReps": 8,
+      "advanceMaxPain": "mild",
+      "regressMissedSessions": 2,
+      "regressPainfulSessions": 1
+    },
+    {
+      "id": "band_rotation",
+      "advanceSessions": 3,
+      "advanceMinReps": 15,
+      "advanceMaxPain": "mild",
+      "regressMissedSessions": 2,
+      "regressPainfulSessions": 1
+    },
+    {
+      "id": "press",
+      "advanceSessions": 3,
+      "advanceMinReps": 10,
       "advanceMaxPain": "mild",
       "regressMissedSessions": 2,
       "regressPainfulSessions": 1
@@ -1813,14 +4417,6 @@
       "advanceMinReps": 10,
       "advanceMaxPain": "mild",
       "regressMissedSessions": 2,
-      "regressPainfulSessions": 1
-    },
-    {
-      "id": "isometric_hold",
-      "advanceSessions": 3,
-      "advanceMinReps": null,
-      "advanceMaxPain": "mild",
-      "regressMissedSessions": null,
       "regressPainfulSessions": 1
     }
   ],
@@ -1848,6 +4444,10 @@
     {
       "id": "foam_roller",
       "name": "Foam roller"
+    },
+    {
+      "id": "rower",
+      "name": "Rowing machine"
     }
   ],
   "classes": [
@@ -2760,7 +5360,7 @@
         "title": "Morning Mobility",
         "exercises": [
           "cat_camel",
-          "hip_flexor_stretch",
+          "hip_flexor_mob",
           "thoracic_rotation"
         ],
         "muscles": [
@@ -2951,7 +5551,8 @@
   "body": {
     "ignore": [
       "balance",
-      "cardiovascular"
+      "cardiovascular",
+      "adductors"
     ],
     "groups": [
       {
@@ -3286,7 +5887,7 @@
         "name": "Push-ups",
         "target": "20 strict reps",
         "exerciseIds": [
-          "push_up"
+          "pushup"
         ]
       },
       {

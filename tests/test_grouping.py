@@ -167,3 +167,23 @@ def test_every_exported_exercise_resolves_to_an_exported_group(catalog):
     plan = build_plan(catalog)
     declared = {g["id"] for g in plan["groups"]}
     assert {e["group"] for e in plan["exercises"]} <= declared
+
+
+def test_grouping_breaks_up_the_biggest_pattern_bucket(catalog):
+    """What has to be true is that the *largest* library section is smaller than the largest
+    `pattern` bucket. "More groups than patterns" is a weak proxy: it passes on a scheme that
+    merely renames the buckets."""
+
+    def biggest(key) -> int:
+        sizes: dict[str, int] = {}
+        for e in catalog.exercises.values():
+            k = key(e)
+            sizes[k] = sizes.get(k, 0) + 1
+        return max(sizes.values())
+
+    assert biggest(lambda e: e.group) < biggest(lambda e: e.pattern)
+
+
+def test_the_prehab_pattern_is_split_across_groups(catalog):
+    prehab = {e.group for e in catalog.exercises.values() if e.pattern == "prehab"}
+    assert len(prehab) > 1

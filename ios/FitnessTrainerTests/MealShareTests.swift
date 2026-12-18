@@ -29,7 +29,7 @@ final class MealShareTests: XCTestCase {
     }
 
     func testCalciumIsSharedLikeEverythingElse() {
-        // It was in the dish. A micronutrient tracked for bone density is not exempt from
+        // It was in the dish. A tracked micronutrient is not exempt from
         // having been eaten by two people.
         let mine = MealShare.portion(of: dish(kcal: 800, calcium: 300), share: 0.5)
         XCTAssertEqual(mine.calciumMg, 150)

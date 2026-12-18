@@ -4,6 +4,7 @@
 ignore:
   - balance
   - cardiovascular
+  - adductors  # inner thigh; no mesh for it in the 3D body map yet
 groups:
   - {id: chest, name: Chest, side: front, members: [chest], recovery_hours: 48}
   - {id: front_delts, name: Front Delts, side: front, members: [front_delts], recovery_hours: 48}

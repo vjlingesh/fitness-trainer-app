@@ -14,8 +14,9 @@ import kotlin.math.floor
  * derived from the scale's body-fat reading — the one signal two paired DEXA/scale mornings
  * showed to be directionally uninformative over a long span (the scale's reading can move the
  * opposite way to the DEXA's). Weight is the half of the scale that is excellent: the same
- * pairs agreed to within a fraction of a pound across more than a year. A constant weight bias also cancels out of a slope, so this is
- * robust to the calibration being a little wrong in a way a fat-mass series never was.
+ * pairs agreed to within a fraction of a pound across more than a year. A constant weight bias
+ * also cancels out of a slope, so this is robust to the calibration being a little wrong in a
+ * way a fat-mass series never was.
  * nutrition.yaml's own notes already say what settles it is the 3-week weight trend.
  */
 object TrendCorrection {

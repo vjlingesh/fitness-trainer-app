@@ -5,10 +5,11 @@ import Foundation
 ///
 /// Trends **weight**, not fat mass. It used to take a corrected-fat-mass series, which was
 /// derived from the scale's body-fat reading — the one signal two paired DEXA/scale mornings
-/// showed to be directionally uninformative over a long span (scale +0.2 points where the DEXA
-/// moved −1.1). Weight is the half of the scale that is excellent: the same pairs agreed to
-/// 0.05 lb across 424 days. A constant weight bias also cancels out of a slope, so this is
-/// robust to the calibration being a little wrong in a way a fat-mass series never was.
+/// tend to show is directionally uninformative over a long span (the scale's reading can move
+/// the opposite way to the DEXA's). Weight is the half of the scale that is excellent: the same
+/// pairs typically agree to within a fraction of a pound. A constant weight bias also cancels
+/// out of a slope, so this is robust to the calibration being a little wrong in a way a
+/// fat-mass series never was.
 /// `nutrition.yaml`'s own notes already say what settles it is the 3-week weight trend.
 enum TrendCorrection {
 

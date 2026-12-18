@@ -22,7 +22,7 @@ final class LoadModelTests: XCTestCase {
 
     func testAMobilityClassHeatsTheMapWithoutCreditingATrainingDose() {
         let yin = SessionLog(
-            date: .now, slotTitle: "WeWell Active Yin - Hips", kind: "mobility",
+            date: .now, slotTitle: "Active Yin - Hips", kind: "mobility",
             muscles: ["hip_flexors", "glutes"], done: true
         )
         XCTAssertTrue(yin.countsAsLoad, "hips were worked; the map should say so")
@@ -75,7 +75,7 @@ final class LoadModelTests: XCTestCase {
     @MainActor
     func testHeatComesFromLoadRatherThanFromTrainingOnly() {
         let yin = SessionLog(
-            date: .now, slotTitle: "WeWell Active Yin - Hips", kind: "mobility",
+            date: .now, slotTitle: "Active Yin - Hips", kind: "mobility",
             muscles: ["hip_flexors"], done: true
         )
         let since = Date.now.addingTimeInterval(-7 * 86_400)
@@ -97,13 +97,13 @@ final class LoadModelTests: XCTestCase {
         )
         let context = ModelContext(container)
         let burn = StudioClass(
-            id: "full_body_burn", name: "WeWell Full Body Burn", room: "Training Studio",
+            id: "full_body_burn", name: "Full Body Burn", room: "Training Studio",
             kind: "class", muscles: ["glutes", "quads", "core"], note: ""
         )
 
         let log = try XCTUnwrap(LogStore.session(
             for: .now, title: burn.name, kind: burn.kind, muscles: burn.muscles,
-            reason: "instead of WeWell Flow Yoga", wasSwapped: true, in: context
+            reason: "instead of Flow Yoga", wasSwapped: true, in: context
         ))
         log.done = true
 
@@ -121,11 +121,11 @@ final class LoadModelTests: XCTestCase {
         )
         let context = ModelContext(container)
         let first = LogStore.session(
-            for: .now, title: "WeWell Full Body Burn", kind: "class",
+            for: .now, title: "Full Body Burn", kind: "class",
             muscles: ["glutes"], in: context
         )
         let second = LogStore.session(
-            for: .now, title: "WeWell Full Body Burn", kind: "class",
+            for: .now, title: "Full Body Burn", kind: "class",
             muscles: ["glutes"], in: context
         )
         XCTAssertEqual(first?.id, second?.id)
@@ -141,12 +141,12 @@ final class LoadModelTests: XCTestCase {
         )
         let context = ModelContext(container)
         let flowYoga = Slot(
-            kind: "class", title: "WeWell Flow Yoga", timeOfDay: "evening", time: "18:00",
+            kind: "class", title: "Flow Yoga", timeOfDay: "evening", time: "18:00",
             detail: "", optional: false, muscles: ["hip_flexors"], exerciseIds: [],
             warmupIds: [], cooldownIds: [], creditsExposure: true, ref: "flow_yoga"
         )
         let burn = StudioClass(
-            id: "full_body_burn", name: "WeWell Full Body Burn", room: "Training Studio",
+            id: "full_body_burn", name: "Full Body Burn", room: "Training Studio",
             kind: "class", muscles: ["glutes", "quads", "core"], note: ""
         )
 
@@ -168,8 +168,8 @@ final class LoadModelTests: XCTestCase {
 
         XCTAssertTrue(replacement.wasSwapped)
         XCTAssertTrue(planned.wasSwapped)
-        XCTAssertEqual(replacement.reason, "instead of WeWell Flow Yoga")
-        XCTAssertEqual(planned.reason, "swapped for WeWell Full Body Burn")
+        XCTAssertEqual(replacement.reason, "instead of Flow Yoga")
+        XCTAssertEqual(planned.reason, "swapped for Full Body Burn")
         XCTAssertNotEqual(replacement.reason, planned.reason)
 
         // A fixed earlier-in-the-week pair, so this doesn't depend on what day it runs.
@@ -193,18 +193,18 @@ final class LoadModelTests: XCTestCase {
         // The day strip's own copy of the missed logic: it can't key off slot title,
         // because the replacement's title isn't in the day's template at all.
         let flowYoga = Slot(
-            kind: "class", title: "WeWell Flow Yoga", timeOfDay: "evening", time: "18:00",
+            kind: "class", title: "Flow Yoga", timeOfDay: "evening", time: "18:00",
             detail: "", optional: false, muscles: ["hip_flexors"], exerciseIds: [],
             warmupIds: [], cooldownIds: [], creditsExposure: true, ref: "flow_yoga"
         )
         let planned = SessionLog(
             date: .now, slotTitle: flowYoga.title, kind: flowYoga.kind, muscles: flowYoga.muscles,
-            done: false, wasSwapped: true, reason: "swapped for WeWell Full Body Burn"
+            done: false, wasSwapped: true, reason: "swapped for Full Body Burn"
         )
         let replacement = SessionLog(
-            date: .now, slotTitle: "WeWell Full Body Burn", kind: "class",
+            date: .now, slotTitle: "Full Body Burn", kind: "class",
             muscles: ["glutes", "quads", "core"], done: true, wasSwapped: true,
-            reason: "instead of WeWell Flow Yoga"
+            reason: "instead of Flow Yoga"
         )
         let dayLogs = [planned, replacement]
 
@@ -219,7 +219,7 @@ final class LoadModelTests: XCTestCase {
     func testADayWithOnlyABonusSessionIsNotReportedAsMissed() throws {
         // No planned training slot at all — an extra session on top of a rest day.
         let bonus = SessionLog(
-            date: .now, slotTitle: "WeWell Full Body Burn", kind: "class",
+            date: .now, slotTitle: "Full Body Burn", kind: "class",
             muscles: ["glutes"], done: true
         )
         XCTAssertTrue(WeekView.isDayDone(logs: [bonus]))
@@ -234,8 +234,8 @@ final class LoadModelTests: XCTestCase {
         // The row a re-tick must not leave behind: it can't claim both "this happened"
         // and "something else happened instead of it."
         let planned = SessionLog(
-            date: .now, slotTitle: "WeWell Flow Yoga", kind: "class", muscles: ["hip_flexors"],
-            done: false, wasSwapped: true, reason: "swapped for WeWell Full Body Burn"
+            date: .now, slotTitle: "Flow Yoga", kind: "class", muscles: ["hip_flexors"],
+            done: false, wasSwapped: true, reason: "swapped for Full Body Burn"
         )
 
         planned.toggleDone()

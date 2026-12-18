@@ -31,13 +31,13 @@ _SUPP_SHORT = {
     "magnesium_malate": "Mg malate",
     "magnesium_cardio": "Mg cardio",
     "ashwagandha": "Ashwagandha",
-    "collagen": "Collagen",
+    "glycine": "Glycine",
     "vitamin_c": "Vit C",
     "electrolytes": "Electrolytes",
     "whey": "Whey",
     "casein": "Casein",
     "curcumin": "Curcumin",
-    "psyllium": "Psyllium",
+    "fibre_supplement": "Fibre supplement",
     "super_greens": "Greens",
 }
 

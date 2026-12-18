@@ -44,8 +44,8 @@ struct BodyCompView: View {
         /// **This is what the charts read, and it is the whole point of this pass.** They used
         /// to plot the raw scale weight and `BodyCalibration`'s corrected fat, which is the
         /// offset model that no longer feeds anything: with no scale reading logged on either
-        /// DEXA day there are zero anchors, so "corrected body fat" was the scale's own 17.8%
-        /// while the card above it said 26.4%. One screen, two answers, and the charts had the
+        /// DEXA day there are zero anchors, so "corrected body fat" was just the scale's own reading
+        /// while the card above it showed the modelled figure. One screen, two answers, and the charts had the
         /// wrong one.
         let modelled: [Modelled]
         /// Raw scale weight, oldest first. The only honest chart where there is no scan to

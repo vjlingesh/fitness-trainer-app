@@ -73,7 +73,7 @@ struct Nutrients: Equatable, Hashable, Codable {
     }
 
     /// The calcium key, which is the one the app names directly — it's the only
-    /// micronutrient with a target rather than only a ceiling, and the bone density is why.
+    /// micronutrient with a target rather than only a ceiling.
     static let calcium = "calcium_mg"
 
     static let zero = Nutrients()

@@ -51,12 +51,12 @@ class DayPlannerMonthlyTest {
 
     @Test
     fun `a day-pinned monthly event lands at wake plus four hours`() {
-        val events = plan(monthly(MonthEvent(ref = "massage", day = "Sun", note = "Left shoulder.")))
+        val events = plan(monthly(MonthEvent(ref = "massage", day = "Sun", note = "Upper back.")))
         val row = events.single { it.id == "monthly.massage" }
 
         assertEquals(DayPlanner.PlannedEvent.Kind.ROUTINE, row.kind)
         assertEquals("Sports massage", row.title)
-        assertEquals("Left shoulder.", row.detail)
+        assertEquals("Upper back.", row.detail)
         assertEquals(sunday.atTime(11, 0), row.time)
         assertTrue("the month offers this rather than expecting it today", row.optional)
     }

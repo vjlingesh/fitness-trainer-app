@@ -56,6 +56,11 @@ final class ExerciseLibraryTests: XCTestCase {
         XCTAssertEqual(Set(listed).count, listed.count, "an exercise is listed twice")
     }
 
+    func testGroupingIsFinerThanPattern() throws {
+        let plan = try loadPlan()
+        XCTAssertGreaterThan(plan.groups.count, Set(plan.exercises.map(\.pattern)).count)
+    }
+
     // MARK: - Edges
 
     func testAnEmptyGroupRendersNoHeader() throws {

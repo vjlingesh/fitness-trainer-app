@@ -24,7 +24,7 @@ benchmarks:
     exercise_ids: [rdl]
   - name: "Push-ups"
     target: "20 strict reps"
-    exercise_ids: [push_up]
+    exercise_ids: [pushup]
   - name: "Plank"
     target: "90 s"
     exercise_ids: [plank]

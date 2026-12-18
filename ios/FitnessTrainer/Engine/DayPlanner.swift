@@ -9,7 +9,7 @@ import Foundation
 ///
 /// 1. **Pinned wins.** A slot with a `time` is a booked class. Events anchored to the
 ///    session hang off it, and the surrounding meals give it room.
-/// 2. **Gaps are honoured.** Psyllium binds minerals, so its event declares a `gap` and
+/// 2. **Gaps are honoured.** Fibre supplement binds minerals, so its event declares a `gap` and
 ///    gets pushed until it has that much clear air from every other supplement event.
 enum DayPlanner {
 
@@ -363,7 +363,7 @@ enum DayPlanner {
     /// supplement is not. The search goes both directions and stays inside the event's own
     /// window: an earlier-only-forwards version walked the afternoon fiber dose past the
     /// dinner supplements, past the magnesium, past the casein and out the far side of
-    /// bedtime, which is how psyllium ended up scheduled for 00:30.
+    /// bedtime, which is how fibre_supplement ended up scheduled for 00:30.
     private static func separate(
         _ events: [PlannedEvent],
         shape: DayShape,
@@ -373,7 +373,7 @@ enum DayPlanner {
         date: Date,
         calendar: Calendar
     ) -> [PlannedEvent] {
-        // An event is skippable when everything in it is as-needed: psyllium on a low-veg
+        // An event is skippable when everything in it is as-needed: fibre_supplement on a low-veg
         // day has six other days to land on, and no reason to displace the magnesium.
         let optional = Set(supplements.filter { $0.frequency == "as_needed" }.map(\.id))
         let declared = Dictionary(
@@ -454,7 +454,7 @@ enum DayPlanner {
     ///
     /// A booked class supplies its own clock time. Home and gym strength days don't — they
     /// float on the wake anchor like everything else — and requiring a pinned time here
-    /// would silently drop collagen, electrolytes and whey on every day whose training
+    /// would silently drop glycine, electrolytes and whey on every day whose training
     /// isn't a class, which is the whole gym phase.
     private static func firstSessionTime(
         slots: [Slot],
