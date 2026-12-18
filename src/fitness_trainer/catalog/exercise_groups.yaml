@@ -1,0 +1,14 @@
+# Example catalog: replace with your own (ideally curated by your own AI assistant from your own records).
+# Library sections, in display order. Every exercise names one of these as its group.
+- {id: hinge, label: "Hinge / posterior chain"}
+- {id: squat, label: "Squat / lunge"}
+- {id: push, label: "Push"}
+- {id: pull, label: "Pull"}
+- {id: carry, label: "Carry / grip"}
+- {id: core, label: "Core"}
+- {id: shoulder_health, label: "Shoulder health"}
+- {id: arms, label: "Arms & shoulders accessory"}
+- {id: legs_accessory, label: "Leg accessory"}
+- {id: mobility, label: "Mobility"}
+- {id: warmup_cooldown, label: "Warm-up & cool-down"}
+- {id: cardio, label: "Cardio"}

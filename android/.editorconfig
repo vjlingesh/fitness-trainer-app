@@ -1,0 +1,35 @@
+root = true
+
+[*.{kt,kts}]
+# Composables are PascalCase by official Compose convention — 58 functions in this app follow
+# it. ktlint's function-naming rule does not know about @Composable, so without this it asks
+# for the whole UI layer to be renamed against the platform's own style guide.
+ktlint_function_naming_ignore_when_annotated_with = Composable
+
+# Files here are named for their role, not their largest class: LogState.kt, DayState.kt,
+# WorkoutState.kt, Retime.kt. That naming is deliberate and mirrors the iOS side file for
+# file, which is what keeps a port a copyable diff.
+ktlint_standard_filename = disabled
+
+# A KDoc block followed by another is used on purpose — the second documents the declaration,
+# the first explains why the section exists at all.
+ktlint_standard_no-consecutive-comments = disabled
+
+# The four rules below are turned off together, for one reason: each is a taste rule with no
+# defect behind it, and between them they rewrote 104 of this module's files. That churn is
+# not free here — every file under `engine/` is a line-for-line mirror of its Swift twin, and
+# a fix ported between the two repos is meant to stay a copyable diff. Reflowing one side's
+# whitespace to a Kotlin house style ends that, and buys nothing a reader wanted.
+#
+# Wrapping is still enforced where it means something: max_line_length holds, and a signature
+# already too long to fit still has to wrap.
+ktlint_standard_function-signature = disabled
+ktlint_standard_class-signature = disabled
+ktlint_standard_multiline-expression-wrapping = disabled
+ktlint_standard_trailing-comma-on-declaration-site = disabled
+ktlint_standard_trailing-comma-on-call-site = disabled
+
+# Same reason, one rule later: a wrapped chain has to wrap at *every* link or none, so
+# `candidate.slot.trainedMuscles(x)` on the head line gets split even where the head reads as
+# one thing. The blank-line and indent rules stay on — those are consistency, not taste.
+ktlint_standard_chain-method-continuation = disabled

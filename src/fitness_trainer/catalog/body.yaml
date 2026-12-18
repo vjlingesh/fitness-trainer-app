@@ -1,0 +1,38 @@
+# Example catalog: replace with your own (ideally curated by your own AI assistant from your own records).
+# Body-map groups. Every group id here must match an entry in ../bodymesh/mesh_map.yaml,
+# and every muscle name used in exercises.yaml must be a member of a group or listed in ignore.
+ignore:
+  - balance
+  - cardiovascular
+groups:
+  - {id: chest, name: Chest, side: front, members: [chest], recovery_hours: 48}
+  - {id: front_delts, name: Front Delts, side: front, members: [front_delts], recovery_hours: 48}
+  - {id: lateral_delts, name: Lateral Delts, side: front, members: [lateral_delts], recovery_hours: 48}
+  - {id: biceps, name: Biceps, side: front, members: [biceps], recovery_hours: 36}
+  - {id: forearms, name: Forearms / Grip, side: front, members: [grip], recovery_hours: 24}
+  - {id: abs, name: Abs, side: front, members: [core], recovery_hours: 24}
+  - {id: rectus_abdominis, name: Rectus Abdominis, side: front, members: [rectus_abdominis], parent: abs, recovery_hours: 24}
+  - {id: deep_core, name: Deep Core, side: front, members: [deep_core], parent: abs, recovery_hours: 24}
+  - {id: obliques, name: Obliques, side: front, members: [obliques], recovery_hours: 24}
+  - {id: serratus, name: Serratus, side: front, members: [serratus], recovery_hours: 24}
+  - {id: hip_flexors, name: Hip Flexors, side: front, members: [hip_flexors], recovery_hours: 36}
+  - {id: quads, name: Quads, side: front, members: [quads], recovery_hours: 72}
+  - {id: feet, name: Feet, side: front, members: [feet], recovery_hours: 24}
+  - {id: tibialis, name: Tibialis, side: front, members: [tibialis], recovery_hours: 24}
+  - {id: neck, name: Neck, side: front, members: [neck], recovery_hours: 24}
+  - {id: traps, name: Traps, side: back, members: [traps], recovery_hours: 48}
+  - {id: lower_traps, name: Lower Traps, side: back, members: [lower_traps], parent: traps, recovery_hours: 48}
+  - {id: rear_delts, name: Rear Delts, side: back, members: [rear_delts], recovery_hours: 48}
+  - {id: rotator_cuff, name: Rotator Cuff, side: back, members: [rotator_cuff], recovery_hours: 24}
+  - {id: supraspinatus, name: Supraspinatus, side: back, members: [supraspinatus], parent: rotator_cuff, recovery_hours: 24}
+  - {id: infraspinatus, name: Infraspinatus, side: back, members: [infraspinatus], parent: rotator_cuff, recovery_hours: 24}
+  - {id: subscapularis, name: Subscapularis, side: back, members: [subscapularis], parent: rotator_cuff, recovery_hours: 24}
+  - {id: teres_minor, name: Teres Minor, side: back, members: [teres_minor], parent: rotator_cuff, recovery_hours: 24}
+  - {id: lats, name: Lats, side: back, members: [lats], recovery_hours: 48}
+  - {id: mid_back, name: Mid Back, side: back, members: [mid_back], recovery_hours: 48}
+  - {id: triceps, name: Triceps, side: back, members: [triceps], recovery_hours: 36}
+  - {id: spinal_erectors, name: Lower Back, side: back, members: [spinal_erectors], recovery_hours: 72}
+  - {id: glutes, name: Glutes, side: back, members: [glutes], recovery_hours: 72}
+  - {id: glute_medius, name: Glute Medius, side: back, members: [glute_medius], parent: glutes, recovery_hours: 48}
+  - {id: hamstrings, name: Hamstrings, side: back, members: [hamstrings], recovery_hours: 72}
+  - {id: calves, name: Calves, side: back, members: [calves], recovery_hours: 24}

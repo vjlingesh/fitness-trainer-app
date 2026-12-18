@@ -1,0 +1,76 @@
+# ---------------------------------------------------------------------------
+# PRIVATE DATA. Your medical records, lab results, scans and your own catalog
+# go in private/. Nothing in it is ever committed (only its README is).
+# ---------------------------------------------------------------------------
+/private/*
+!/private/README.md
+/data/
+/data/medical_reports/
+medical_reports/
+*.medical.*
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+local.properties
+*.jks
+*.keystore
+*.p12
+*.p8
+*.pem
+*.mobileprovision
+keystore.properties
+google-services.json
+GoogleService-Info.plist
+# Generated from .env by `make secrets` (carry the API key in plain text)
+ios/FitnessTrainer/Generated/Secrets.swift
+android/app/src/main/java/com/fitnesstrainer/droid/ai/Secrets.kt
+
+# Logs and the LAN sync server's data (synced workout logs are personal)
+/logs/
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+
+# Generated plans and HTML site (rebuild with `make render` / `make site`)
+/plans/
+/site/
+/docs/roadmap.md
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+ios/build/
+
+# Gradle / Android Studio
+.gradle/
+android/.kotlin/
+.idea/
+*.iml
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Node
+node_modules/
+
+# Raw BodyParts3D part meshes (~400 MB), re-fetchable with tools/bodymesh_fetch.py
+assets/bodymesh_parts/
+
+# Agent scratch
+.superpowers/
+.claude/
+
+# OS
+.DS_Store

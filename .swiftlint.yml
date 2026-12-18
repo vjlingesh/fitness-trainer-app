@@ -1,0 +1,70 @@
+# SwiftLint, tuned to this codebase rather than accepted wholesale.
+#
+# There is no formatter here on purpose. swift-format was tried first and rejected: it is a
+# whole-file pretty-printer, and on this source it rewrote 69 of 81 files (2482 lines),
+# including turning `let coldest = muscles` into `let coldest =` + a wrapped continuation —
+# the exact change ktlint's multiline-expression-wrapping wanted in the mirrored Kotlin file,
+# and which is disabled there. Every file under Engine/ is a line-for-line twin of a Kotlin
+# one; reflowing either side to a house style ends the copyable diff a port depends on.
+# SwiftLint is rule-based rather than reformatting, which is why it is the tool that stayed.
+
+included:
+  - ios/FitnessTrainer
+  - ios/FitnessTrainerTests
+
+excluded:
+  # Written by tools/make_secrets.py from .env, gitignored, never hand-edited.
+  - ios/FitnessTrainer/Generated
+
+disabled_rules:
+  # This codebase uses trailing commas deliberately, and so do both sibling languages —
+  # ruff's formatter adds them in Python, and ktlint's rule is disabled in droid for the
+  # same reason. A linter that strips them here would put Swift alone on the other side.
+  - trailing_comma
+
+  # Off because its autocorrect produces code that does not compile, which was found the
+  # hard way: it rewrote `let _ = scenePhase` to `_ = scenePhase` in BodyView's body and the
+  # build failed with "type '()' cannot conform to 'View'". Inside a @ViewBuilder the two
+  # are not interchangeable — `let _ =` is a declaration the builder skips, while `_ =` is
+  # a statement it tries to read as a View. The rule has no notion of result builders, and
+  # this codebase's SwiftUI bodies use that idiom deliberately to take a dependency on a
+  # value without rendering it.
+  - redundant_discardable_let
+
+# The size and shape rules below are set just above what the code does today, on purpose.
+# Set at their defaults they would flag 59 existing places, none of which is a defect —
+# a rule that fires on everything gets read as noise and then ignored. Set here, they are
+# silent now and fire the moment something gets worse, which is the job.
+file_length:
+  warning: 1000  # worst today: DayPlannerTests at 972
+  error: 1500
+type_body_length:
+  warning: 700   # worst today: 683
+  error: 900
+function_body_length:
+  warning: 175   # worst today: 167
+  error: 250
+cyclomatic_complexity:
+  warning: 25    # worst today: 21
+  error: 35
+function_parameter_count:
+  warning: 9     # worst today: 8
+  error: 12
+large_tuple:
+  warning: 3
+  error: 4
+nesting:
+  type_level: 2
+
+identifier_name:
+  # `a`/`b` in a comparator, `at` for a date argument, `ai` for the settings object, `f` for
+  # a formatter. Renaming these to satisfy a length floor makes the code worse, not clearer.
+  min_length:
+    warning: 1
+    error: 1
+
+line_length:
+  warning: 120
+  error: 200
+  ignores_comments: true
+  ignores_urls: true

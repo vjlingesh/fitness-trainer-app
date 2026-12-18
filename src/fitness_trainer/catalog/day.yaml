@@ -1,0 +1,33 @@
+# Example catalog: replace with your own (ideally curated by your own AI assistant from your own records).
+# How a day is laid out once you tap "awake". Offsets are minutes from the anchor
+# (wake, bed, or the day's first class/session). Times are placeholders.
+wake_default: "07:00"
+bed_target: "23:00"
+events:
+  - {id: breakfast, kind: meal, ref: breakfast, anchor: wake, offset: 45, latest: "10:30"}
+  - {id: morning_supps, kind: supplement, slot: morning, anchor: wake, offset: 50, latest: "10:35"}
+  - {id: morning_mobility, kind: routine, anchor: wake, offset: 60,
+     title: "Morning Mobility",
+     exercises: [cat_camel, hip_flexor_stretch, thoracic_rotation],
+     muscles: [spinal_erectors, mid_back, hip_flexors],
+     note: "About 5 minutes. Gentle, nothing loaded."}
+  - {id: home_session, kind: session, anchor: wake, offset: 120, earliest: "07:30",
+     note: "Training session, when the day has no booked class."}
+  - {id: lunch, kind: meal, ref: lunch, anchor: wake, offset: 330,
+     earliest: "11:30", latest: "14:00", avoid_class: 60}
+  - {id: daily_walk, kind: routine, anchor: wake, offset: 380,
+     earliest: "12:00", latest: "15:00", title: "Walk",
+     exercises: [daily_walk],
+     note: "20-30 minutes, ideally after lunch."}
+  - {id: post_workout_supps, kind: supplement, slot: post_workout, anchor: class, offset: 40}
+  - {id: snack, kind: meal, ref: snack, anchor: wake, offset: 540,
+     earliest: "15:00", latest: "16:30"}
+  - {id: dinner, kind: meal, ref: dinner, anchor: bed, offset: -300,
+     earliest: "18:00", latest: "20:30"}
+  - {id: foam_roll_evening, kind: routine, anchor: bed, offset: -150, optional: true,
+     days: [Tue, Thu, Sun], title: "Foam Roll",
+     exercises: [foam_roll],
+     note: "5-10 minutes, easy pressure."}
+  - {id: winddown, kind: winddown, anchor: bed, offset: -30,
+     note: "Wind down. Tap when you actually go to sleep."}
+  - {id: sleep, kind: sleep, anchor: bed, offset: 0}

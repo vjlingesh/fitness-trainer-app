@@ -1,0 +1,32 @@
+# Example catalog: replace with your own (ideally curated by your own AI assistant from your own records).
+# Example values. Replace with your own.
+# baseline is free-form label -> text. scans/rmr/calibration/comp_goal are optional and
+# left out here: they need real measurements, and the app shows no estimate without them.
+baseline:
+  date: "YYYY-MM-DD"
+  height: "175 cm"
+  weight: "75 kg"
+  waist: "85 cm"
+  resting_heart_rate: "65 bpm"
+month_goals:
+  - span: "M1-2"
+    focus: "Consistency and technique."
+    target: "Train 3x/week for 8 weeks; learn the main lifts."
+  - span: "M3-4"
+    focus: "Progressive overload."
+    target: "Add load or reps to every main lift."
+  - span: "M5-6"
+    focus: "Consolidate."
+    target: "Hit the benchmarks below."
+benchmarks:
+  - name: "Romanian deadlift"
+    target: "Bodyweight x 8 with clean form"
+    exercise_ids: [rdl]
+  - name: "Push-ups"
+    target: "20 strict reps"
+    exercise_ids: [push_up]
+  - name: "Plank"
+    target: "90 s"
+    exercise_ids: [plank]
+  - name: "Daily steps"
+    target: "8,000 a day on average"

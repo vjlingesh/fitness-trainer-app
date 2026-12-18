@@ -1,0 +1,20 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!--
+      Status-bar icons are drawn as a silhouette: the system keeps the alpha channel and throws
+      the colour away, so this is white-on-transparent and has no second colour to lose. Same
+      barbell as the launcher mark, redrawn on a 24dp grid rather than scaled down from 108.
+    -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M7,10h10v4h-10z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M4,8h3v8h-3z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M17,8h3v8h-3z" />
+</vector>

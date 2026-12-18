@@ -1,0 +1,118 @@
+# Example catalog: replace with your own (ideally curated by your own AI assistant from your own records).
+# Example values for a generic adult. Replace with your own targets.
+# Week rows name a template and inherit its numbers; state a number on a row to override it.
+targets:
+  kcal: 2200
+  protein_g: 150
+  carbs_g: 230
+  fat_g: 70
+  notes: >
+    Placeholder targets. Set your own with a professional or your own research. Spread
+    protein across the day; adjust calories by the 2-3 week body-weight trend.
+micronutrients:
+  - id: calcium_mg
+    label: Calcium
+    unit: mg
+    target: 1000
+    note: "Example target. Food sources: dairy, fortified plant milk, leafy greens."
+templates:
+  - slot: breakfast
+    name: Eggs + Oats
+    items: [3 eggs, 1/2 cup oats cooked in milk, berries]
+    protein_g: 30
+    kcal: 520
+    carbs_g: 50
+    fat_g: 22
+    calcium_mg: 300
+  - slot: lunch
+    name: Chicken + Rice + Veg
+    items: [150 g chicken breast, 1 cup cooked rice, mixed vegetables, olive oil]
+    protein_g: 45
+    kcal: 600
+    carbs_g: 60
+    fat_g: 15
+    calcium_mg: 60
+  - slot: snack
+    name: Greek Yogurt + Fruit
+    items: [200 g Greek yogurt, 1 piece of fruit, small handful of nuts]
+    protein_g: 25
+    kcal: 330
+    carbs_g: 30
+    fat_g: 10
+    calcium_mg: 250
+  - slot: dinner
+    name: Fish or Tofu + Potatoes + Veg
+    items: [150 g fish or 200 g firm tofu, 250 g potatoes, vegetables, olive oil]
+    protein_g: 40
+    kcal: 650
+    carbs_g: 60
+    fat_g: 20
+    calcium_mg: 200
+week:
+  Mon:
+    - {slot: breakfast, name: Eggs + Oats}
+    - {slot: lunch, name: Chicken + Rice + Veg}
+    - {slot: snack, name: Greek Yogurt + Fruit}
+    - {slot: dinner, name: Fish or Tofu + Potatoes + Veg}
+  Tue:
+    - {slot: breakfast, name: Eggs + Oats}
+    - {slot: lunch, name: Chicken + Rice + Veg}
+    - {slot: snack, name: Greek Yogurt + Fruit}
+    - {slot: dinner, name: Fish or Tofu + Potatoes + Veg}
+  Wed:
+    - {slot: breakfast, name: Eggs + Oats}
+    - {slot: lunch, name: Chicken + Rice + Veg}
+    - {slot: snack, name: Greek Yogurt + Fruit}
+    - {slot: dinner, name: Fish or Tofu + Potatoes + Veg}
+  Thu:
+    - {slot: breakfast, name: Eggs + Oats}
+    - {slot: lunch, name: Chicken + Rice + Veg}
+    - {slot: snack, name: Greek Yogurt + Fruit}
+    - {slot: dinner, name: Fish or Tofu + Potatoes + Veg}
+  Fri:
+    - {slot: breakfast, name: Eggs + Oats}
+    - {slot: lunch, name: Chicken + Rice + Veg}
+    - {slot: snack, name: Greek Yogurt + Fruit}
+    - {slot: dinner, name: Fish or Tofu + Potatoes + Veg}
+  Sat:
+    - {slot: breakfast, name: Eggs + Oats}
+    - {slot: lunch, name: Chicken + Rice + Veg}
+    - {slot: snack, name: Greek Yogurt + Fruit}
+    - {slot: dinner, name: Fish or Tofu + Potatoes + Veg}
+  Sun:
+    - {slot: breakfast, name: Eggs + Oats}
+    - {slot: lunch, name: Chicken + Rice + Veg}
+    - {slot: snack, name: Greek Yogurt + Fruit}
+    - {slot: dinner, name: Fish or Tofu + Potatoes + Veg}
+
+alternates:
+  - slot: breakfast
+    name: Cottage Cheese + Berries
+    items: [250 g cottage cheese, handful of berries, 1 tbsp seeds]
+    protein_g: 32
+    kcal: 400
+    carbs_g: 30
+    fat_g: 14
+    calcium_mg: 250
+    tags: [quick, no-cook, vegetarian]
+  - slot: lunch
+    name: Tuna or Bean Wrap
+    items: [1 tortilla, 1 can tuna or 1 cup beans, salad, yogurt dressing]
+    protein_g: 38
+    kcal: 520
+    carbs_g: 50
+    fat_g: 12
+    calcium_mg: 120
+    tags: [quick, no-cook]
+    method: "Mix the filling, wrap, eat."
+swaps:
+  eating_out:
+    - Burrito bowl - double protein, light on cheese
+    - Grilled chicken or fish with salad and a starch side
+    - Poke bowl - extra protein, rice
+  protein:
+    - Chicken, turkey, fish, lean beef
+    - Eggs, Greek yogurt, cottage cheese
+    - Tofu, tempeh, lentils, beans
+  carbs:
+    - Rice, potatoes, oats, whole-grain bread, pasta, fruit

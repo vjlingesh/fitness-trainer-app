@@ -1,0 +1,16 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Placeholder mark: a barbell. Replace once the app has a name. -->
+    <path
+        android:fillColor="#FFE8E6E1"
+        android:pathData="M30,50h48v8h-48z" />
+    <path
+        android:fillColor="#FFE8E6E1"
+        android:pathData="M24,42h8v24h-8z" />
+    <path
+        android:fillColor="#FFE8E6E1"
+        android:pathData="M76,42h8v24h-8z" />
+</vector>

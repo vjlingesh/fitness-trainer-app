@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content xmlns:tools="http://schemas.android.com/tools">
+    <include domain="database" path="." />
+    <!--
+      The OpenRouter key lives in this prefs file. The include above already means nothing else
+      is backed up, so lint is right that this exclude changes nothing *today* — that is exactly
+      why it is here. It costs nothing now and becomes load-bearing the moment somebody adds a
+      sharedpref include, which is the edit that would otherwise start shipping the key to
+      Google Drive with no sign that anything had changed.
+
+      Suppressed rather than deleted deliberately: lint models the current rules, not the ones
+      the next person will write.
+    -->
+    <exclude domain="sharedpref" path="fitness_trainer_secrets.xml"
+        tools:ignore="FullBackupContent" />
+</full-backup-content>

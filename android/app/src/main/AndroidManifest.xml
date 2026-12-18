@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <!--
+      Alarms do not survive a restart the way ios's notification queue does, so without this
+      the app looks configured after a reboot and silently never fires again.
+    -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!--
+      The only thing that reaches the network is the coach asking OpenRouter a question. The
+      plan is bundled, the logs never leave the phone, and nothing here is analytics.
+    -->
+    <uses-permission android:name="android.permission.INTERNET" />
+
+    <!--
+      Meal photos can be taken in the sheet. No CAMERA permission is declared on purpose:
+      `TakePicture` hands off to the system camera app, which needs no permission of ours,
+      and declaring one would only add a prompt. `required="false"` so a camera-less device
+      still installs — the gallery path always works.
+    -->
+    <uses-feature
+        android:name="android.hardware.camera"
+        android:required="false" />
+
+    <application
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.FitnessTrainer">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.FitnessTrainer">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!--
+            Shares the log export without granting anything else. `exported="false"` plus
+            `grantUriPermissions` means the receiving app gets a one-shot read on the single
+            file handed to it, and the paths file scopes it to one cache directory rather than
+            to app storage at large.
+        -->
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+        <!--
+            Where an armed alarm lands. `exported="false"` because nothing outside this app has
+            any business sending it: the only sender is our own PendingIntent.
+        -->
+        <receiver
+            android:name=".reminders.ReminderAlarmReceiver"
+            android:exported="false" />
+
+        <!--
+            Re-arms the queue after any of the four events that empty it behind the app's back —
+            see the receiver's own list. System broadcasts are delivered to manifest receivers
+            regardless of export, so this stays closed.
+        -->
+        <receiver
+            android:name=".reminders.BootCompletedReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.app.action.SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>

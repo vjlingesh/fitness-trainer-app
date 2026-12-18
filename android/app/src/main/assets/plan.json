@@ -1,0 +1,3409 @@
+{
+  "schemaVersion": 15,
+  "generated": "2026-12-17",
+  "phases": [
+    {
+      "id": "phase1_foundation",
+      "name": "Phase 1 - Foundation",
+      "when": "Weeks 1-6",
+      "startsOn": "2027-01-04",
+      "gymOpen": true,
+      "rooms": [
+        "Studio"
+      ],
+      "deficitKcal": 0,
+      "summary": "Learn the main movements with moderate load, three strength days a week plus easy cardio and daily walking. Leave 1-2 reps in reserve on every set.",
+      "week": [
+        {
+          "day": "Mon",
+          "slots": [
+            {
+              "kind": "strength",
+              "title": "Lower Body",
+              "timeOfDay": "AM",
+              "time": "",
+              "detail": "goblet_squat, rdl, split_squat, glute_bridge, calf_raise, plank",
+              "optional": false,
+              "muscles": [
+                "quads",
+                "glutes",
+                "hamstrings",
+                "spinal_erectors",
+                "calves",
+                "core",
+                "deep_core"
+              ],
+              "exerciseIds": [
+                "goblet_squat",
+                "rdl",
+                "split_squat",
+                "glute_bridge",
+                "calf_raise",
+                "plank"
+              ],
+              "warmupIds": [
+                "pulse_raiser",
+                "ankle_rocks",
+                "hip_flexor_stretch"
+              ],
+              "cooldownIds": [
+                "cooldown_stretch"
+              ],
+              "countsAsTraining": true,
+              "ref": "",
+              "circuits": []
+            }
+          ]
+        },
+        {
+          "day": "Tue",
+          "slots": [
+            {
+              "kind": "cardio",
+              "title": "Easy Cardio",
+              "timeOfDay": "anytime",
+              "time": "",
+              "detail": "zone2_cardio",
+              "optional": false,
+              "muscles": [
+                "cardiovascular"
+              ],
+              "exerciseIds": [
+                "zone2_cardio"
+              ],
+              "warmupIds": [],
+              "cooldownIds": [],
+              "countsAsTraining": false,
+              "ref": "",
+              "circuits": []
+            },
+            {
+              "kind": "mobility",
+              "title": "Shoulder Health",
+              "timeOfDay": "evening",
+              "time": "",
+              "detail": "band_external_rotation, band_pull_apart, wall_slide",
+              "optional": true,
+              "muscles": [
+                "infraspinatus",
+                "teres_minor",
+                "rear_delts",
+                "mid_back",
+                "lower_traps",
+                "serratus"
+              ],
+              "exerciseIds": [
+                "band_external_rotation",
+                "band_pull_apart",
+                "wall_slide"
+              ],
+              "warmupIds": [],
+              "cooldownIds": [],
+              "countsAsTraining": true,
+              "ref": "",
+              "circuits": []
+            }
+          ]
+        },
+        {
+          "day": "Wed",
+          "slots": [
+            {
+              "kind": "strength",
+              "title": "Upper Body",
+              "timeOfDay": "AM",
+              "time": "",
+              "detail": "push_up, db_row, overhead_press, lat_pulldown, face_pull, db_curl, triceps_extension",
+              "optional": false,
+              "muscles": [
+                "chest",
+                "front_delts",
+                "triceps",
+                "core",
+                "lats",
+                "mid_back",
+                "rear_delts",
+                "biceps",
+                "lateral_delts",
+                "rotator_cuff",
+                "grip"
+              ],
+              "exerciseIds": [
+                "push_up",
+                "db_row",
+                "overhead_press",
+                "lat_pulldown",
+                "face_pull",
+                "db_curl",
+                "triceps_extension"
+              ],
+              "warmupIds": [
+                "pulse_raiser",
+                "thoracic_rotation"
+              ],
+              "cooldownIds": [
+                "cooldown_stretch"
+              ],
+              "countsAsTraining": true,
+              "ref": "",
+              "circuits": []
+            }
+          ]
+        },
+        {
+          "day": "Thu",
+          "slots": [
+            {
+              "kind": "class",
+              "title": "Group Strength Class",
+              "timeOfDay": "evening",
+              "time": "18:00",
+              "detail": "Studio. Full-body weighted circuit.",
+              "optional": true,
+              "muscles": [
+                "glutes",
+                "quads",
+                "hamstrings",
+                "core",
+                "chest",
+                "mid_back"
+              ],
+              "exerciseIds": [],
+              "warmupIds": [],
+              "cooldownIds": [],
+              "countsAsTraining": true,
+              "ref": "group_strength",
+              "circuits": []
+            }
+          ]
+        },
+        {
+          "day": "Fri",
+          "slots": [
+            {
+              "kind": "strength",
+              "title": "Full Body Circuit",
+              "timeOfDay": "AM",
+              "time": "",
+              "detail": "hip_thrust, step_up, db_bench_press, pullup, farmer_carry, side_plank, dead_bug",
+              "optional": false,
+              "muscles": [
+                "glutes",
+                "hamstrings",
+                "quads",
+                "chest",
+                "front_delts",
+                "triceps",
+                "lats",
+                "biceps",
+                "mid_back",
+                "grip",
+                "traps",
+                "core",
+                "obliques",
+                "glute_medius",
+                "deep_core",
+                "rectus_abdominis"
+              ],
+              "exerciseIds": [
+                "hip_thrust",
+                "step_up",
+                "db_bench_press",
+                "pullup",
+                "farmer_carry",
+                "side_plank",
+                "dead_bug"
+              ],
+              "warmupIds": [
+                "pulse_raiser"
+              ],
+              "cooldownIds": [
+                "cooldown_stretch"
+              ],
+              "countsAsTraining": true,
+              "ref": "",
+              "circuits": [
+                {
+                  "name": "A",
+                  "exerciseIds": [
+                    "hip_thrust",
+                    "db_bench_press",
+                    "dead_bug"
+                  ],
+                  "rounds": 3,
+                  "note": ""
+                },
+                {
+                  "name": "B",
+                  "exerciseIds": [
+                    "step_up",
+                    "pullup",
+                    "side_plank"
+                  ],
+                  "rounds": 3,
+                  "note": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "day": "Sat",
+          "slots": [
+            {
+              "kind": "mobility",
+              "title": "Yoga Flow",
+              "timeOfDay": "midday",
+              "time": "10:00",
+              "detail": "Studio. Easy mobility class. Counts as recovery, not training.",
+              "optional": true,
+              "muscles": [],
+              "exerciseIds": [],
+              "warmupIds": [],
+              "cooldownIds": [],
+              "countsAsTraining": false,
+              "ref": "yoga_flow",
+              "circuits": []
+            },
+            {
+              "kind": "cardio",
+              "title": "Easy Cardio",
+              "timeOfDay": "anytime",
+              "time": "",
+              "detail": "zone2_cardio",
+              "optional": true,
+              "muscles": [
+                "cardiovascular"
+              ],
+              "exerciseIds": [
+                "zone2_cardio"
+              ],
+              "warmupIds": [],
+              "cooldownIds": [],
+              "countsAsTraining": false,
+              "ref": "",
+              "circuits": []
+            }
+          ]
+        },
+        {
+          "day": "Sun",
+          "slots": [
+            {
+              "kind": "rest",
+              "title": "Rest + Recovery",
+              "timeOfDay": "anytime",
+              "time": "",
+              "detail": "Easy walk, foam rolling, early night.",
+              "optional": false,
+              "muscles": [],
+              "exerciseIds": [],
+              "warmupIds": [],
+              "cooldownIds": [],
+              "countsAsTraining": false,
+              "ref": "",
+              "circuits": []
+            }
+          ]
+        }
+      ],
+      "muscleTargets": {
+        "biceps": 2,
+        "calves": 1,
+        "chest": 3,
+        "core": 4,
+        "deep_core": 2,
+        "front_delts": 2,
+        "glute_medius": 1,
+        "glutes": 3,
+        "grip": 2,
+        "hamstrings": 3,
+        "infraspinatus": 1,
+        "lateral_delts": 1,
+        "lats": 2,
+        "lower_traps": 1,
+        "mid_back": 4,
+        "obliques": 1,
+        "quads": 3,
+        "rear_delts": 2,
+        "rectus_abdominis": 1,
+        "rotator_cuff": 1,
+        "serratus": 1,
+        "spinal_erectors": 1,
+        "teres_minor": 1,
+        "traps": 1,
+        "triceps": 2
+      }
+    },
+    {
+      "id": "phase2_build",
+      "name": "Phase 2 - Build",
+      "when": "Weeks 7-12",
+      "startsOn": "2027-02-15",
+      "gymOpen": true,
+      "rooms": [
+        "Studio"
+      ],
+      "deficitKcal": 300,
+      "summary": "Same structure, more load. Add a set to the main lifts and progress the ladders when the app proposes it. A small calorie deficit if body-fat loss is a goal.",
+      "week": [
+        {
+          "day": "Mon",
+          "slots": [
+            {
+              "kind": "strength",
+              "title": "Lower Body",
+              "timeOfDay": "AM",
+              "time": "",
+              "detail": "goblet_squat, rdl, reverse_lunge, hip_thrust, hip_abduction, tib_raise, pallof_press",
+              "optional": false,
+              "muscles": [
+                "quads",
+                "glutes",
+                "hamstrings",
+                "spinal_erectors",
+                "balance",
+                "glute_medius",
+                "tibialis",
+                "obliques",
+                "core"
+              ],
+              "exerciseIds": [
+                "goblet_squat",
+                "rdl",
+                "reverse_lunge",
+                "hip_thrust",
+                "hip_abduction",
+                "tib_raise",
+                "pallof_press"
+              ],
+              "warmupIds": [
+                "pulse_raiser",
+                "ankle_rocks",
+                "hip_flexor_stretch"
+              ],
+              "cooldownIds": [
+                "cooldown_stretch"
+              ],
+              "countsAsTraining": true,
+              "ref": "",
+              "circuits": []
+            }
+          ]
+        },
+        {
+          "day": "Tue",
+          "slots": [
+            {
+              "kind": "cardio",
+              "title": "Easy Cardio",
+              "timeOfDay": "anytime",
+              "time": "",
+              "detail": "zone2_cardio",
+              "optional": false,
+              "muscles": [
+                "cardiovascular"
+              ],
+              "exerciseIds": [
+                "zone2_cardio"
+              ],
+              "warmupIds": [],
+              "cooldownIds": [],
+              "countsAsTraining": false,
+              "ref": "",
+              "circuits": []
+            },
+            {
+              "kind": "mobility",
+              "title": "Shoulder Health",
+              "timeOfDay": "evening",
+              "time": "",
+              "detail": "band_external_rotation, band_pull_apart, wall_slide",
+              "optional": true,
+              "muscles": [
+                "infraspinatus",
+                "teres_minor",
+                "rear_delts",
+                "mid_back",
+                "lower_traps",
+                "serratus"
+              ],
+              "exerciseIds": [
+                "band_external_rotation",
+                "band_pull_apart",
+                "wall_slide"
+              ],
+              "warmupIds": [],
+              "cooldownIds": [],
+              "countsAsTraining": true,
+              "ref": "",
+              "circuits": []
+            }
+          ]
+        },
+        {
+          "day": "Wed",
+          "slots": [
+            {
+              "kind": "strength",
+              "title": "Upper Body",
+              "timeOfDay": "AM",
+              "time": "",
+              "detail": "db_bench_press, pullup, overhead_press, db_row, lateral_raise, db_curl, triceps_extension",
+              "optional": false,
+              "muscles": [
+                "chest",
+                "front_delts",
+                "triceps",
+                "lats",
+                "biceps",
+                "mid_back",
+                "lateral_delts",
+                "rear_delts",
+                "grip"
+              ],
+              "exerciseIds": [
+                "db_bench_press",
+                "pullup",
+                "overhead_press",
+                "db_row",
+                "lateral_raise",
+                "db_curl",
+                "triceps_extension"
+              ],
+              "warmupIds": [
+                "pulse_raiser",
+                "thoracic_rotation"
+              ],
+              "cooldownIds": [
+                "cooldown_stretch"
+              ],
+              "countsAsTraining": true,
+              "ref": "",
+              "circuits": []
+            }
+          ]
+        },
+        {
+          "day": "Thu",
+          "slots": [
+            {
+              "kind": "class",
+              "title": "Group Strength Class",
+              "timeOfDay": "evening",
+              "time": "18:00",
+              "detail": "Studio. Full-body weighted circuit.",
+              "optional": false,
+              "muscles": [
+                "glutes",
+                "quads",
+                "hamstrings",
+                "core",
+                "chest",
+                "mid_back"
+              ],
+              "exerciseIds": [],
+              "warmupIds": [],
+              "cooldownIds": [],
+              "countsAsTraining": true,
+              "ref": "group_strength",
+              "circuits": []
+            }
+          ]
+        },
+        {
+          "day": "Fri",
+          "slots": [
+            {
+              "kind": "strength",
+              "title": "Full Body",
+              "timeOfDay": "AM",
+              "time": "",
+              "detail": "split_squat, rdl, push_up, face_pull, farmer_carry, plank, bird_dog",
+              "optional": false,
+              "muscles": [
+                "quads",
+                "glutes",
+                "hamstrings",
+                "spinal_erectors",
+                "chest",
+                "front_delts",
+                "triceps",
+                "core",
+                "rear_delts",
+                "mid_back",
+                "rotator_cuff",
+                "grip",
+                "traps",
+                "deep_core"
+              ],
+              "exerciseIds": [
+                "split_squat",
+                "rdl",
+                "push_up",
+                "face_pull",
+                "farmer_carry",
+                "plank",
+                "bird_dog"
+              ],
+              "warmupIds": [
+                "pulse_raiser"
+              ],
+              "cooldownIds": [
+                "cooldown_stretch"
+              ],
+              "countsAsTraining": true,
+              "ref": "",
+              "circuits": []
+            }
+          ]
+        },
+        {
+          "day": "Sat",
+          "slots": [
+            {
+              "kind": "mobility",
+              "title": "Yoga Flow",
+              "timeOfDay": "midday",
+              "time": "10:00",
+              "detail": "Studio. Easy mobility class. Counts as recovery, not training.",
+              "optional": true,
+              "muscles": [],
+              "exerciseIds": [],
+              "warmupIds": [],
+              "cooldownIds": [],
+              "countsAsTraining": false,
+              "ref": "yoga_flow",
+              "circuits": []
+            },
+            {
+              "kind": "cardio",
+              "title": "Easy Cardio",
+              "timeOfDay": "anytime",
+              "time": "",
+              "detail": "zone2_cardio",
+              "optional": false,
+              "muscles": [
+                "cardiovascular"
+              ],
+              "exerciseIds": [
+                "zone2_cardio"
+              ],
+              "warmupIds": [],
+              "cooldownIds": [],
+              "countsAsTraining": false,
+              "ref": "",
+              "circuits": []
+            }
+          ]
+        },
+        {
+          "day": "Sun",
+          "slots": [
+            {
+              "kind": "rest",
+              "title": "Rest + Recovery",
+              "timeOfDay": "anytime",
+              "time": "",
+              "detail": "Easy walk, foam rolling, early night.",
+              "optional": false,
+              "muscles": [],
+              "exerciseIds": [],
+              "warmupIds": [],
+              "cooldownIds": [],
+              "countsAsTraining": false,
+              "ref": "",
+              "circuits": []
+            }
+          ]
+        }
+      ],
+      "muscleTargets": {
+        "balance": 1,
+        "biceps": 1,
+        "chest": 3,
+        "core": 3,
+        "deep_core": 1,
+        "front_delts": 2,
+        "glute_medius": 1,
+        "glutes": 3,
+        "grip": 2,
+        "hamstrings": 3,
+        "infraspinatus": 1,
+        "lateral_delts": 1,
+        "lats": 1,
+        "lower_traps": 1,
+        "mid_back": 4,
+        "obliques": 1,
+        "quads": 3,
+        "rear_delts": 3,
+        "rotator_cuff": 1,
+        "serratus": 1,
+        "spinal_erectors": 2,
+        "teres_minor": 1,
+        "tibialis": 1,
+        "traps": 1,
+        "triceps": 2
+      }
+    }
+  ],
+  "exercises": [
+    {
+      "id": "rdl_light",
+      "name": "Romanian Deadlift (Reduced Range)",
+      "muscles": [
+        "hamstrings",
+        "glutes",
+        "spinal_erectors"
+      ],
+      "pattern": "hinge",
+      "group": "hinge",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Dumbbell RDL to mid-shin. 3 x 8-10. Flat back, hips back.",
+      "home": "Dumbbell RDL to mid-shin. 3 x 10-12.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "dumbbells"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Easier rung of the RDL ladder."
+    },
+    {
+      "id": "rdl",
+      "name": "Romanian Deadlift",
+      "muscles": [
+        "hamstrings",
+        "glutes",
+        "spinal_erectors"
+      ],
+      "pattern": "hinge",
+      "group": "hinge",
+      "plannable": true,
+      "caution": "",
+      "advisories": [
+        {
+          "when": "muscle_hot",
+          "threshold": 0.6,
+          "severity": "mild",
+          "withinDays": 7,
+          "phases": [],
+          "say": "Hamstrings or lower back are still recovering. Keep the load moderate today."
+        },
+        {
+          "when": "ladder_held",
+          "threshold": 0.5,
+          "severity": "mild",
+          "withinDays": 7,
+          "phases": [],
+          "say": "This ladder is held. Own the current rung before adding load."
+        }
+      ],
+      "gym": "Barbell or dumbbell RDL. 3-4 x 6-8. Flat back, bar close to the legs.",
+      "home": "Flat-band RDL, band under both feet. 3 x 12-15.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
+      ],
+      "progressionPattern": "hinge",
+      "ladder": [
+        "rdl_light",
+        "rdl"
+      ],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "hip_thrust",
+      "name": "Hip Thrust",
+      "muscles": [
+        "glutes",
+        "hamstrings"
+      ],
+      "pattern": "hinge",
+      "group": "hinge",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Barbell hip thrust. 3 x 8-12. Full lockout, ribs down.",
+      "home": "Band hip thrust, shoulders on a couch. 3 x 15-20.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "loop_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "glute_bridge",
+      "name": "Glute Bridge",
+      "muscles": [
+        "glutes",
+        "hamstrings"
+      ],
+      "pattern": "hinge",
+      "group": "hinge",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Floor glute bridge. 3 x 15. Pause 1 s at the top.",
+      "home": "Same. Add a march at the top when it gets easy.",
+      "prehabFor": [],
+      "loadGym": "bodyweight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "goblet_squat",
+      "name": "Goblet Squat",
+      "muscles": [
+        "quads",
+        "glutes"
+      ],
+      "pattern": "squat",
+      "group": "squat",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Dumbbell goblet squat. 3 x 8-12. Elbows inside knees, chest up.",
+      "home": "Same with a dumbbell. 3 x 12-15.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "dumbbells"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "split_squat",
+      "name": "Split Squat",
+      "muscles": [
+        "quads",
+        "glutes"
+      ],
+      "pattern": "squat",
+      "group": "squat",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Dumbbell split squat. 3 x 8/leg. Back knee to just above the floor.",
+      "home": "Bodyweight or dumbbell split squat. 3 x 12/leg.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "dumbbells"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "reverse_lunge",
+      "name": "Reverse Lunge",
+      "muscles": [
+        "quads",
+        "glutes",
+        "balance"
+      ],
+      "pattern": "squat",
+      "group": "squat",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Dumbbell reverse lunge. 3 x 8/leg.",
+      "home": "Bodyweight reverse lunge. 3 x 12/leg.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "step_up",
+      "name": "Step-Up",
+      "muscles": [
+        "quads",
+        "glutes"
+      ],
+      "pattern": "squat",
+      "group": "squat",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Dumbbell step-up to a knee-height box. 3 x 8/leg.",
+      "home": "Step-up onto a sturdy stair or bench. 3 x 12/leg.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "leg_press",
+      "name": "Leg Press",
+      "muscles": [
+        "quads",
+        "glutes"
+      ],
+      "pattern": "squat",
+      "group": "squat",
+      "plannable": false,
+      "caution": "",
+      "advisories": [],
+      "gym": "Machine leg press. 3 x 10-12.",
+      "home": "",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": "Gym-only, for logging a session you chose. Never scheduled automatically."
+    },
+    {
+      "id": "incline_push_up",
+      "name": "Incline Push-Up",
+      "muscles": [
+        "chest",
+        "front_delts",
+        "triceps"
+      ],
+      "pattern": "push",
+      "group": "push",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Hands on a bench or bar. 3 x 10-15. Body in one straight line.",
+      "home": "Hands on a counter or sturdy table. 3 x 10-15.",
+      "prehabFor": [],
+      "loadGym": "bodyweight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "push_up",
+      "name": "Push-Up",
+      "muscles": [
+        "chest",
+        "front_delts",
+        "triceps",
+        "core"
+      ],
+      "pattern": "push",
+      "group": "push",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Floor push-up. 3 x 8-15. Elbows about 45 degrees from the body.",
+      "home": "Same.",
+      "prehabFor": [],
+      "loadGym": "bodyweight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "push_up",
+      "ladder": [
+        "incline_push_up",
+        "push_up"
+      ],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "db_bench_press",
+      "name": "Dumbbell Bench Press",
+      "muscles": [
+        "chest",
+        "front_delts",
+        "triceps"
+      ],
+      "pattern": "push",
+      "group": "push",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Flat dumbbell press. 3 x 8-10. Shoulder blades pinned back.",
+      "home": "Floor press with dumbbells. 3 x 10-12.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "dumbbells"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "overhead_press",
+      "name": "Overhead Press",
+      "muscles": [
+        "front_delts",
+        "lateral_delts",
+        "triceps"
+      ],
+      "pattern": "push",
+      "group": "push",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Standing dumbbell or barbell press. 3 x 6-10. Ribs down, glutes tight.",
+      "home": "Standing dumbbell press. 3 x 10-12.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "dumbbells"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "pullup",
+      "name": "Pull-Up",
+      "muscles": [
+        "lats",
+        "biceps",
+        "mid_back"
+      ],
+      "pattern": "pull",
+      "group": "pull",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Pull-up or assisted pull-up. 3 x 5-8. Full hang to chin over bar.",
+      "home": "Pull-up bar; use slow negatives if full reps are not there yet.",
+      "prehabFor": [],
+      "loadGym": "bodyweight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "pullup_bar"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "db_row",
+      "name": "One-Arm Dumbbell Row",
+      "muscles": [
+        "lats",
+        "mid_back",
+        "rear_delts",
+        "biceps"
+      ],
+      "pattern": "pull",
+      "group": "pull",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Hand and knee on a bench. 3 x 8-12/side. Pull to the hip.",
+      "home": "Same with a dumbbell and a chair. 3 x 12/side.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "dumbbells"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "lat_pulldown",
+      "name": "Lat Pulldown",
+      "muscles": [
+        "lats",
+        "biceps"
+      ],
+      "pattern": "pull",
+      "group": "pull",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Cable pulldown. 3 x 10-12. Pull the bar to the upper chest.",
+      "home": "Band pulldown, band anchored high. 3 x 15.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "face_pull",
+      "name": "Face Pull",
+      "muscles": [
+        "rear_delts",
+        "mid_back",
+        "rotator_cuff"
+      ],
+      "pattern": "pull",
+      "group": "pull",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Cable face pull with rope. 3 x 12-15. Elbows high.",
+      "home": "Band face pull, band anchored at face height. 3 x 15-20.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "farmer_carry",
+      "name": "Farmer Carry",
+      "muscles": [
+        "grip",
+        "traps",
+        "core"
+      ],
+      "pattern": "carry",
+      "group": "carry",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Heavy dumbbells. 3 x 30-40 m. Tall posture, slow steps.",
+      "home": "Same with dumbbells, walk the hallway.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "dumbbells"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "plank",
+      "name": "Plank",
+      "muscles": [
+        "core",
+        "deep_core"
+      ],
+      "pattern": "core",
+      "group": "core",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Forearm plank. 3 x 30-45 s. Squeeze glutes, ribs down.",
+      "home": "Same.",
+      "prehabFor": [],
+      "loadGym": "bodyweight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "isometric_hold",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "side_plank",
+      "name": "Side Plank",
+      "muscles": [
+        "obliques",
+        "glute_medius"
+      ],
+      "pattern": "core",
+      "group": "core",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Forearm side plank. 3 x 20-30 s/side.",
+      "home": "Same.",
+      "prehabFor": [],
+      "loadGym": "bodyweight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "dead_bug",
+      "name": "Dead Bug",
+      "muscles": [
+        "deep_core",
+        "rectus_abdominis"
+      ],
+      "pattern": "core",
+      "group": "core",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "On your back, opposite arm and leg lower slowly. 3 x 8/side.",
+      "home": "Same.",
+      "prehabFor": [],
+      "loadGym": "bodyweight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "bird_dog",
+      "name": "Bird Dog",
+      "muscles": [
+        "spinal_erectors",
+        "glutes",
+        "deep_core"
+      ],
+      "pattern": "core",
+      "group": "core",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "On hands and knees, reach opposite arm and leg. 3 x 8/side, 2 s hold.",
+      "home": "Same.",
+      "prehabFor": [],
+      "loadGym": "bodyweight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "pallof_press",
+      "name": "Pallof Press",
+      "muscles": [
+        "obliques",
+        "core"
+      ],
+      "pattern": "core",
+      "group": "core",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Cable anti-rotation press. 3 x 10/side.",
+      "home": "Band anchored at chest height. 3 x 12/side.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "band_external_rotation",
+      "name": "Band External Rotation",
+      "muscles": [
+        "infraspinatus",
+        "teres_minor"
+      ],
+      "pattern": "prehab",
+      "group": "shoulder_health",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Elbow at your side, rotate the forearm out against a band. 2 x 15/side.",
+      "home": "Same.",
+      "prehabFor": [],
+      "loadGym": "band",
+      "loadHome": "band",
+      "homeEquipment": [
+        "flat_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "band_pull_apart",
+      "name": "Band Pull-Apart",
+      "muscles": [
+        "rear_delts",
+        "mid_back",
+        "lower_traps"
+      ],
+      "pattern": "prehab",
+      "group": "shoulder_health",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Arms straight, pull the band apart to chest. 2 x 15-20.",
+      "home": "Same.",
+      "prehabFor": [],
+      "loadGym": "band",
+      "loadHome": "band",
+      "homeEquipment": [
+        "loop_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "wall_slide",
+      "name": "Wall Slide",
+      "muscles": [
+        "serratus",
+        "lower_traps"
+      ],
+      "pattern": "prehab",
+      "group": "shoulder_health",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Forearms on the wall, slide up while keeping ribs down. 2 x 10.",
+      "home": "Same.",
+      "prehabFor": [],
+      "loadGym": "bodyweight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "db_curl",
+      "name": "Dumbbell Curl",
+      "muscles": [
+        "biceps",
+        "grip"
+      ],
+      "pattern": "isolation",
+      "group": "arms",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Standing curl. 3 x 10-12. No swinging.",
+      "home": "Same with dumbbells.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "dumbbells"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "triceps_extension",
+      "name": "Overhead Triceps Extension",
+      "muscles": [
+        "triceps"
+      ],
+      "pattern": "isolation",
+      "group": "arms",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "One dumbbell overhead, both hands. 3 x 10-12.",
+      "home": "Same.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "dumbbells"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "lateral_raise",
+      "name": "Lateral Raise",
+      "muscles": [
+        "lateral_delts"
+      ],
+      "pattern": "isolation",
+      "group": "arms",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Light dumbbells to shoulder height. 3 x 12-15.",
+      "home": "Same.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "weight",
+      "homeEquipment": [
+        "dumbbells"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "calf_raise",
+      "name": "Calf Raise",
+      "muscles": [
+        "calves"
+      ],
+      "pattern": "calf",
+      "group": "legs_accessory",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Standing calf raise on a step, dumbbell in hand. 3 x 12-15. Full stretch at the bottom.",
+      "home": "Single-leg calf raise on a stair. 3 x 12/leg.",
+      "prehabFor": [],
+      "loadGym": "weight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "tib_raise",
+      "name": "Tibialis Raise",
+      "muscles": [
+        "tibialis"
+      ],
+      "pattern": "calf",
+      "group": "legs_accessory",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Back against a wall, lift your toes. 2 x 15-20.",
+      "home": "Same.",
+      "prehabFor": [],
+      "loadGym": "bodyweight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "hip_abduction",
+      "name": "Banded Hip Abduction",
+      "muscles": [
+        "glute_medius"
+      ],
+      "pattern": "isolation",
+      "group": "legs_accessory",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Loop band above the knees, side-lying or seated. 2 x 15/side.",
+      "home": "Same.",
+      "prehabFor": [],
+      "loadGym": "band",
+      "loadHome": "band",
+      "homeEquipment": [
+        "loop_band"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "cat_camel",
+      "name": "Cat-Camel",
+      "muscles": [],
+      "pattern": "mobility",
+      "group": "mobility",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "On hands and knees, slowly round and arch the back. 8-10 reps.",
+      "home": "Same.",
+      "prehabFor": [],
+      "loadGym": "bodyweight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "hip_flexor_stretch",
+      "name": "Half-Kneeling Hip Flexor Stretch",
+      "muscles": [],
+      "pattern": "mobility",
+      "group": "mobility",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Half-kneeling, squeeze the back glute and shift forward. 30 s/side.",
+      "home": "Same.",
+      "prehabFor": [],
+      "loadGym": "bodyweight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "thoracic_rotation",
+      "name": "Open Book Rotation",
+      "muscles": [],
+      "pattern": "mobility",
+      "group": "mobility",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Side-lying, rotate the top arm open. 8/side.",
+      "home": "Same.",
+      "prehabFor": [],
+      "loadGym": "bodyweight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "chin_tuck",
+      "name": "Chin Tuck",
+      "muscles": [
+        "neck"
+      ],
+      "pattern": "mobility",
+      "group": "mobility",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Seated tall, draw the chin straight back. 10 x 5 s.",
+      "home": "Same.",
+      "prehabFor": [],
+      "loadGym": "bodyweight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "ankle_rocks",
+      "name": "Ankle Rocks",
+      "muscles": [],
+      "pattern": "mobility",
+      "group": "mobility",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Knee-to-wall ankle rocks. 10/side.",
+      "home": "Same.",
+      "prehabFor": [],
+      "loadGym": "bodyweight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "foam_roll",
+      "name": "Foam Roll",
+      "muscles": [],
+      "pattern": "mobility",
+      "group": "mobility",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "Upper back, quads, calves. 30-60 s each, easy pressure.",
+      "home": "Same.",
+      "prehabFor": [],
+      "loadGym": "bodyweight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "foam_roller"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "pulse_raiser",
+      "name": "Pulse Raiser",
+      "muscles": [],
+      "pattern": "warmup",
+      "group": "warmup_cooldown",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "5 minutes easy bike, rower or brisk walk.",
+      "home": "5 minutes marching, jumping jacks or skipping.",
+      "prehabFor": [],
+      "loadGym": "bodyweight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "cooldown_stretch",
+      "name": "Cool-Down Stretch",
+      "muscles": [],
+      "pattern": "cooldown",
+      "group": "warmup_cooldown",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "5 minutes of easy stretching for whatever you trained.",
+      "home": "Same.",
+      "prehabFor": [],
+      "loadGym": "bodyweight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "zone2_cardio",
+      "name": "Easy Cardio (Zone 2)",
+      "muscles": [
+        "cardiovascular"
+      ],
+      "pattern": "cardio",
+      "group": "cardio",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "30-45 minutes bike, rower or incline walk at a pace where you can still talk.",
+      "home": "Brisk walk or easy jog, same effort.",
+      "prehabFor": [],
+      "loadGym": "bodyweight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    },
+    {
+      "id": "daily_walk",
+      "name": "Daily Walk",
+      "muscles": [
+        "cardiovascular"
+      ],
+      "pattern": "cardio",
+      "group": "cardio",
+      "plannable": true,
+      "caution": "",
+      "advisories": [],
+      "gym": "20-30 minute walk.",
+      "home": "Same, outdoors.",
+      "prehabFor": [],
+      "loadGym": "bodyweight",
+      "loadHome": "bodyweight",
+      "homeEquipment": [
+        "bodyweight"
+      ],
+      "progressionPattern": "",
+      "ladder": [],
+      "perDay": 0,
+      "perWeek": 0,
+      "notes": ""
+    }
+  ],
+  "groups": [
+    {
+      "id": "hinge",
+      "label": "Hinge / posterior chain"
+    },
+    {
+      "id": "squat",
+      "label": "Squat / lunge"
+    },
+    {
+      "id": "push",
+      "label": "Push"
+    },
+    {
+      "id": "pull",
+      "label": "Pull"
+    },
+    {
+      "id": "carry",
+      "label": "Carry / grip"
+    },
+    {
+      "id": "core",
+      "label": "Core"
+    },
+    {
+      "id": "shoulder_health",
+      "label": "Shoulder health"
+    },
+    {
+      "id": "arms",
+      "label": "Arms & shoulders accessory"
+    },
+    {
+      "id": "legs_accessory",
+      "label": "Leg accessory"
+    },
+    {
+      "id": "mobility",
+      "label": "Mobility"
+    },
+    {
+      "id": "warmup_cooldown",
+      "label": "Warm-up & cool-down"
+    },
+    {
+      "id": "cardio",
+      "label": "Cardio"
+    }
+  ],
+  "progressionPatterns": [
+    {
+      "id": "hinge",
+      "advanceSessions": 3,
+      "advanceMinReps": 8,
+      "advanceMaxPain": "mild",
+      "regressMissedSessions": 2,
+      "regressPainfulSessions": 1
+    },
+    {
+      "id": "push_up",
+      "advanceSessions": 3,
+      "advanceMinReps": 10,
+      "advanceMaxPain": "mild",
+      "regressMissedSessions": 2,
+      "regressPainfulSessions": 1
+    },
+    {
+      "id": "isometric_hold",
+      "advanceSessions": 3,
+      "advanceMinReps": null,
+      "advanceMaxPain": "mild",
+      "regressMissedSessions": null,
+      "regressPainfulSessions": 1
+    }
+  ],
+  "equipment": [
+    {
+      "id": "bodyweight",
+      "name": "Bodyweight, floor and furniture"
+    },
+    {
+      "id": "dumbbells",
+      "name": "Adjustable dumbbells"
+    },
+    {
+      "id": "loop_band",
+      "name": "Resistance loop bands"
+    },
+    {
+      "id": "flat_band",
+      "name": "Flat resistance bands with handles"
+    },
+    {
+      "id": "pullup_bar",
+      "name": "Pull-up bar"
+    },
+    {
+      "id": "foam_roller",
+      "name": "Foam roller"
+    }
+  ],
+  "classes": [
+    {
+      "id": "group_strength",
+      "name": "Group Strength Class",
+      "room": "Studio",
+      "kind": "class",
+      "muscles": [
+        "glutes",
+        "quads",
+        "hamstrings",
+        "core",
+        "chest",
+        "mid_back"
+      ],
+      "note": "Full-body weighted circuit."
+    },
+    {
+      "id": "yoga_flow",
+      "name": "Yoga Flow",
+      "room": "Studio",
+      "kind": "mobility",
+      "muscles": [],
+      "note": "Easy mobility class. Counts as recovery, not training."
+    }
+  ],
+  "supplements": [
+    {
+      "id": "creatine",
+      "name": "Creatine Monohydrate",
+      "dose": "3-5 g",
+      "timing": "Any time, every day",
+      "solubility": "water",
+      "withFood": false,
+      "frequency": "daily",
+      "perWeek": 0,
+      "daySlot": "morning",
+      "rationale": "Well-studied support for strength training. Timing does not matter; daily consistency does.",
+      "owned": true,
+      "standby": false,
+      "portable": true,
+      "evidence": "strong",
+      "sources": [
+        "ISSN position stand: safety and efficacy of creatine supplementation (2017) — https://jissn.biomedcentral.com/articles/10.1186/s12970-017-0173-z"
+      ],
+      "product": "Any plain creatine monohydrate powder",
+      "take": "1 scoop",
+      "cautions": [
+        "Take with water. Check with a doctor first if you have any medical condition."
+      ],
+      "provides": {},
+      "course": []
+    },
+    {
+      "id": "protein_powder",
+      "name": "Protein Powder",
+      "dose": "20-30 g protein",
+      "timing": "After training, or whenever food falls short of the protein target",
+      "solubility": "water",
+      "withFood": false,
+      "frequency": "training_days",
+      "perWeek": 0,
+      "daySlot": "post_workout",
+      "rationale": "A convenience food for reaching the daily protein target, not a requirement.",
+      "owned": true,
+      "standby": false,
+      "portable": true,
+      "evidence": "moderate",
+      "sources": [
+        "ISSN position stand: protein and exercise (2017) — https://jissn.biomedcentral.com/articles/10.1186/s12970-017-0177-8"
+      ],
+      "product": "Any whey or plant protein powder",
+      "take": "1 scoop",
+      "cautions": [],
+      "provides": {},
+      "course": []
+    }
+  ],
+  "nutrition": {
+    "targets": {
+      "kcal": 2200,
+      "proteinG": 150,
+      "carbsG": 230,
+      "fatG": 70,
+      "notes": "Placeholder targets. Set your own with a professional or your own research. Spread protein across the day; adjust calories by the 2-3 week body-weight trend.",
+      "nutrients": {
+        "kcal": 2200,
+        "macros": {
+          "protein": 150,
+          "carbs": 230,
+          "fat": 70
+        },
+        "micros": {
+          "calcium_mg": 1000
+        }
+      }
+    },
+    "micronutrients": [
+      {
+        "id": "calcium_mg",
+        "label": "Calcium",
+        "unit": "mg",
+        "target": 1000,
+        "ceiling": null,
+        "note": "Example target. Food sources: dairy, fortified plant milk, leafy greens."
+      }
+    ],
+    "templates": [
+      {
+        "slot": "breakfast",
+        "name": "Eggs + Oats",
+        "items": [
+          "3 eggs",
+          "1/2 cup oats cooked in milk",
+          "berries"
+        ],
+        "tags": [],
+        "method": "",
+        "proteinG": 30,
+        "kcal": 520,
+        "nutrients": {
+          "kcal": 520,
+          "macros": {
+            "protein": 30,
+            "carbs": 50,
+            "fat": 22
+          },
+          "micros": {
+            "calcium_mg": 300
+          }
+        }
+      },
+      {
+        "slot": "lunch",
+        "name": "Chicken + Rice + Veg",
+        "items": [
+          "150 g chicken breast",
+          "1 cup cooked rice",
+          "mixed vegetables",
+          "olive oil"
+        ],
+        "tags": [],
+        "method": "",
+        "proteinG": 45,
+        "kcal": 600,
+        "nutrients": {
+          "kcal": 600,
+          "macros": {
+            "protein": 45,
+            "carbs": 60,
+            "fat": 15
+          },
+          "micros": {
+            "calcium_mg": 60
+          }
+        }
+      },
+      {
+        "slot": "snack",
+        "name": "Greek Yogurt + Fruit",
+        "items": [
+          "200 g Greek yogurt",
+          "1 piece of fruit",
+          "small handful of nuts"
+        ],
+        "tags": [],
+        "method": "",
+        "proteinG": 25,
+        "kcal": 330,
+        "nutrients": {
+          "kcal": 330,
+          "macros": {
+            "protein": 25,
+            "carbs": 30,
+            "fat": 10
+          },
+          "micros": {
+            "calcium_mg": 250
+          }
+        }
+      },
+      {
+        "slot": "dinner",
+        "name": "Fish or Tofu + Potatoes + Veg",
+        "items": [
+          "150 g fish or 200 g firm tofu",
+          "250 g potatoes",
+          "vegetables",
+          "olive oil"
+        ],
+        "tags": [],
+        "method": "",
+        "proteinG": 40,
+        "kcal": 650,
+        "nutrients": {
+          "kcal": 650,
+          "macros": {
+            "protein": 40,
+            "carbs": 60,
+            "fat": 20
+          },
+          "micros": {
+            "calcium_mg": 200
+          }
+        }
+      }
+    ],
+    "week": {
+      "Mon": [
+        {
+          "slot": "breakfast",
+          "name": "Eggs + Oats",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 30,
+          "kcal": 520,
+          "nutrients": {
+            "kcal": 520,
+            "macros": {
+              "protein": 30,
+              "carbs": 50,
+              "fat": 22
+            },
+            "micros": {
+              "calcium_mg": 300
+            }
+          }
+        },
+        {
+          "slot": "lunch",
+          "name": "Chicken + Rice + Veg",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 45,
+          "kcal": 600,
+          "nutrients": {
+            "kcal": 600,
+            "macros": {
+              "protein": 45,
+              "carbs": 60,
+              "fat": 15
+            },
+            "micros": {
+              "calcium_mg": 60
+            }
+          }
+        },
+        {
+          "slot": "snack",
+          "name": "Greek Yogurt + Fruit",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 25,
+          "kcal": 330,
+          "nutrients": {
+            "kcal": 330,
+            "macros": {
+              "protein": 25,
+              "carbs": 30,
+              "fat": 10
+            },
+            "micros": {
+              "calcium_mg": 250
+            }
+          }
+        },
+        {
+          "slot": "dinner",
+          "name": "Fish or Tofu + Potatoes + Veg",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 40,
+          "kcal": 650,
+          "nutrients": {
+            "kcal": 650,
+            "macros": {
+              "protein": 40,
+              "carbs": 60,
+              "fat": 20
+            },
+            "micros": {
+              "calcium_mg": 200
+            }
+          }
+        }
+      ],
+      "Tue": [
+        {
+          "slot": "breakfast",
+          "name": "Eggs + Oats",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 30,
+          "kcal": 520,
+          "nutrients": {
+            "kcal": 520,
+            "macros": {
+              "protein": 30,
+              "carbs": 50,
+              "fat": 22
+            },
+            "micros": {
+              "calcium_mg": 300
+            }
+          }
+        },
+        {
+          "slot": "lunch",
+          "name": "Chicken + Rice + Veg",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 45,
+          "kcal": 600,
+          "nutrients": {
+            "kcal": 600,
+            "macros": {
+              "protein": 45,
+              "carbs": 60,
+              "fat": 15
+            },
+            "micros": {
+              "calcium_mg": 60
+            }
+          }
+        },
+        {
+          "slot": "snack",
+          "name": "Greek Yogurt + Fruit",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 25,
+          "kcal": 330,
+          "nutrients": {
+            "kcal": 330,
+            "macros": {
+              "protein": 25,
+              "carbs": 30,
+              "fat": 10
+            },
+            "micros": {
+              "calcium_mg": 250
+            }
+          }
+        },
+        {
+          "slot": "dinner",
+          "name": "Fish or Tofu + Potatoes + Veg",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 40,
+          "kcal": 650,
+          "nutrients": {
+            "kcal": 650,
+            "macros": {
+              "protein": 40,
+              "carbs": 60,
+              "fat": 20
+            },
+            "micros": {
+              "calcium_mg": 200
+            }
+          }
+        }
+      ],
+      "Wed": [
+        {
+          "slot": "breakfast",
+          "name": "Eggs + Oats",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 30,
+          "kcal": 520,
+          "nutrients": {
+            "kcal": 520,
+            "macros": {
+              "protein": 30,
+              "carbs": 50,
+              "fat": 22
+            },
+            "micros": {
+              "calcium_mg": 300
+            }
+          }
+        },
+        {
+          "slot": "lunch",
+          "name": "Chicken + Rice + Veg",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 45,
+          "kcal": 600,
+          "nutrients": {
+            "kcal": 600,
+            "macros": {
+              "protein": 45,
+              "carbs": 60,
+              "fat": 15
+            },
+            "micros": {
+              "calcium_mg": 60
+            }
+          }
+        },
+        {
+          "slot": "snack",
+          "name": "Greek Yogurt + Fruit",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 25,
+          "kcal": 330,
+          "nutrients": {
+            "kcal": 330,
+            "macros": {
+              "protein": 25,
+              "carbs": 30,
+              "fat": 10
+            },
+            "micros": {
+              "calcium_mg": 250
+            }
+          }
+        },
+        {
+          "slot": "dinner",
+          "name": "Fish or Tofu + Potatoes + Veg",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 40,
+          "kcal": 650,
+          "nutrients": {
+            "kcal": 650,
+            "macros": {
+              "protein": 40,
+              "carbs": 60,
+              "fat": 20
+            },
+            "micros": {
+              "calcium_mg": 200
+            }
+          }
+        }
+      ],
+      "Thu": [
+        {
+          "slot": "breakfast",
+          "name": "Eggs + Oats",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 30,
+          "kcal": 520,
+          "nutrients": {
+            "kcal": 520,
+            "macros": {
+              "protein": 30,
+              "carbs": 50,
+              "fat": 22
+            },
+            "micros": {
+              "calcium_mg": 300
+            }
+          }
+        },
+        {
+          "slot": "lunch",
+          "name": "Chicken + Rice + Veg",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 45,
+          "kcal": 600,
+          "nutrients": {
+            "kcal": 600,
+            "macros": {
+              "protein": 45,
+              "carbs": 60,
+              "fat": 15
+            },
+            "micros": {
+              "calcium_mg": 60
+            }
+          }
+        },
+        {
+          "slot": "snack",
+          "name": "Greek Yogurt + Fruit",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 25,
+          "kcal": 330,
+          "nutrients": {
+            "kcal": 330,
+            "macros": {
+              "protein": 25,
+              "carbs": 30,
+              "fat": 10
+            },
+            "micros": {
+              "calcium_mg": 250
+            }
+          }
+        },
+        {
+          "slot": "dinner",
+          "name": "Fish or Tofu + Potatoes + Veg",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 40,
+          "kcal": 650,
+          "nutrients": {
+            "kcal": 650,
+            "macros": {
+              "protein": 40,
+              "carbs": 60,
+              "fat": 20
+            },
+            "micros": {
+              "calcium_mg": 200
+            }
+          }
+        }
+      ],
+      "Fri": [
+        {
+          "slot": "breakfast",
+          "name": "Eggs + Oats",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 30,
+          "kcal": 520,
+          "nutrients": {
+            "kcal": 520,
+            "macros": {
+              "protein": 30,
+              "carbs": 50,
+              "fat": 22
+            },
+            "micros": {
+              "calcium_mg": 300
+            }
+          }
+        },
+        {
+          "slot": "lunch",
+          "name": "Chicken + Rice + Veg",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 45,
+          "kcal": 600,
+          "nutrients": {
+            "kcal": 600,
+            "macros": {
+              "protein": 45,
+              "carbs": 60,
+              "fat": 15
+            },
+            "micros": {
+              "calcium_mg": 60
+            }
+          }
+        },
+        {
+          "slot": "snack",
+          "name": "Greek Yogurt + Fruit",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 25,
+          "kcal": 330,
+          "nutrients": {
+            "kcal": 330,
+            "macros": {
+              "protein": 25,
+              "carbs": 30,
+              "fat": 10
+            },
+            "micros": {
+              "calcium_mg": 250
+            }
+          }
+        },
+        {
+          "slot": "dinner",
+          "name": "Fish or Tofu + Potatoes + Veg",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 40,
+          "kcal": 650,
+          "nutrients": {
+            "kcal": 650,
+            "macros": {
+              "protein": 40,
+              "carbs": 60,
+              "fat": 20
+            },
+            "micros": {
+              "calcium_mg": 200
+            }
+          }
+        }
+      ],
+      "Sat": [
+        {
+          "slot": "breakfast",
+          "name": "Eggs + Oats",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 30,
+          "kcal": 520,
+          "nutrients": {
+            "kcal": 520,
+            "macros": {
+              "protein": 30,
+              "carbs": 50,
+              "fat": 22
+            },
+            "micros": {
+              "calcium_mg": 300
+            }
+          }
+        },
+        {
+          "slot": "lunch",
+          "name": "Chicken + Rice + Veg",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 45,
+          "kcal": 600,
+          "nutrients": {
+            "kcal": 600,
+            "macros": {
+              "protein": 45,
+              "carbs": 60,
+              "fat": 15
+            },
+            "micros": {
+              "calcium_mg": 60
+            }
+          }
+        },
+        {
+          "slot": "snack",
+          "name": "Greek Yogurt + Fruit",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 25,
+          "kcal": 330,
+          "nutrients": {
+            "kcal": 330,
+            "macros": {
+              "protein": 25,
+              "carbs": 30,
+              "fat": 10
+            },
+            "micros": {
+              "calcium_mg": 250
+            }
+          }
+        },
+        {
+          "slot": "dinner",
+          "name": "Fish or Tofu + Potatoes + Veg",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 40,
+          "kcal": 650,
+          "nutrients": {
+            "kcal": 650,
+            "macros": {
+              "protein": 40,
+              "carbs": 60,
+              "fat": 20
+            },
+            "micros": {
+              "calcium_mg": 200
+            }
+          }
+        }
+      ],
+      "Sun": [
+        {
+          "slot": "breakfast",
+          "name": "Eggs + Oats",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 30,
+          "kcal": 520,
+          "nutrients": {
+            "kcal": 520,
+            "macros": {
+              "protein": 30,
+              "carbs": 50,
+              "fat": 22
+            },
+            "micros": {
+              "calcium_mg": 300
+            }
+          }
+        },
+        {
+          "slot": "lunch",
+          "name": "Chicken + Rice + Veg",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 45,
+          "kcal": 600,
+          "nutrients": {
+            "kcal": 600,
+            "macros": {
+              "protein": 45,
+              "carbs": 60,
+              "fat": 15
+            },
+            "micros": {
+              "calcium_mg": 60
+            }
+          }
+        },
+        {
+          "slot": "snack",
+          "name": "Greek Yogurt + Fruit",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 25,
+          "kcal": 330,
+          "nutrients": {
+            "kcal": 330,
+            "macros": {
+              "protein": 25,
+              "carbs": 30,
+              "fat": 10
+            },
+            "micros": {
+              "calcium_mg": 250
+            }
+          }
+        },
+        {
+          "slot": "dinner",
+          "name": "Fish or Tofu + Potatoes + Veg",
+          "items": [],
+          "tags": [],
+          "method": "",
+          "proteinG": 40,
+          "kcal": 650,
+          "nutrients": {
+            "kcal": 650,
+            "macros": {
+              "protein": 40,
+              "carbs": 60,
+              "fat": 20
+            },
+            "micros": {
+              "calcium_mg": 200
+            }
+          }
+        }
+      ]
+    },
+    "alternates": [
+      {
+        "slot": "breakfast",
+        "name": "Cottage Cheese + Berries",
+        "items": [
+          "250 g cottage cheese",
+          "handful of berries",
+          "1 tbsp seeds"
+        ],
+        "tags": [
+          "quick",
+          "no-cook",
+          "vegetarian"
+        ],
+        "method": "",
+        "proteinG": 32,
+        "kcal": 400,
+        "nutrients": {
+          "kcal": 400,
+          "macros": {
+            "protein": 32,
+            "carbs": 30,
+            "fat": 14
+          },
+          "micros": {
+            "calcium_mg": 250
+          }
+        }
+      },
+      {
+        "slot": "lunch",
+        "name": "Tuna or Bean Wrap",
+        "items": [
+          "1 tortilla",
+          "1 can tuna or 1 cup beans",
+          "salad",
+          "yogurt dressing"
+        ],
+        "tags": [
+          "quick",
+          "no-cook"
+        ],
+        "method": "Mix the filling, wrap, eat.",
+        "proteinG": 38,
+        "kcal": 520,
+        "nutrients": {
+          "kcal": 520,
+          "macros": {
+            "protein": 38,
+            "carbs": 50,
+            "fat": 12
+          },
+          "micros": {
+            "calcium_mg": 120
+          }
+        }
+      }
+    ],
+    "swaps": {
+      "eating_out": [
+        "Burrito bowl - double protein, light on cheese",
+        "Grilled chicken or fish with salad and a starch side",
+        "Poke bowl - extra protein, rice"
+      ],
+      "protein": [
+        "Chicken, turkey, fish, lean beef",
+        "Eggs, Greek yogurt, cottage cheese",
+        "Tofu, tempeh, lentils, beans"
+      ],
+      "carbs": [
+        "Rice, potatoes, oats, whole-grain bread, pasta, fruit"
+      ]
+    }
+  },
+  "dayShape": {
+    "wakeDefault": "07:00",
+    "bedTarget": "23:00",
+    "work": {
+      "commuteMinutes": 0,
+      "shifts": []
+    },
+    "events": [
+      {
+        "id": "breakfast",
+        "kind": "meal",
+        "anchor": "wake",
+        "offset": 45,
+        "ref": "breakfast",
+        "slot": "",
+        "title": "",
+        "exercises": [],
+        "muscles": [],
+        "days": [],
+        "optional": false,
+        "earliest": "",
+        "latest": "10:30",
+        "gap": 0,
+        "avoidClass": 0,
+        "note": ""
+      },
+      {
+        "id": "morning_supps",
+        "kind": "supplement",
+        "anchor": "wake",
+        "offset": 50,
+        "ref": "",
+        "slot": "morning",
+        "title": "",
+        "exercises": [],
+        "muscles": [],
+        "days": [],
+        "optional": false,
+        "earliest": "",
+        "latest": "10:35",
+        "gap": 0,
+        "avoidClass": 0,
+        "note": ""
+      },
+      {
+        "id": "morning_mobility",
+        "kind": "routine",
+        "anchor": "wake",
+        "offset": 60,
+        "ref": "",
+        "slot": "",
+        "title": "Morning Mobility",
+        "exercises": [
+          "cat_camel",
+          "hip_flexor_stretch",
+          "thoracic_rotation"
+        ],
+        "muscles": [
+          "spinal_erectors",
+          "mid_back",
+          "hip_flexors"
+        ],
+        "days": [],
+        "optional": false,
+        "earliest": "",
+        "latest": "",
+        "gap": 0,
+        "avoidClass": 0,
+        "note": "About 5 minutes. Gentle, nothing loaded."
+      },
+      {
+        "id": "home_session",
+        "kind": "session",
+        "anchor": "wake",
+        "offset": 120,
+        "ref": "",
+        "slot": "",
+        "title": "",
+        "exercises": [],
+        "muscles": [],
+        "days": [],
+        "optional": false,
+        "earliest": "07:30",
+        "latest": "",
+        "gap": 0,
+        "avoidClass": 0,
+        "note": "Training session, when the day has no booked class."
+      },
+      {
+        "id": "lunch",
+        "kind": "meal",
+        "anchor": "wake",
+        "offset": 330,
+        "ref": "lunch",
+        "slot": "",
+        "title": "",
+        "exercises": [],
+        "muscles": [],
+        "days": [],
+        "optional": false,
+        "earliest": "11:30",
+        "latest": "14:00",
+        "gap": 0,
+        "avoidClass": 60,
+        "note": ""
+      },
+      {
+        "id": "daily_walk",
+        "kind": "routine",
+        "anchor": "wake",
+        "offset": 380,
+        "ref": "",
+        "slot": "",
+        "title": "Walk",
+        "exercises": [
+          "daily_walk"
+        ],
+        "muscles": [],
+        "days": [],
+        "optional": false,
+        "earliest": "12:00",
+        "latest": "15:00",
+        "gap": 0,
+        "avoidClass": 0,
+        "note": "20-30 minutes, ideally after lunch."
+      },
+      {
+        "id": "post_workout_supps",
+        "kind": "supplement",
+        "anchor": "class",
+        "offset": 40,
+        "ref": "",
+        "slot": "post_workout",
+        "title": "",
+        "exercises": [],
+        "muscles": [],
+        "days": [],
+        "optional": false,
+        "earliest": "",
+        "latest": "",
+        "gap": 0,
+        "avoidClass": 0,
+        "note": ""
+      },
+      {
+        "id": "snack",
+        "kind": "meal",
+        "anchor": "wake",
+        "offset": 540,
+        "ref": "snack",
+        "slot": "",
+        "title": "",
+        "exercises": [],
+        "muscles": [],
+        "days": [],
+        "optional": false,
+        "earliest": "15:00",
+        "latest": "16:30",
+        "gap": 0,
+        "avoidClass": 0,
+        "note": ""
+      },
+      {
+        "id": "dinner",
+        "kind": "meal",
+        "anchor": "bed",
+        "offset": -300,
+        "ref": "dinner",
+        "slot": "",
+        "title": "",
+        "exercises": [],
+        "muscles": [],
+        "days": [],
+        "optional": false,
+        "earliest": "18:00",
+        "latest": "20:30",
+        "gap": 0,
+        "avoidClass": 0,
+        "note": ""
+      },
+      {
+        "id": "foam_roll_evening",
+        "kind": "routine",
+        "anchor": "bed",
+        "offset": -150,
+        "ref": "",
+        "slot": "",
+        "title": "Foam Roll",
+        "exercises": [
+          "foam_roll"
+        ],
+        "muscles": [],
+        "days": [
+          "Tue",
+          "Thu",
+          "Sun"
+        ],
+        "optional": true,
+        "earliest": "",
+        "latest": "",
+        "gap": 0,
+        "avoidClass": 0,
+        "note": "5-10 minutes, easy pressure."
+      },
+      {
+        "id": "winddown",
+        "kind": "winddown",
+        "anchor": "bed",
+        "offset": -30,
+        "ref": "",
+        "slot": "",
+        "title": "",
+        "exercises": [],
+        "muscles": [],
+        "days": [],
+        "optional": false,
+        "earliest": "",
+        "latest": "",
+        "gap": 0,
+        "avoidClass": 0,
+        "note": "Wind down. Tap when you actually go to sleep."
+      },
+      {
+        "id": "sleep",
+        "kind": "sleep",
+        "anchor": "bed",
+        "offset": 0,
+        "ref": "",
+        "slot": "",
+        "title": "",
+        "exercises": [],
+        "muscles": [],
+        "days": [],
+        "optional": false,
+        "earliest": "",
+        "latest": "",
+        "gap": 0,
+        "avoidClass": 0,
+        "note": ""
+      }
+    ]
+  },
+  "body": {
+    "ignore": [
+      "balance",
+      "cardiovascular"
+    ],
+    "groups": [
+      {
+        "id": "chest",
+        "name": "Chest",
+        "side": "front",
+        "members": [
+          "chest"
+        ],
+        "recoveryHours": 48,
+        "parent": ""
+      },
+      {
+        "id": "front_delts",
+        "name": "Front Delts",
+        "side": "front",
+        "members": [
+          "front_delts"
+        ],
+        "recoveryHours": 48,
+        "parent": ""
+      },
+      {
+        "id": "lateral_delts",
+        "name": "Lateral Delts",
+        "side": "front",
+        "members": [
+          "lateral_delts"
+        ],
+        "recoveryHours": 48,
+        "parent": ""
+      },
+      {
+        "id": "biceps",
+        "name": "Biceps",
+        "side": "front",
+        "members": [
+          "biceps"
+        ],
+        "recoveryHours": 36,
+        "parent": ""
+      },
+      {
+        "id": "forearms",
+        "name": "Forearms / Grip",
+        "side": "front",
+        "members": [
+          "grip"
+        ],
+        "recoveryHours": 24,
+        "parent": ""
+      },
+      {
+        "id": "abs",
+        "name": "Abs",
+        "side": "front",
+        "members": [
+          "core"
+        ],
+        "recoveryHours": 24,
+        "parent": ""
+      },
+      {
+        "id": "rectus_abdominis",
+        "name": "Rectus Abdominis",
+        "side": "front",
+        "members": [
+          "rectus_abdominis"
+        ],
+        "recoveryHours": 24,
+        "parent": "abs"
+      },
+      {
+        "id": "deep_core",
+        "name": "Deep Core",
+        "side": "front",
+        "members": [
+          "deep_core"
+        ],
+        "recoveryHours": 24,
+        "parent": "abs"
+      },
+      {
+        "id": "obliques",
+        "name": "Obliques",
+        "side": "front",
+        "members": [
+          "obliques"
+        ],
+        "recoveryHours": 24,
+        "parent": ""
+      },
+      {
+        "id": "serratus",
+        "name": "Serratus",
+        "side": "front",
+        "members": [
+          "serratus"
+        ],
+        "recoveryHours": 24,
+        "parent": ""
+      },
+      {
+        "id": "hip_flexors",
+        "name": "Hip Flexors",
+        "side": "front",
+        "members": [
+          "hip_flexors"
+        ],
+        "recoveryHours": 36,
+        "parent": ""
+      },
+      {
+        "id": "quads",
+        "name": "Quads",
+        "side": "front",
+        "members": [
+          "quads"
+        ],
+        "recoveryHours": 72,
+        "parent": ""
+      },
+      {
+        "id": "feet",
+        "name": "Feet",
+        "side": "front",
+        "members": [
+          "feet"
+        ],
+        "recoveryHours": 24,
+        "parent": ""
+      },
+      {
+        "id": "tibialis",
+        "name": "Tibialis",
+        "side": "front",
+        "members": [
+          "tibialis"
+        ],
+        "recoveryHours": 24,
+        "parent": ""
+      },
+      {
+        "id": "neck",
+        "name": "Neck",
+        "side": "front",
+        "members": [
+          "neck"
+        ],
+        "recoveryHours": 24,
+        "parent": ""
+      },
+      {
+        "id": "traps",
+        "name": "Traps",
+        "side": "back",
+        "members": [
+          "traps"
+        ],
+        "recoveryHours": 48,
+        "parent": ""
+      },
+      {
+        "id": "lower_traps",
+        "name": "Lower Traps",
+        "side": "back",
+        "members": [
+          "lower_traps"
+        ],
+        "recoveryHours": 48,
+        "parent": "traps"
+      },
+      {
+        "id": "rear_delts",
+        "name": "Rear Delts",
+        "side": "back",
+        "members": [
+          "rear_delts"
+        ],
+        "recoveryHours": 48,
+        "parent": ""
+      },
+      {
+        "id": "rotator_cuff",
+        "name": "Rotator Cuff",
+        "side": "back",
+        "members": [
+          "rotator_cuff"
+        ],
+        "recoveryHours": 24,
+        "parent": ""
+      },
+      {
+        "id": "supraspinatus",
+        "name": "Supraspinatus",
+        "side": "back",
+        "members": [
+          "supraspinatus"
+        ],
+        "recoveryHours": 24,
+        "parent": "rotator_cuff"
+      },
+      {
+        "id": "infraspinatus",
+        "name": "Infraspinatus",
+        "side": "back",
+        "members": [
+          "infraspinatus"
+        ],
+        "recoveryHours": 24,
+        "parent": "rotator_cuff"
+      },
+      {
+        "id": "subscapularis",
+        "name": "Subscapularis",
+        "side": "back",
+        "members": [
+          "subscapularis"
+        ],
+        "recoveryHours": 24,
+        "parent": "rotator_cuff"
+      },
+      {
+        "id": "teres_minor",
+        "name": "Teres Minor",
+        "side": "back",
+        "members": [
+          "teres_minor"
+        ],
+        "recoveryHours": 24,
+        "parent": "rotator_cuff"
+      },
+      {
+        "id": "lats",
+        "name": "Lats",
+        "side": "back",
+        "members": [
+          "lats"
+        ],
+        "recoveryHours": 48,
+        "parent": ""
+      },
+      {
+        "id": "mid_back",
+        "name": "Mid Back",
+        "side": "back",
+        "members": [
+          "mid_back"
+        ],
+        "recoveryHours": 48,
+        "parent": ""
+      },
+      {
+        "id": "triceps",
+        "name": "Triceps",
+        "side": "back",
+        "members": [
+          "triceps"
+        ],
+        "recoveryHours": 36,
+        "parent": ""
+      },
+      {
+        "id": "spinal_erectors",
+        "name": "Lower Back",
+        "side": "back",
+        "members": [
+          "spinal_erectors"
+        ],
+        "recoveryHours": 72,
+        "parent": ""
+      },
+      {
+        "id": "glutes",
+        "name": "Glutes",
+        "side": "back",
+        "members": [
+          "glutes"
+        ],
+        "recoveryHours": 72,
+        "parent": ""
+      },
+      {
+        "id": "glute_medius",
+        "name": "Glute Medius",
+        "side": "back",
+        "members": [
+          "glute_medius"
+        ],
+        "recoveryHours": 48,
+        "parent": "glutes"
+      },
+      {
+        "id": "hamstrings",
+        "name": "Hamstrings",
+        "side": "back",
+        "members": [
+          "hamstrings"
+        ],
+        "recoveryHours": 72,
+        "parent": ""
+      },
+      {
+        "id": "calves",
+        "name": "Calves",
+        "side": "back",
+        "members": [
+          "calves"
+        ],
+        "recoveryHours": 24,
+        "parent": ""
+      }
+    ]
+  },
+  "metrics": {
+    "baseline": {
+      "date": "YYYY-MM-DD",
+      "height": "175 cm",
+      "weight": "75 kg",
+      "waist": "85 cm",
+      "resting_heart_rate": "65 bpm"
+    },
+    "benchmarks": [
+      {
+        "name": "Romanian deadlift",
+        "target": "Bodyweight x 8 with clean form",
+        "exerciseIds": [
+          "rdl"
+        ]
+      },
+      {
+        "name": "Push-ups",
+        "target": "20 strict reps",
+        "exerciseIds": [
+          "push_up"
+        ]
+      },
+      {
+        "name": "Plank",
+        "target": "90 s",
+        "exerciseIds": [
+          "plank"
+        ]
+      },
+      {
+        "name": "Daily steps",
+        "target": "8,000 a day on average",
+        "exerciseIds": []
+      }
+    ],
+    "scans": [],
+    "rmr": null,
+    "calibration": null,
+    "compGoal": null
+  },
+  "recovery": [
+    {
+      "id": "sleep",
+      "name": "Sleep",
+      "frequency": "Nightly, 7-9 h",
+      "timingRule": "Same wake time every day; screens off an hour before bed.",
+      "caution": ""
+    },
+    {
+      "id": "foam_rolling",
+      "name": "Foam Rolling",
+      "frequency": "2-3x/week",
+      "timingRule": "After training or in the evening. 5-10 minutes, easy pressure.",
+      "caution": ""
+    },
+    {
+      "id": "easy_walk",
+      "name": "Easy Walk",
+      "frequency": "Daily",
+      "timingRule": "Any time. A short walk after meals is an easy win.",
+      "caution": ""
+    },
+    {
+      "id": "sauna",
+      "name": "Sauna",
+      "frequency": "Optional, ~1x/week",
+      "timingRule": "After training is fine. 10-20 minutes; drink water after.",
+      "caution": "Skip it if you feel unwell, and check with a doctor first if you have any health concerns."
+    }
+  ],
+  "monthly": {
+    "weeks": [
+      {
+        "week": 1,
+        "focus": "Build the habit: log every session, hit your protein target, protect sleep.",
+        "events": [
+          {
+            "ref": "foam_rolling",
+            "day": "",
+            "count": 2,
+            "note": ""
+          }
+        ]
+      },
+      {
+        "week": 2,
+        "focus": "Add a little load or a rep to the main lifts.",
+        "events": [
+          {
+            "ref": "foam_rolling",
+            "day": "",
+            "count": 2,
+            "note": ""
+          },
+          {
+            "ref": "sauna",
+            "day": "",
+            "count": 1,
+            "note": "Optional, after a session."
+          }
+        ]
+      },
+      {
+        "week": 3,
+        "focus": "Keep progressing; film a set of each main lift and check form.",
+        "events": [
+          {
+            "ref": "foam_rolling",
+            "day": "",
+            "count": 2,
+            "note": ""
+          },
+          {
+            "ref": "easy_walk",
+            "day": "Sun",
+            "count": 1,
+            "note": "A longer walk, 45-60 minutes."
+          }
+        ]
+      },
+      {
+        "week": 4,
+        "focus": "Lighter week if you feel run down; review the month.",
+        "events": [
+          {
+            "ref": "foam_rolling",
+            "day": "",
+            "count": 3,
+            "note": ""
+          }
+        ]
+      }
+    ],
+    "checklist": [
+      "Log body weight and waist measurement; compare to last month",
+      "Re-test one benchmark from metrics.yaml",
+      "Review what to change in next month's plan"
+    ]
+  }
+}

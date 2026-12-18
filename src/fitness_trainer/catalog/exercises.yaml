@@ -1,0 +1,431 @@
+# Example catalog: replace with your own (ideally curated by your own AI assistant from your own records).
+# Movement library. Each plannable exercise has a gym and a home variant so a session is never
+# blocked. load_gym/load_home: weight | band | bodyweight. home_equipment ids come from
+# equipment.yaml. A ladder (easy -> hard ids) lives on its top "anchor" exercise only.
+
+# ---- Hinge ----
+- id: rdl_light
+  name: Romanian Deadlift (Reduced Range)
+  muscles: [hamstrings, glutes, spinal_erectors]
+  pattern: hinge
+  group: hinge
+  gym: "Dumbbell RDL to mid-shin. 3 x 8-10. Flat back, hips back."
+  home: "Dumbbell RDL to mid-shin. 3 x 10-12."
+  home_equipment: [dumbbells]
+  notes: "Easier rung of the RDL ladder."
+- id: rdl
+  name: Romanian Deadlift
+  muscles: [hamstrings, glutes, spinal_erectors]
+  pattern: hinge
+  group: hinge
+  progression_pattern: hinge
+  ladder: [rdl_light, rdl]
+  gym: "Barbell or dumbbell RDL. 3-4 x 6-8. Flat back, bar close to the legs."
+  home: "Flat-band RDL, band under both feet. 3 x 12-15."
+  home_equipment: [flat_band]
+  load_home: band
+  advisories:
+    - when: muscle_hot
+      threshold: 0.6
+      say: "Hamstrings or lower back are still recovering. Keep the load moderate today."
+    - when: ladder_held
+      say: "This ladder is held. Own the current rung before adding load."
+- id: hip_thrust
+  name: Hip Thrust
+  muscles: [glutes, hamstrings]
+  pattern: hinge
+  group: hinge
+  gym: "Barbell hip thrust. 3 x 8-12. Full lockout, ribs down."
+  home: "Band hip thrust, shoulders on a couch. 3 x 15-20."
+  home_equipment: [loop_band]
+  load_home: band
+- id: glute_bridge
+  name: Glute Bridge
+  muscles: [glutes, hamstrings]
+  pattern: hinge
+  group: hinge
+  load_gym: bodyweight
+  load_home: bodyweight
+  gym: "Floor glute bridge. 3 x 15. Pause 1 s at the top."
+  home: "Same. Add a march at the top when it gets easy."
+  home_equipment: [bodyweight]
+
+# ---- Squat / lunge ----
+- id: goblet_squat
+  name: Goblet Squat
+  muscles: [quads, glutes]
+  pattern: squat
+  group: squat
+  gym: "Dumbbell goblet squat. 3 x 8-12. Elbows inside knees, chest up."
+  home: "Same with a dumbbell. 3 x 12-15."
+  home_equipment: [dumbbells]
+- id: split_squat
+  name: Split Squat
+  muscles: [quads, glutes]
+  pattern: squat
+  group: squat
+  gym: "Dumbbell split squat. 3 x 8/leg. Back knee to just above the floor."
+  home: "Bodyweight or dumbbell split squat. 3 x 12/leg."
+  home_equipment: [dumbbells]
+- id: reverse_lunge
+  name: Reverse Lunge
+  muscles: [quads, glutes, balance]
+  pattern: squat
+  group: squat
+  gym: "Dumbbell reverse lunge. 3 x 8/leg."
+  home: "Bodyweight reverse lunge. 3 x 12/leg."
+  home_equipment: [bodyweight]
+  load_home: bodyweight
+- id: step_up
+  name: Step-Up
+  muscles: [quads, glutes]
+  pattern: squat
+  group: squat
+  gym: "Dumbbell step-up to a knee-height box. 3 x 8/leg."
+  home: "Step-up onto a sturdy stair or bench. 3 x 12/leg."
+  home_equipment: [bodyweight]
+  load_home: bodyweight
+- id: leg_press
+  name: Leg Press
+  muscles: [quads, glutes]
+  pattern: squat
+  group: squat
+  plannable: false
+  gym: "Machine leg press. 3 x 10-12."
+  home: ""
+  notes: "Gym-only, for logging a session you chose. Never scheduled automatically."
+
+# ---- Push ----
+- id: incline_push_up
+  name: Incline Push-Up
+  muscles: [chest, front_delts, triceps]
+  pattern: push
+  group: push
+  load_gym: bodyweight
+  load_home: bodyweight
+  gym: "Hands on a bench or bar. 3 x 10-15. Body in one straight line."
+  home: "Hands on a counter or sturdy table. 3 x 10-15."
+  home_equipment: [bodyweight]
+- id: push_up
+  name: Push-Up
+  muscles: [chest, front_delts, triceps, core]
+  pattern: push
+  group: push
+  load_gym: bodyweight
+  load_home: bodyweight
+  progression_pattern: push_up
+  ladder: [incline_push_up, push_up]
+  gym: "Floor push-up. 3 x 8-15. Elbows about 45 degrees from the body."
+  home: "Same."
+  home_equipment: [bodyweight]
+- id: db_bench_press
+  name: Dumbbell Bench Press
+  muscles: [chest, front_delts, triceps]
+  pattern: push
+  group: push
+  gym: "Flat dumbbell press. 3 x 8-10. Shoulder blades pinned back."
+  home: "Floor press with dumbbells. 3 x 10-12."
+  home_equipment: [dumbbells]
+- id: overhead_press
+  name: Overhead Press
+  muscles: [front_delts, lateral_delts, triceps]
+  pattern: push
+  group: push
+  gym: "Standing dumbbell or barbell press. 3 x 6-10. Ribs down, glutes tight."
+  home: "Standing dumbbell press. 3 x 10-12."
+  home_equipment: [dumbbells]
+
+# ---- Pull ----
+- id: pullup
+  name: Pull-Up
+  muscles: [lats, biceps, mid_back]
+  pattern: pull
+  group: pull
+  load_gym: bodyweight
+  load_home: bodyweight
+  gym: "Pull-up or assisted pull-up. 3 x 5-8. Full hang to chin over bar."
+  home: "Pull-up bar; use slow negatives if full reps are not there yet."
+  home_equipment: [pullup_bar]
+- id: db_row
+  name: One-Arm Dumbbell Row
+  muscles: [lats, mid_back, rear_delts, biceps]
+  pattern: pull
+  group: pull
+  gym: "Hand and knee on a bench. 3 x 8-12/side. Pull to the hip."
+  home: "Same with a dumbbell and a chair. 3 x 12/side."
+  home_equipment: [dumbbells]
+- id: lat_pulldown
+  name: Lat Pulldown
+  muscles: [lats, biceps]
+  pattern: pull
+  group: pull
+  gym: "Cable pulldown. 3 x 10-12. Pull the bar to the upper chest."
+  home: "Band pulldown, band anchored high. 3 x 15."
+  home_equipment: [flat_band]
+  load_home: band
+- id: face_pull
+  name: Face Pull
+  muscles: [rear_delts, mid_back, rotator_cuff]
+  pattern: pull
+  group: pull
+  gym: "Cable face pull with rope. 3 x 12-15. Elbows high."
+  home: "Band face pull, band anchored at face height. 3 x 15-20."
+  home_equipment: [flat_band]
+  load_home: band
+
+# ---- Carry ----
+- id: farmer_carry
+  name: Farmer Carry
+  muscles: [grip, traps, core]
+  pattern: carry
+  group: carry
+  gym: "Heavy dumbbells. 3 x 30-40 m. Tall posture, slow steps."
+  home: "Same with dumbbells, walk the hallway."
+  home_equipment: [dumbbells]
+
+# ---- Core ----
+- id: plank
+  name: Plank
+  muscles: [core, deep_core]
+  pattern: core
+  group: core
+  load_gym: bodyweight
+  load_home: bodyweight
+  progression_pattern: isometric_hold
+  gym: "Forearm plank. 3 x 30-45 s. Squeeze glutes, ribs down."
+  home: "Same."
+  home_equipment: [bodyweight]
+- id: side_plank
+  name: Side Plank
+  muscles: [obliques, glute_medius]
+  pattern: core
+  group: core
+  load_gym: bodyweight
+  load_home: bodyweight
+  gym: "Forearm side plank. 3 x 20-30 s/side."
+  home: "Same."
+  home_equipment: [bodyweight]
+- id: dead_bug
+  name: Dead Bug
+  muscles: [deep_core, rectus_abdominis]
+  pattern: core
+  group: core
+  load_gym: bodyweight
+  load_home: bodyweight
+  gym: "On your back, opposite arm and leg lower slowly. 3 x 8/side."
+  home: "Same."
+  home_equipment: [bodyweight]
+- id: bird_dog
+  name: Bird Dog
+  muscles: [spinal_erectors, glutes, deep_core]
+  pattern: core
+  group: core
+  load_gym: bodyweight
+  load_home: bodyweight
+  gym: "On hands and knees, reach opposite arm and leg. 3 x 8/side, 2 s hold."
+  home: "Same."
+  home_equipment: [bodyweight]
+- id: pallof_press
+  name: Pallof Press
+  muscles: [obliques, core]
+  pattern: core
+  group: core
+  gym: "Cable anti-rotation press. 3 x 10/side."
+  home: "Band anchored at chest height. 3 x 12/side."
+  home_equipment: [flat_band]
+  load_home: band
+
+# ---- Shoulder health ----
+- id: band_external_rotation
+  name: Band External Rotation
+  muscles: [infraspinatus, teres_minor]
+  pattern: prehab
+  group: shoulder_health
+  load_gym: band
+  load_home: band
+  gym: "Elbow at your side, rotate the forearm out against a band. 2 x 15/side."
+  home: "Same."
+  home_equipment: [flat_band]
+- id: band_pull_apart
+  name: Band Pull-Apart
+  muscles: [rear_delts, mid_back, lower_traps]
+  pattern: prehab
+  group: shoulder_health
+  load_gym: band
+  load_home: band
+  gym: "Arms straight, pull the band apart to chest. 2 x 15-20."
+  home: "Same."
+  home_equipment: [loop_band]
+- id: wall_slide
+  name: Wall Slide
+  muscles: [serratus, lower_traps]
+  pattern: prehab
+  group: shoulder_health
+  load_gym: bodyweight
+  load_home: bodyweight
+  gym: "Forearms on the wall, slide up while keeping ribs down. 2 x 10."
+  home: "Same."
+  home_equipment: [bodyweight]
+
+# ---- Arms / accessory ----
+- id: db_curl
+  name: Dumbbell Curl
+  muscles: [biceps, grip]
+  pattern: isolation
+  group: arms
+  gym: "Standing curl. 3 x 10-12. No swinging."
+  home: "Same with dumbbells."
+  home_equipment: [dumbbells]
+- id: triceps_extension
+  name: Overhead Triceps Extension
+  muscles: [triceps]
+  pattern: isolation
+  group: arms
+  gym: "One dumbbell overhead, both hands. 3 x 10-12."
+  home: "Same."
+  home_equipment: [dumbbells]
+- id: lateral_raise
+  name: Lateral Raise
+  muscles: [lateral_delts]
+  pattern: isolation
+  group: arms
+  gym: "Light dumbbells to shoulder height. 3 x 12-15."
+  home: "Same."
+  home_equipment: [dumbbells]
+
+# ---- Leg accessory ----
+- id: calf_raise
+  name: Calf Raise
+  muscles: [calves]
+  pattern: calf
+  group: legs_accessory
+  gym: "Standing calf raise on a step, dumbbell in hand. 3 x 12-15. Full stretch at the bottom."
+  home: "Single-leg calf raise on a stair. 3 x 12/leg."
+  home_equipment: [bodyweight]
+  load_home: bodyweight
+- id: tib_raise
+  name: Tibialis Raise
+  muscles: [tibialis]
+  pattern: calf
+  group: legs_accessory
+  load_gym: bodyweight
+  load_home: bodyweight
+  gym: "Back against a wall, lift your toes. 2 x 15-20."
+  home: "Same."
+  home_equipment: [bodyweight]
+- id: hip_abduction
+  name: Banded Hip Abduction
+  muscles: [glute_medius]
+  pattern: isolation
+  group: legs_accessory
+  load_gym: band
+  load_home: band
+  gym: "Loop band above the knees, side-lying or seated. 2 x 15/side."
+  home: "Same."
+  home_equipment: [loop_band]
+
+# ---- Mobility (no muscles: drills warm tissue, they do not train it) ----
+- id: cat_camel
+  name: Cat-Camel
+  muscles: []
+  pattern: mobility
+  group: mobility
+  load_gym: bodyweight
+  load_home: bodyweight
+  gym: "On hands and knees, slowly round and arch the back. 8-10 reps."
+  home: "Same."
+  home_equipment: [bodyweight]
+- id: hip_flexor_stretch
+  name: Half-Kneeling Hip Flexor Stretch
+  muscles: []
+  pattern: mobility
+  group: mobility
+  load_gym: bodyweight
+  load_home: bodyweight
+  gym: "Half-kneeling, squeeze the back glute and shift forward. 30 s/side."
+  home: "Same."
+  home_equipment: [bodyweight]
+- id: thoracic_rotation
+  name: Open Book Rotation
+  muscles: []
+  pattern: mobility
+  group: mobility
+  load_gym: bodyweight
+  load_home: bodyweight
+  gym: "Side-lying, rotate the top arm open. 8/side."
+  home: "Same."
+  home_equipment: [bodyweight]
+- id: chin_tuck
+  name: Chin Tuck
+  muscles: [neck]
+  pattern: mobility
+  group: mobility
+  load_gym: bodyweight
+  load_home: bodyweight
+  gym: "Seated tall, draw the chin straight back. 10 x 5 s."
+  home: "Same."
+  home_equipment: [bodyweight]
+- id: ankle_rocks
+  name: Ankle Rocks
+  muscles: []
+  pattern: mobility
+  group: mobility
+  load_gym: bodyweight
+  load_home: bodyweight
+  gym: "Knee-to-wall ankle rocks. 10/side."
+  home: "Same."
+  home_equipment: [bodyweight]
+- id: foam_roll
+  name: Foam Roll
+  muscles: []
+  pattern: mobility
+  group: mobility
+  load_gym: bodyweight
+  load_home: bodyweight
+  gym: "Upper back, quads, calves. 30-60 s each, easy pressure."
+  home: "Same."
+  home_equipment: [foam_roller]
+
+# ---- Warm-up / cool-down ----
+- id: pulse_raiser
+  name: Pulse Raiser
+  muscles: []
+  pattern: warmup
+  group: warmup_cooldown
+  load_gym: bodyweight
+  load_home: bodyweight
+  gym: "5 minutes easy bike, rower or brisk walk."
+  home: "5 minutes marching, jumping jacks or skipping."
+  home_equipment: [bodyweight]
+- id: cooldown_stretch
+  name: Cool-Down Stretch
+  muscles: []
+  pattern: cooldown
+  group: warmup_cooldown
+  load_gym: bodyweight
+  load_home: bodyweight
+  gym: "5 minutes of easy stretching for whatever you trained."
+  home: "Same."
+  home_equipment: [bodyweight]
+
+# ---- Cardio ----
+- id: zone2_cardio
+  name: Easy Cardio (Zone 2)
+  muscles: [cardiovascular]
+  pattern: cardio
+  group: cardio
+  load_gym: bodyweight
+  load_home: bodyweight
+  gym: "30-45 minutes bike, rower or incline walk at a pace where you can still talk."
+  home: "Brisk walk or easy jog, same effort."
+  home_equipment: [bodyweight]
+- id: daily_walk
+  name: Daily Walk
+  muscles: [cardiovascular]
+  pattern: cardio
+  group: cardio
+  load_gym: bodyweight
+  load_home: bodyweight
+  gym: "20-30 minute walk."
+  home: "Same, outdoors."
+  home_equipment: [bodyweight]

@@ -1,0 +1,25 @@
+# Example catalog: replace with your own (ideally curated by your own AI assistant from your own records).
+# A four-week cycle of focus points plus periodic recovery items (refs point at recovery.yaml).
+weeks:
+  - week: 1
+    focus: "Build the habit: log every session, hit your protein target, protect sleep."
+    events:
+      - {ref: foam_rolling, count: 2}
+  - week: 2
+    focus: "Add a little load or a rep to the main lifts."
+    events:
+      - {ref: foam_rolling, count: 2}
+      - {ref: sauna, count: 1, note: "Optional, after a session."}
+  - week: 3
+    focus: "Keep progressing; film a set of each main lift and check form."
+    events:
+      - {ref: foam_rolling, count: 2}
+      - {ref: easy_walk, day: Sun, note: "A longer walk, 45-60 minutes."}
+  - week: 4
+    focus: "Lighter week if you feel run down; review the month."
+    events:
+      - {ref: foam_rolling, count: 3}
+monthly:
+  - "Log body weight and waist measurement; compare to last month"
+  - "Re-test one benchmark from metrics.yaml"
+  - "Review what to change in next month's plan"

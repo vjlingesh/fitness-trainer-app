@@ -1,0 +1,40 @@
+[project]
+name = "fitness-trainer"
+version = "0.1.0"
+description = "Data-driven personal fitness plan: a YAML catalog compiled into plan.json for the iOS and Android apps."
+authors = [{ name = "Your Name", email = "you@example.com" }]
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = ["pyyaml>=6.0", "markdown>=3.6", "trimesh (>=5.1.0,<6.0.0)", "fast-simplification (>=0.2.0,<0.3.0)"]
+
+[project.scripts]
+plan = "fitness_trainer.cli:main"
+
+[tool.poetry]
+packages = [{ include = "fitness_trainer", from = "src" }]
+
+[tool.poetry.group.dev.dependencies]
+pytest = "^8.0"
+ruff = "^0.14"
+
+# Lint and format in one tool, so there is one config and one line length to argue with.
+# 100 rather than ruff's default 88 because the existing code and the prose in comments
+# both already wrap near 95 — 88 would mean reflowing working code to satisfy a default.
+[tool.ruff]
+line-length = 100
+src = ["src", "tests", "tools"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["fitness_trainer"]
+
+# site.py holds the page's CSS as one Python string. Those lines are stylesheet content,
+# not code, and wrapping a CSS rule to satisfy a Python linter makes it harder to read.
+[tool.ruff.lint.per-file-ignores]
+"src/fitness_trainer/site.py" = ["E501"]
+
+[build-system]
+requires = ["poetry-core>=2.0"]
+build-backend = "poetry.core.masonry.api"

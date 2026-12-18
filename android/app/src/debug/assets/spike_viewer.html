@@ -1,0 +1,124 @@
+<!doctype html>
+<!--
+  FT-003 phase-0 spike, route C: WebView + three.js.
+
+  Everything is loaded from android_asset — three.js is bundled (844 KB), not fetched from a CDN,
+  because the design requires the map to work offline with the model in the app bundle.
+
+  Reports the same three criteria as the route A spike through the `Spike` JS interface, so the
+  same adb-driven harness can assert on logcat: meshes named in the .glb, rotation on drag, and
+  the node name under a tap.
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <style>
+      html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+      canvas { display: block; }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./three/build/three.module.min.js",
+          "three/addons/": "./three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <script type="module">
+      import * as THREE from 'three';
+      import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+      import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+      const report = (kind, value) => {
+        if (window.Spike) window.Spike.report(kind, String(value));
+      };
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.01, 100);
+      camera.position.set(0, 0, 2);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true });
+      renderer.setPixelRatio(devicePixelRatio);
+      renderer.setSize(innerWidth, innerHeight);
+      document.body.appendChild(renderer.domElement);
+
+      scene.add(new THREE.HemisphereLight(0xffffff, 0x444444, 2.0));
+
+      // Criterion 1: drag to rotate. OrbitControls gives it for free; the azimuth is reported so
+      // the harness can assert a swipe actually moved the camera, and by how much.
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableZoom = false;
+      controls.enablePan = false;
+      controls.addEventListener('change', () => {
+        report('rotation', controls.getAzimuthalAngle().toFixed(4));
+      });
+
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      let pickables = [];
+
+      new GLTFLoader().load(
+        './spike_body.glb',
+        (gltf) => {
+          scene.add(gltf.scene);
+
+          // Criterion 2: the meshes carry the node names build.py writes, and each gets its own
+          // material so heat can tint them independently by body.yaml group id.
+          const names = [];
+          gltf.scene.traverse((child) => {
+            if (!child.isMesh) return;
+            names.push(child.name);
+            // trimesh's glb export carries no vertex normals, so a lit material shades every
+            // face black — the meshes were in the scene and pickable while drawing nothing.
+            // Establish by clear-colour probe: a red clear lit 2.4M pixels, a black one lit 0.
+            if (!child.geometry.attributes.normal) child.geometry.computeVertexNormals();
+            child.material = new THREE.MeshStandardMaterial({
+              color: child.name === 'chest' ? 0xff6633 : 0x3366ff,
+            });
+            pickables.push(child);
+          });
+          report('meshes', names.join(','));
+        },
+        undefined,
+        (err) => report('error', err && err.message ? err.message : err),
+      );
+
+      // Criterion 3: ray-pick and read the mesh name back.
+      renderer.domElement.addEventListener('pointerdown', (e) => {
+        pointer.x = (e.clientX / innerWidth) * 2 - 1;
+        pointer.y = -(e.clientY / innerHeight) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const hit = raycaster.intersectObjects(pickables, true)[0];
+        report('tapped', hit ? hit.object.name : 'none');
+      });
+
+      // `adb exec-out screencap` comes back pure black for this WebView, which on its own does
+      // not distinguish "WebGL drew nothing" from "screencap cannot see the WebView's GPU
+      // surface". Ray-picking runs off the scene graph and would pass either way, so read the
+      // drawing buffer directly and count non-black pixels — that is evidence about pixels.
+      let frame = 0;
+      const probePixels = () => {
+        const gl = renderer.getContext();
+        const w = gl.drawingBufferWidth;
+        const h = gl.drawingBufferHeight;
+        const buf = new Uint8Array(w * h * 4);
+        gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, buf);
+        let lit = 0;
+        for (let i = 0; i < buf.length; i += 4) {
+          if (buf[i] > 8 || buf[i + 1] > 8 || buf[i + 2] > 8) lit++;
+        }
+        report('pixels', `${lit} lit of ${w * h} (${w}x${h})`);
+      };
+
+      (function animate() {
+        requestAnimationFrame(animate);
+        controls.update();
+        renderer.render(scene, camera);
+        if (++frame === 90) probePixels();
+      })();
+    </script>
+  </body>
+</html>

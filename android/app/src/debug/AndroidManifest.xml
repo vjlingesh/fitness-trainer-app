@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  FT-003 spike host, debug builds only. This manifest is merged into the debug variant and never
+  into release, so SpikeActivity cannot ship. Deleted with the rest of the spike.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <activity
+            android:name=".spike.SpikeActivity"
+            android:exported="true" />
+        <activity
+            android:name=".spike.SpikeWebActivity"
+            android:exported="true" />
+    </application>
+</manifest>

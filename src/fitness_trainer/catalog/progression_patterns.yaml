@@ -1,0 +1,19 @@
+# Example catalog: replace with your own (ideally curated by your own AI assistant from your own records).
+# Advance/regress rules for exercises that sit on a ladder (see exercises.yaml).
+- id: hinge
+  advance_sessions: 3
+  advance_min_reps: 8
+  advance_max_pain: mild
+  regress_missed_sessions: 2
+  regress_painful_sessions: 1
+- id: push_up
+  advance_sessions: 3
+  advance_min_reps: 10
+  advance_max_pain: mild
+  regress_missed_sessions: 2
+  regress_painful_sessions: 1
+# Held positions have no rep count, so there is no rep target or rep-shortfall regress.
+- id: isometric_hold
+  advance_sessions: 3
+  advance_max_pain: mild
+  regress_painful_sessions: 1

@@ -1,0 +1,64 @@
+#!/bin/sh
+# Blocks a commit whose staged Python or Swift fails lint.
+#
+# Lives in the repo rather than in .git/hooks so it is versioned and reviewable; `make hooks`
+# symlinks it into place. A fresh clone with no `make hooks` run has no hook at all — that is
+# the known gap, and the reason the README names the command rather than assuming it.
+
+set -e
+
+root=$(git rev-parse --show-toplevel)
+cd "$root"
+
+py=$(git diff --cached --name-only --diff-filter=ACMR -- '*.py')
+swift=$(git diff --cached --name-only --diff-filter=ACMR -- '*.swift')
+[ -z "$py" ] && [ -z "$swift" ] && exit 0
+
+fail=0
+
+if [ -n "$py" ]; then
+	ruff=$(poetry run which ruff 2>/dev/null) || ruff=""
+	if [ -z "$ruff" ]; then
+		echo "pre-commit: ruff is not installed. Run 'poetry install' first." >&2
+		exit 1
+	fi
+
+	# Judge the staged content, not the working tree — a file edited after `git add` has to
+	# be judged on what is actually being committed. Copied out rather than stashed: `git
+	# stash` in a hook is a way to lose uncommitted work, a bad trade for a linter.
+	tmp=$(mktemp -d)
+	trap 'rm -rf "$tmp"' EXIT
+	cp pyproject.toml "$tmp/"
+	for f in $py; do
+		mkdir -p "$tmp/$(dirname "$f")"
+		git show ":$f" > "$tmp/$f"
+	done
+	(cd "$tmp" && "$ruff" check $py) || fail=1
+	(cd "$tmp" && "$ruff" format --check $py) || fail=1
+fi
+
+if [ -n "$swift" ]; then
+	if ! command -v swiftlint > /dev/null 2>&1; then
+		echo "pre-commit: swiftlint is not installed. Run 'brew install swiftlint'." >&2
+		exit 1
+	fi
+	# Working tree rather than the index, unlike the Python arm above: SwiftLint resolves
+	# --config and the `included:` paths relative to the repo, and copying a subset of files
+	# out changes what it sees. --strict so a warning fails too; the thresholds in
+	# .swiftlint.yml are already set above what today's code does, so anything it reports
+	# is new. The cost is that an unstaged Swift edit can fail this.
+	swiftlint lint --quiet --strict -- $swift || fail=1
+fi
+
+if [ "$fail" -ne 0 ]; then
+	cat >&2 <<-'EOF'
+
+		Commit blocked: staged code is not lint-clean.
+
+		    make format          # ruff --fix + ruff format + swiftlint --fix
+		    make lint            # check without writing
+
+		then re-stage. Do not pass --no-verify.
+	EOF
+	exit 1
+fi

@@ -1,0 +1,13 @@
+# Example catalog: replace with your own (ideally curated by your own AI assistant from your own records).
+# Classes you could attend. Schedule slots reference these by id with ref:.
+- id: group_strength
+  name: "Group Strength Class"
+  room: "Studio"
+  kind: class
+  muscles: [glutes, quads, hamstrings, core, chest, mid_back]
+  note: "Full-body weighted circuit."
+- id: yoga_flow
+  name: "Yoga Flow"
+  room: "Studio"
+  kind: mobility
+  note: "Easy mobility class. Counts as recovery, not training."

@@ -1,0 +1,316 @@
+<!doctype html>
+<!--
+  FT-003 — the 3D body map's web shell.
+
+  Renders body.glb, whose every node is named for a body.yaml group id (see bodymesh/build.py).
+  Route C was chosen by the phase-0 spike: SceneView/Filament passed drag and mesh naming but
+  never returned a ray-pick, and cost ~11 MB against this route's ~3.9 MB. See
+  design note 2026-08-31-ft-003-spike-result.md.
+
+  THIS PAGE PAINTS. IT DOES NOT COMPUTE.
+
+  Native builds {groupId: "#rrggbb"} through its own heat ramp — Theme.heat in Swift, heat(t, dark)
+  in Kotlin — and hands it over via applyHeat. Both ramps are tuned by eye and pinned by
+  DesignSystemTests / HeatRampTest; a third implementation here would be pinned by nothing.
+  tests/test_bodymesh_web.py asserts this file contains no colour arithmetic.
+
+  Mirrored between both repos, like the engine twins. The .glb is NOT mirrored — each app's
+  map is built for its own catalog's groups.
+-->
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <style>
+      html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+      canvas { display: block; }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./three/build/three.module.min.js",
+          "three/addons/": "./three/examples/jsm/"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <script type="module">
+      import * as THREE from 'three';
+      import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+      import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+      // One bridge, both platforms. iOS injects webkit.messageHandlers.body, Android injects
+      // BodyBridge. Neither exists in a plain browser, where the shell still renders — uncoloured.
+      const send = (name, payload) => {
+        const message = JSON.stringify({ name, payload });
+        if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.body) {
+          window.webkit.messageHandlers.body.postMessage(message);
+        } else if (window.BodyBridge) {
+          window.BodyBridge.post(message);
+        }
+      };
+
+      const scene = new THREE.Scene();
+      // Sized from the canvas's own box, never from `innerWidth`/`innerHeight`. Embedded in a
+      // Compose LazyColumn the page loads before the host has been measured, so those read 0 and
+      // the renderer is created 0x0 — the view composites correctly and draws nothing, which is
+      // indistinguishable from a broken scene until you paint the host and see it laid out fine.
+      const size = () => ({
+        w: document.body.clientWidth || 1,
+        h: document.body.clientHeight || 1,
+      });
+      const camera = new THREE.PerspectiveCamera(45, size().w / size().h, 0.01, 100);
+      // The asset is normalised to unit height by build.py, so the framing is fixed rather than
+      // fitted: at 45 degrees this leaves a little air above the head and below the feet.
+      camera.position.set(0, 0, 1.35);
+
+      // alpha so the native background shows through — the design system owns the ground, not
+      // this page.
+      const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+      renderer.setPixelRatio(devicePixelRatio);
+      renderer.setSize(size().w, size().h);
+      document.body.appendChild(renderer.domElement);
+
+      // Ambient fill plus a light that travels with the camera. The hemisphere light alone comes
+      // from above, so turning the body put whole muscle groups in shadow and they read as black
+      // holes — the shape stopped being legible exactly when you rotated it, which is the one
+      // thing this view exists to let you do. The headlight keeps whatever faces you lit.
+      const hemi = new THREE.HemisphereLight(0xffffff, 0x666666, 1.4);
+      scene.add(hemi);
+      const headlight = new THREE.DirectionalLight(0xffffff, 1.6);
+      headlight.position.set(0.4, 0.6, 1);
+      camera.add(headlight);
+      scene.add(camera);
+
+      // Bone and unheated-muscle colour, tuned per ground. A pale bone against a near-black
+      // canvas reads as bone; the same pale bone against a light surface loses almost all its
+      // contrast and the whole map goes flat — that gap is what native's light theme exposed.
+      // Two literal palettes, picked by native, never blended or computed here (this page still
+      // does not compute colour — see the file banner and test_bodymesh_web.py).
+      const THEME = {
+        dark: { bone: 0xcfc9bd, muscle: 0x8a8a8a, hemiIntensity: 1.4, headIntensity: 1.6 },
+        light: { bone: 0x9c9284, muscle: 0x6f6f6f, hemiIntensity: 1.1, headIntensity: 2.0 },
+      };
+      let theme = THEME.dark;
+
+      window.setTheme = (dark) => {
+        theme = dark ? THEME.dark : THEME.light;
+        hemi.intensity = theme.hemiIntensity;
+        headlight.intensity = theme.headIntensity;
+        for (const mesh of ctxMeshes) mesh.material.color.set(theme.bone);
+        for (const [groupId, mesh] of meshes) {
+          if (!painted.has(groupId)) mesh.material.color.set(theme.muscle);
+        }
+      };
+
+      const controls = new OrbitControls(camera, renderer.domElement);
+      controls.enableZoom = false;
+      controls.enablePan = false;
+
+      const meshes = new Map(); // body.yaml group id -> Mesh
+      const ctxMeshes = []; // bone/filler, never in `meshes` — see the ctx_ branch below
+      let deepIds = [];
+
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+
+      new GLTFLoader().load('./body.glb', (gltf) => {
+        gltf.scene.traverse((child) => {
+          if (!child.isMesh) return;
+
+          // `ctx_` nodes are bone and filler muscle: they give the body its shape where nothing is
+          // trained, and they are never heated and never picked. Kept out of `meshes` entirely, so
+          // there is no way for a stray colour or a ray to reach them.
+          if (child.name.startsWith('ctx_')) {
+            // Bone reads as bone: a pale, warm, matte surface that sits *behind* the muscle.
+            // A dark bone colour made the skeleton the loudest thing on the screen, which
+            // inverts the point — the muscles carry the meaning, the skeleton gives them shape.
+            // No vertexColors either: the belly-to-tendon gradient is a muscle idea, and applying
+            // it to a rib just darkens the ends of a rib.
+            child.material = new THREE.MeshStandardMaterial({
+              color: theme.bone,
+              roughness: 0.9,
+              metalness: 0.0,
+            });
+            ctxMeshes.push(child);
+            return;
+          }
+
+          // build.py names every node for its group id; that name is the join key.
+          meshes.set(child.name, child);
+          // A per-mesh material instance, so applyHeat can tint each group independently.
+          // vertexColors multiplies in the belly-to-tendon gradient build.py baked into the
+          // asset, which is what stops a row of same-heat muscles reading as one mass.
+          child.material = new THREE.MeshStandardMaterial({
+            color: theme.muscle,
+            roughness: 0.85,
+            vertexColors: true,
+          });
+        });
+
+        scene.add(gltf.scene);
+        // Native holds its first paint until this arrives — the page cannot be coloured before
+        // the model exists, and a dropped first paint leaves the map grey.
+        send('ready', [...meshes.keys()]);
+      });
+
+      // The last painted colour per group, so selection can lift a muscle and put it back
+      // without native having to re-send the whole payload.
+      const painted = new Map();
+      let selectedId = null;
+
+      const paint = (groupId) => {
+        const mesh = meshes.get(groupId);
+        if (!mesh) return;
+        const base = painted.get(groupId);
+        if (base === undefined) return;
+        mesh.material.color.set(base);
+        // Selection reads as a lift out of the plate, not as a second colour: the same hue,
+        // brighter, with the emissive doing the work. A distinct selection colour would be a
+        // second meaning on a surface whose only meaning is heat.
+        mesh.material.emissive.set(groupId === selectedId ? 0x6b6b6b : 0x000000);
+      };
+
+      window.applyHeat = (json) => {
+        const colours = JSON.parse(json);
+        for (const groupId of Object.keys(colours)) {
+          painted.set(groupId, colours[groupId]);
+          paint(groupId);
+        }
+      };
+
+      // Native owns selection — the sheet can be opened from the readiness list too, and the
+      // model has to agree with it either way.
+      window.setSelected = (groupId) => {
+        const previous = selectedId;
+        selectedId = groupId || null;
+        if (previous) paint(previous);
+        if (selectedId) paint(selectedId);
+      };
+
+      // Spec decision D1: the deep structures have real geometry at their real location and are
+      // hidden until asked for. Native owns the list, because it comes from body.yaml.
+      window.setDeepIds = (json) => {
+        deepIds = JSON.parse(json);
+        occluders = computeOccluders();
+      };
+
+      // Which surface muscles actually bury a deep one.
+      //
+      // Showing the deep layer without hiding these achieved nothing: the cuff sits under the
+      // traps and delts, the TVA under the abdominal wall, the psoas behind them again — turning
+      // the layer on simply drew them inside the muscles already covering them.
+      //
+      // Computed from the geometry rather than hand-listed, so it cannot drift from the asset
+      // when a group is split or its parts change. The threshold matters: bare box intersection
+      // hid half the body, because a bounding box is a loose fit on a long muscle. Requiring the
+      // deep mesh to be substantially enclosed keeps it to the muscles genuinely on top.
+      const OCCLUSION_SHARE = 0.35;
+      let occluders = new Set();
+
+      const boxOf = (mesh) => new THREE.Box3().setFromObject(mesh);
+
+      const computeOccluders = () => {
+        const deep = new Set(deepIds);
+        const deepBoxes = [];
+        for (const [groupId, mesh] of meshes) {
+          if (deep.has(groupId)) deepBoxes.push(boxOf(mesh));
+        }
+
+        const found = new Set();
+        for (const [groupId, mesh] of meshes) {
+          if (deep.has(groupId)) continue;
+          const box = boxOf(mesh);
+          for (const deepBox of deepBoxes) {
+            const overlap = box.clone().intersect(deepBox);
+            if (overlap.isEmpty()) continue;
+            const size = overlap.getSize(new THREE.Vector3());
+            const deepSize = deepBox.getSize(new THREE.Vector3());
+            const shared = size.x * size.y * size.z;
+            const whole = deepSize.x * deepSize.y * deepSize.z;
+            if (whole > 0 && shared / whole >= OCCLUSION_SHARE) {
+              found.add(groupId);
+              break;
+            }
+          }
+        }
+        return found;
+      };
+
+      window.showDeepLayer = (show) => {
+        const deep = new Set(deepIds);
+        for (const [groupId, mesh] of meshes) {
+          if (deep.has(groupId)) {
+            mesh.visible = show;
+          } else {
+            // Peel back only what is in the way. The rest of the body stays, so the deep
+            // structures are still read against a body rather than floating on their own.
+            mesh.visible = show ? !occluders.has(groupId) : true;
+          }
+        }
+      };
+
+      // A tap is a press that did not travel and did not linger. Picking on pointerdown made
+      // every rotation drag also open a detail sheet, because the drag starts on a muscle.
+      // A movement threshold beats requiring a double tap: it costs nothing on a real tap,
+      // where a double tap would tax every correct interaction to prevent an incorrect one.
+      const TAP_SLOP_PX = 8;
+      const TAP_MS = 400;
+      let press = null;
+
+      renderer.domElement.addEventListener('pointerdown', (e) => {
+        press = { x: e.clientX, y: e.clientY, at: performance.now() };
+      });
+
+      renderer.domElement.addEventListener('pointerup', (e) => {
+        if (!press) return;
+        const travelled = Math.hypot(e.clientX - press.x, e.clientY - press.y);
+        const held = performance.now() - press.at;
+        press = null;
+        if (travelled > TAP_SLOP_PX || held > TAP_MS) return;
+
+        const box = renderer.domElement.getBoundingClientRect();
+        pointer.x = ((e.clientX - box.left) / box.width) * 2 - 1;
+        pointer.y = -((e.clientY - box.top) / box.height) * 2 + 1;
+        raycaster.setFromCamera(pointer, camera);
+        const visible = [...meshes.values()].filter((m) => m.visible);
+        const hit = raycaster.intersectObjects(visible, true)[0];
+        if (hit) send('tapped', hit.object.name);
+      });
+
+      renderer.domElement.addEventListener('pointercancel', () => {
+        press = null;
+      });
+
+      // Takes an explicit size when the host has one. Inside a WebView the document is laid out
+      // at the size the view had when the page loaded, and resizing the view does not necessarily
+      // re-lay-out the document — so `document.body.clientHeight` can stay 0 forever and the page
+      // cannot discover its own box. The host knows it; it passes it in.
+      // Numbers only. ResizeObserver calls its callback with (entries, observer) and the window
+      // listener with an Event, so a bare `fw || measured.w` takes a truthy array as a width and
+      // sizes the canvas to garbage — which is how this broke both apps once already.
+      const resize = (fw, fh) => {
+        const measured = size();
+        const w = typeof fw === 'number' && fw > 0 ? fw : measured.w;
+        const h = typeof fh === 'number' && fh > 0 ? fh : measured.h;
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+        renderer.setSize(w, h);
+      };
+      addEventListener('resize', resize);
+      new ResizeObserver(resize).observe(document.body);
+      // Both hosts call this once they have been measured. Embedded in a Compose LazyColumn or a
+      // SwiftUI frame the page loads before its host has a size, and neither a window resize event
+      // nor a ResizeObserver on the body is guaranteed to fire afterwards inside a WebView.
+      // Being told beats waiting to be noticed.
+      window.__resize = resize;
+
+      (function animate() {
+        requestAnimationFrame(animate);
+        controls.update();
+        renderer.render(scene, camera);
+      })();
+    </script>
+  </body>
+</html>

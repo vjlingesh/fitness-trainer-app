@@ -1,0 +1,191 @@
+# FT-003 — body.yaml group id -> BodyParts3D FMA part ids and render layer.
+#
+# See design note 2026-08-31-ft-003-3d-body-map-design.md (D1/D2/D4) and
+# src/fitness_trainer/bodymesh/LICENSE-ASSETS.md for provenance.
+#
+# Part ids are the *sided leaves* the database actually ships a mesh for. The unsided
+# concept (FMA9629 "supraspinatus") is an ontology node with no STL — asking for it 404s.
+# So a paired muscle carries both sides here and `build.py` merges them into one node
+# named for the group id.
+#
+# D2 — parents own the geometry their children do not, and no part id is claimed twice:
+#   abs      -> pyramidalis      (rectus_abdominis takes rectus, deep_core takes TVA,
+#                                 obliques takes external/internal oblique + QL)
+#   traps    -> descending + transverse fibres   (lower_traps takes the ascending fibres)
+#   glutes   -> maximus                          (glute_medius takes medius + minimus)
+#
+#   rotator_cuff -> teres major. Deliberate, and anatomically wrong: teres major is not a
+#   cuff muscle. The four cuff heads are children and take all the real cuff geometry, and
+#   BodyParts3D ships no shoulder-capsule mesh, so the generic "cuff loaded as a unit" tag
+#   had no honest remainder to own. Chosen over leaving the parent shapeless. Consequence
+#   to know when reading the map: generic cuff work lights a muscle that lat work also
+#   trains, and `lats` does not claim teres major, so the disjointness rule still holds.
+chest:
+  layer: superficial
+  part_ids: [FMA79979, FMA79980, FMA34690, FMA34691, FMA45874, FMA45875]
+front_delts:
+  layer: superficial
+  part_ids: [FMA34680, FMA34681]
+lateral_delts:
+  layer: superficial
+  part_ids: [FMA34682, FMA34683]
+rear_delts:
+  layer: superficial
+  part_ids: [FMA34684, FMA34685]
+biceps:
+  layer: superficial
+  part_ids: [FMA37684, FMA37685, FMA37686, FMA37687]
+triceps:
+  layer: superficial
+  part_ids: [FMA37695, FMA37696, FMA37697, FMA37698, FMA37699, FMA37700]
+forearms:
+  layer: superficial
+  part_ids: [FMA38486, FMA38487, FMA38501, FMA38502, FMA38638, FMA38639]
+abs:
+  layer: superficial
+  part_ids: [FMA22346, FMA22347]
+rectus_abdominis:
+  layer: superficial
+  part_ids: [FMA13377, FMA13378]
+deep_core:
+  layer: deep
+  part_ids: [FMA22344, FMA22345]
+obliques:
+  layer: superficial
+  part_ids: [FMA13336, FMA13337, FMA13892, FMA13893, FMA22348, FMA22349]
+  # The external and internal oblique aponeuroses sheet across the whole anterior
+  # abdominal wall and sit just in front of the rectus abdominis, so every ray cast
+  # at the abdomen hit obliques first — a 25-point sweep never once reached
+  # rectus_abdominis or abs. Faithful anatomy (the aponeuroses are the rectus
+  # sheath), but it made three tracked groups impossible to see or tap. The midline
+  # band is cut away so the abs are reachable and the obliques keep their flank
+  # bellies, which is where a person points when they mean obliques.
+  clip_midline: 0.45
+serratus:
+  layer: superficial
+  part_ids: [FMA13398, FMA13399]
+hip_flexors:
+  layer: deep
+  part_ids: [FMA22342, FMA22343, FMA22322, FMA22323]
+quads:
+  layer: superficial
+  part_ids: [FMA38928, FMA38929, FMA38930, FMA38931, FMA38932, FMA38933, FMA38934, FMA38935]
+feet:
+  layer: superficial
+  part_ids: [FMA37459, FMA37460, FMA37461, FMA37462]
+tibialis:
+  layer: deep
+  part_ids: [FMA22544, FMA22545, FMA65018, FMA65019]
+traps:
+  layer: superficial
+  part_ids: [FMA33586, FMA33587, FMA33584, FMA33585]
+lower_traps:
+  layer: superficial
+  part_ids: [FMA33581, FMA33583]
+neck:
+  layer: deep
+  part_ids: [FMA46309, FMA46310]
+supraspinatus:
+  layer: deep
+  part_ids: [FMA32544, FMA32545]
+infraspinatus:
+  layer: deep
+  part_ids: [FMA32547, FMA32548]
+subscapularis:
+  layer: deep
+  part_ids: [FMA13414, FMA13415]
+teres_minor:
+  layer: deep
+  part_ids: [FMA32553, FMA32554]
+lats:
+  layer: superficial
+  part_ids: [FMA13358, FMA13359]
+mid_back:
+  layer: superficial
+  part_ids: [FMA13381, FMA13382, FMA13383, FMA13384]
+spinal_erectors:
+  layer: deep
+  part_ids: [FMA22751, FMA22753, FMA22740, FMA22741, FMA22742, FMA22743, FMA22878, FMA22879]
+glute_medius:
+  layer: deep
+  part_ids: [FMA22330, FMA22331, FMA22332, FMA22333]
+glutes:
+  layer: superficial
+  part_ids: [FMA22328, FMA22329]
+hamstrings:
+  layer: superficial
+  part_ids: [FMA45888, FMA45889, FMA45891, FMA45892, FMA22358, FMA22359, FMA22448, FMA22449]
+calves:
+  layer: superficial
+  part_ids: [FMA45957, FMA45958, FMA45960, FMA45961, FMA22558, FMA22559]
+rotator_cuff:
+  layer: deep
+  part_ids: [FMA32551, FMA32552]
+
+# ---- Context geometry ----
+#
+# Bone and filler muscle. Namespaced `ctx_` and on the `context` layer so it can never be mistaken
+# for a trainable group: it is never heated, never picked, and has no body.yaml entry behind it.
+#
+# It exists because a map of only the trained groups is a body full of holes — the neck, the hips
+# and the ankles had visible gaps, and the hands and feet were loose strands of intrinsic muscle
+# floating where a hand should be. The skeleton underneath also gives the muscles something to sit
+# on, which is what makes them read as a body rather than as a pile of shapes.
+#
+# Add to this freely. Unlike a group, context costs nothing but triangles: nothing reads it, so it
+# cannot make the map say something false about training.
+
+ctx_spine:
+  layer: context
+  part_ids: [FMA10014, FMA10037, FMA10059, FMA10081, FMA12521, FMA12522, FMA12523, FMA12524, FMA12525, FMA13072, FMA13073, FMA13074, FMA13075, FMA13076, FMA9165, FMA9187, FMA9209, FMA9248, FMA9922, FMA9945, FMA9968, FMA9991, FMA12519, FMA12520]
+ctx_ribs:
+  layer: context
+  part_ids: [FMA7857, FMA7882, FMA7909, FMA7957, FMA7987, FMA8012, FMA8039, FMA8066, FMA8093, FMA8148, FMA8175, FMA8202, FMA8229, FMA8256, FMA8283, FMA8310, FMA8364, FMA8391, FMA8445, FMA8472, FMA8531, FMA8532, FMA8533, FMA8534]
+ctx_sternum:
+  layer: context
+  part_ids: [FMA7486, FMA7487, FMA7488]
+ctx_skull:
+  layer: context
+  part_ids: [FMA52734, FMA52735, FMA52738, FMA52739, FMA52788, FMA52789, FMA52892, FMA52893, FMA53649, FMA53650, FMA52748]
+ctx_shoulder_girdle:
+  layer: context
+  part_ids: [FMA13322, FMA13323, FMA13395, FMA13396]
+ctx_arm_bones:
+  layer: context
+  part_ids: [FMA23130, FMA23131, FMA23464, FMA23465, FMA23467, FMA23468]
+ctx_pelvis:
+  layer: context
+  part_ids: [FMA16586, FMA16587, FMA16202]
+ctx_leg_bones:
+  layer: context
+  part_ids: [FMA24474, FMA24475, FMA24477, FMA24478, FMA24480, FMA24481, FMA24486, FMA24487]
+ctx_hand:
+  layer: context
+  part_ids: [FMA24435, FMA24436, FMA24437, FMA24438, FMA24443, FMA24444, FMA24446, FMA24447, FMA23725, FMA24441, FMA24442, FMA24445, FMA24448, FMA24449, FMA24464, FMA24465, FMA24466, FMA24467, FMA24468, FMA24469, FMA24470, FMA24471, FMA24472, FMA24473]
+ctx_foot:
+  layer: context
+  part_ids: [FMA24482, FMA24483, FMA24497, FMA24498, FMA24507, FMA24508, FMA24509, FMA24510, FMA24511, FMA24512, FMA24513, FMA24514, FMA24515, FMA24516]
+ctx_neck:
+  layer: context
+  part_ids: [FMA13408, FMA13409, FMA22728, FMA22729, FMA32540, FMA32541]
+ctx_hip:
+  layer: context
+  part_ids: [FMA22340, FMA22341, FMA22425, FMA22426, FMA22354, FMA22355, FMA43883, FMA43884]
+ctx_arm_muscle:
+  layer: context
+  part_ids: [FMA37668, FMA37669, FMA37705, FMA37706, FMA13375, FMA13376]
+ctx_lowerleg:
+  layer: context
+  part_ids: [FMA22552, FMA22553, FMA22554, FMA22555, FMA22548, FMA22549, FMA65014, FMA65015]
+ctx_hand_digits:
+  layer: context
+  part_ids: [FMA23938, FMA23940, FMA23942, FMA23944, FMA23951, FMA23953, FMA23955, FMA23957, FMA23959, FMA24450, FMA24451, FMA24452, FMA24453, FMA24454, FMA24455, FMA24456, FMA24457, FMA24458, FMA24459, FMA24460, FMA24461, FMA24462, FMA24463, FMA65470, FMA66791, FMA71908, FMA71915, FMA71916]
+ctx_foot_digits:
+  layer: context
+  part_ids: [FMA230986, FMA230988, FMA32634, FMA32635, FMA32636, FMA32637, FMA32638, FMA32639, FMA32640, FMA32641, FMA32642, FMA32643, FMA32644, FMA32645, FMA32646, FMA32647, FMA32650, FMA32651, FMA32652, FMA32653, FMA32654, FMA32655, FMA32656, FMA32657, FMA32658, FMA32659, FMA43253, FMA43254]
+ctx_abdominal_wall:
+  layer: context
+  # The linea alba. Clipping the obliques' aponeurosis exposed the rectus abdominis, but
+  # left the gap between its left and right halves open — a tap on the midline fell all
+  # the way through the body and picked the lats behind it. This closes the seam.
+  part_ids: [FMA11336]

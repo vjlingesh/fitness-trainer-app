@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    One directory, not app storage at large. The export writes into cache/exports/ and that is
+    the only place the provider will hand out a URI for, so a bug in the share sheet cannot
+    reach the database or the prefs file the API key lives in.
+-->
+<paths>
+    <cache-path name="exports" path="exports/" />
+    <!--
+        Where the camera writes a just-taken meal photo. Cache, and deleted the moment the
+        bytes are downscaled for the estimate — a meal photo never reaches the gallery and
+        never outlives the sheet. Same scoping guarantee as exports/.
+    -->
+    <cache-path name="camera" path="camera/" />
+</paths>

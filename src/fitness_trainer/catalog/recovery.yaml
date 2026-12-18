@@ -1,0 +1,22 @@
+# Example catalog: replace with your own (ideally curated by your own AI assistant from your own records).
+# Recovery habits. monthly.yaml references these by id.
+- id: sleep
+  name: Sleep
+  frequency: Nightly, 7-9 h
+  timing_rule: "Same wake time every day; screens off an hour before bed."
+  caution: ""
+- id: foam_rolling
+  name: Foam Rolling
+  frequency: 2-3x/week
+  timing_rule: "After training or in the evening. 5-10 minutes, easy pressure."
+  caution: ""
+- id: easy_walk
+  name: Easy Walk
+  frequency: Daily
+  timing_rule: "Any time. A short walk after meals is an easy win."
+  caution: ""
+- id: sauna
+  name: Sauna
+  frequency: Optional, ~1x/week
+  timing_rule: "After training is fine. 10-20 minutes; drink water after."
+  caution: "Skip it if you feel unwell, and check with a doctor first if you have any health concerns."

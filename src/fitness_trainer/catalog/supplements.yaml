@@ -1,0 +1,35 @@
+# Example catalog: replace with your own (ideally curated by your own AI assistant from your own records).
+# Supplements are optional. Only add what you and your doctor are comfortable with.
+# Every entry needs at least one source link. day_slot must be placed by an event in day.yaml.
+- id: creatine
+  name: Creatine Monohydrate
+  product: "Any plain creatine monohydrate powder"
+  dose: "3-5 g"
+  take: "1 scoop"
+  timing: "Any time, every day"
+  solubility: water
+  with_food: false
+  frequency: daily
+  day_slot: morning
+  evidence: strong
+  rationale: >
+    Well-studied support for strength training. Timing does not matter; daily consistency does.
+  cautions:
+    - "Take with water. Check with a doctor first if you have any medical condition."
+  sources:
+    - "ISSN position stand: safety and efficacy of creatine supplementation (2017) — https://jissn.biomedcentral.com/articles/10.1186/s12970-017-0173-z"
+- id: protein_powder
+  name: Protein Powder
+  product: "Any whey or plant protein powder"
+  dose: "20-30 g protein"
+  take: "1 scoop"
+  timing: "After training, or whenever food falls short of the protein target"
+  solubility: water
+  with_food: false
+  frequency: training_days
+  day_slot: post_workout
+  evidence: moderate
+  rationale: >
+    A convenience food for reaching the daily protein target, not a requirement.
+  sources:
+    - "ISSN position stand: protein and exercise (2017) — https://jissn.biomedcentral.com/articles/10.1186/s12970-017-0177-8"

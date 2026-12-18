@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Matches Palette.CANVAS_DARK. The window shows this before Compose's first frame, so a
+         stale value here is a visible cold flash on launch. -->
+    <color name="canvas">#FF161414</color>
+    <color name="ic_launcher_background">#FF161414</color>
+</resources>

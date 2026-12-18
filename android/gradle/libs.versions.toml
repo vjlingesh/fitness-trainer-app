@@ -1,0 +1,64 @@
+[versions]
+agp = "8.13.2"
+kotlin = "2.2.21"
+ksp = "2.2.21-2.0.5"
+coreKtx = "1.15.0"
+lifecycle = "2.8.7"
+activityCompose = "1.9.3"
+composeBom = "2025.12.01"
+# Held at 2.8.x deliberately. navigation-compose 2.10.0 requires AGP 9.1.0 and drags
+# lifecycle 2.11 / activity 1.13 / core 1.18 with it, all of which want compileSdk 36.
+# material3 1.4.0 — the reason for this whole bump — needs only compileSdk 35 and AGP 8.6.0.
+navigation = "2.8.5"
+room = "2.8.4"
+serialization = "1.7.3"
+coroutines = "1.9.0"
+datastore = "1.1.1"
+junit = "4.13.2"
+androidxJunit = "1.2.1"
+ktlint = "13.1.0"
+# FT-003 phase-0 render-route spike only, wired on debugImplementation so it cannot reach a
+# release build. Remove with the spike if route A is rejected — it drags Filament's native
+# libraries in, which is ~6.4 MB for arm64-v8a alone.
+#
+# Held at 4.18.0, and NOT the current 4.33.0, for the same class of reason navigation-compose
+# is held at 2.8.x. From 4.20.0 onward SceneView is built with Kotlin 2.4 and its classes carry
+# `mv=[2,4,0]` metadata, which this module's Kotlin 2.2.21 compiler cannot read at all — it
+# fails compiling *existing* files, not just the spike. 4.18.0 is the last release on
+# kotlin-stdlib 2.3.21 / `mv=[2,3,0]`, which the compiler reads. Moving past it means
+# upgrading Kotlin and the Compose compiler plugin first.
+sceneview = "4.18.0"
+
+[libraries]
+androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-lifecycle-runtime-ktx = { group = "androidx.lifecycle", name = "lifecycle-runtime-ktx", version.ref = "lifecycle" }
+androidx-lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-runtime-compose", version.ref = "lifecycle" }
+androidx-lifecycle-viewmodel-compose ={ group = "androidx.lifecycle", name = "lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
+androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
+androidx-ui = { group = "androidx.compose.ui", name = "ui" }
+androidx-ui-graphics = { group = "androidx.compose.ui", name = "ui-graphics" }
+androidx-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
+androidx-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
+androidx-material3 = { group = "androidx.compose.material3", name = "material3" }
+androidx-material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
+androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigation" }
+androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
+androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
+androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+androidx-datastore-preferences = { group = "androidx.datastore", name = "datastore-preferences", version.ref = "datastore" }
+kotlinx-serialization-json = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-json", version.ref = "serialization" }
+kotlinx-coroutines-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-core", version.ref = "coroutines" }
+junit = { group = "junit", name = "junit", version.ref = "junit" }
+androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxJunit" }
+androidx-ui-test-junit4 = { group = "androidx.compose.ui", name = "ui-test-junit4" }
+androidx-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
+sceneview = { group = "io.github.sceneview", name = "sceneview", version.ref = "sceneview" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }
+ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
+ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlint" }
